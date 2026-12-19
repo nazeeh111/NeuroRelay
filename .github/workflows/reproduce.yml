@@ -6,7 +6,7 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer, guard, dose, change, licenses, refit, verify, transition, handoff, feedback]
+        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer, guard, dose, change, licenses, refit, verify, transition, handoff, feedback, identity]
         required: true
       cohort:
         description: Cohort for full study (other stages have fixed inputs)
@@ -56,7 +56,7 @@ jobs:
             change) module=recheck ;;
             paired|stress|transfer) module=paired ;;
             recheck) sh study/spint.sh; module=recheck ;;
-            transition|licenses|native|within|minival|tune|pilot|smoke|audit|probe|inventory|clocks|startup|diagnostic) module="$STAGE" ;;
+            identity|transition|licenses|native|within|minival|tune|pilot|smoke|audit|probe|inventory|clocks|startup|diagnostic) module="$STAGE" ;;
             *) exit 2 ;;
           esac
           flags=()
