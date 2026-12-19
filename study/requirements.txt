@@ -1,0 +1,13 @@
+# Reproduction environment, Python 3.11, Linux CPU. Install the CPU PyTorch wheel first.
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+scikit-learn==1.5.2
+h5py==3.12.1
+pynwb==2.8.3
+hdmf==3.14.6
+hydra-core==1.3.2
+edit-distance==1.0.6
+tqdm==4.67.1
+pytest==8.3.5
+threadpoolctl==3.5.0

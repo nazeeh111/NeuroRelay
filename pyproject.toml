@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurorelay"
+version = "0.1.0"
+description = "Causal movement decoding and calibration accounting across recording sessions"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26"]
+license = {file="LICENSE"}
+readme = "README.md"
+
+[project.scripts]
+neurorelay = "neurorelay.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/nazeeh111/NeuroRelay"
+
+[tool.setuptools]
+packages = ["neurorelay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

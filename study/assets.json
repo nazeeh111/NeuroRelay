@@ -1,0 +1,324 @@
+{
+  "m1a": {
+    "dandiset": "000941",
+    "mirror_revision": "83d8a73e81d220260c97f56b4fe208024e2974ec",
+    "license": "CC-BY-4.0",
+    "files": [
+      {
+        "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb",
+        "bytes": 73077382,
+        "sha256": "63ee25782c62ff2275dcfbdcaa56552ec4c26fcde00f5a74e5be54785b5c25eb",
+        "asset": "13163b3c-95b7-4b0e-8181-72d7bd658e0b",
+        "blob": "bac03774-389b-4824-b681-ce774858f075"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb",
+        "bytes": 80268327,
+        "sha256": "9c72512308194b93cc19b51733514eb9721152ffe4dd357ee93aabd4be5caa91",
+        "asset": "66b503dd-c311-42ce-983f-0810ed8c01ff",
+        "blob": "fcb99397-c130-4b5c-a90a-5689e4598a50"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120927_behavior+ecephys.nwb",
+        "bytes": 78481526,
+        "sha256": "2d2fdc9be5ccb7a47969894ff1da43a994da11bfff298353f94d489c4af37b3a",
+        "asset": "478c68a5-2434-428c-91f9-d678c8760dd6",
+        "blob": "968ca7ae-9a41-4d8a-8628-0cc10a51bf30"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120928_behavior+ecephys.nwb",
+        "bytes": 68337100,
+        "sha256": "96e7f078c6acb89b802b6241a36b9c9e2d04df82c180a63354fd3f7e74357254",
+        "asset": "61dbe78b-58da-4089-b308-96378c5a95b9",
+        "blob": "25dce494-ada5-4308-a09d-f68de2cc6da9"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120924_behavior+ecephys.nwb",
+        "bytes": 600470,
+        "sha256": "9b3c8d80c699bf123be10d9fbff6799923ee3f00e4de34a18e899d4a66ab136a",
+        "asset": "ddd0a953-4515-414c-8298-8bcab813cbd0",
+        "blob": "3390aa38-6a7e-4cb5-add8-9cdb226e3f4c"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120926_behavior+ecephys.nwb",
+        "bytes": 584940,
+        "sha256": "6fb0cdb4397a58d5a8187000194df83c10df54ef1f0b11f656b0ad96da365494",
+        "asset": "63c004fa-8d41-45e9-a299-7d93430cf908",
+        "blob": "98ce1b1e-3be3-41aa-96b5-7565068fc3bf"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120927_behavior+ecephys.nwb",
+        "bytes": 748719,
+        "sha256": "037436d215f547228f36d9b8783c4d803169574cec61e3e315e4a3dee1799e88",
+        "asset": "957bba0f-1554-44bd-a1f5-1871743dbeef",
+        "blob": "c5c38b12-3281-404e-9753-752e9e468763"
+      },
+      {
+        "path": "sub-MonkeyL-held-in-minival/sub-MonkeyL-held-in-minival_ses-20120928_behavior+ecephys.nwb",
+        "bytes": 599583,
+        "sha256": "31b277b158f495f63f880049450c2cd7d8acdd6f0e954887058d6304333453e3",
+        "asset": "335c4811-f96e-4e8b-8865-40c2894ae000",
+        "blob": "f0900ac2-3b86-47a1-80c1-d2df050d7801"
+      },
+      {
+        "path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121004_behavior+ecephys.nwb",
+        "bytes": 2605922,
+        "sha256": "782c1fd090facfb3c50b6a85da8209ca3aea71f66bd4edc13d61fe4a55a3429d",
+        "asset": "1b2e1931-9b22-42bd-b947-a14bd2f81d1b",
+        "blob": "658924cb-811b-47f2-bb5d-9a66e2c883c5"
+      },
+      {
+        "path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121017_behavior+ecephys.nwb",
+        "bytes": 2710214,
+        "sha256": "8dd22c67500445ec1e0c11980475badbba9e960a05db16b78aaaad5502b3c652",
+        "asset": "0b466412-4fb5-4210-96a1-5d913f8e55b4",
+        "blob": "6996c4fd-f9cd-4cc9-a844-d58d91411bb2"
+      },
+      {
+        "path": "sub-MonkeyL-held-out-calib/sub-MonkeyL-held-out-calib_ses-20121024_behavior+ecephys.nwb",
+        "bytes": 3778095,
+        "sha256": "bbeb6c7d66e2c2e9b76506021a6cf8800bc19021b6d1fd03c4eb6de71490bafb",
+        "asset": "3760e2e5-cb9f-40ae-8749-1b249d2e537d",
+        "blob": "7bcf393f-b2e3-4672-b949-07964cb5bbf8"
+      }
+    ]
+  },
+  "m1b": {
+    "dandiset": "001209",
+    "mirror_revision": "8e40bae8726d431cd4d0ffe5e81ae4b9cfced58f",
+    "license": "CC-BY-4.0",
+    "files": [
+      {
+        "path": "sub-MonkeyX-held-in-calib/sub-MonkeyX-held-in-calib_ses-20121206_behavior+ecephys.nwb",
+        "bytes": 59352818,
+        "sha256": "afa9c2f58b4abd187f55711187fe2a75ea6d805e2b781cc86726b8ce2f2360b2",
+        "asset": "21ec556e-047d-4843-8316-a34967bc69fa",
+        "blob": "e5fad61d-6a95-4771-b72a-a767354bc407"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-calib/sub-MonkeyX-held-in-calib_ses-20121207_behavior+ecephys.nwb",
+        "bytes": 52469272,
+        "sha256": "df056afae5eafb00519ed6231d62e4e7bbce331490ab6fe31f215c0667e5bd7f",
+        "asset": "4c3140ea-abe6-4c3c-a2ea-1025e5bef288",
+        "blob": "565e35a6-d637-4bfe-9a48-0a90f858659d"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-calib/sub-MonkeyX-held-in-calib_ses-20121210_behavior+ecephys.nwb",
+        "bytes": 55430880,
+        "sha256": "abecbc8c9bdcaa73b957ef4cfb67d84d02ede3df242877a6d6c1d12f6f0c3ffe",
+        "asset": "12b6eb45-0ade-4781-b812-85d46f63bd90",
+        "blob": "35aa894a-158f-4bd8-bef0-8acf6c7fb50c"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-calib/sub-MonkeyX-held-in-calib_ses-20121212_behavior+ecephys.nwb",
+        "bytes": 57045746,
+        "sha256": "ed878048a2e68cc3cb5cf33bd4b595e2248c5fa61bc019f573ea104ebbb96e96",
+        "asset": "36e04ea3-70d3-4b37-bd3e-a660425bc34e",
+        "blob": "4d3ffc21-5db6-40d3-8dd9-324cb9d97203"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-minival/sub-MonkeyX-held-in-minival_ses-20121206_behavior+ecephys.nwb",
+        "bytes": 480958,
+        "sha256": "e4d0545288168d030267154ef496c50b83069e19693086dde1f0a0671aca6d61",
+        "asset": "991a0302-daff-462e-a909-de0a600452ee",
+        "blob": "022f09a1-bedf-4580-af43-dacdbda616f2"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-minival/sub-MonkeyX-held-in-minival_ses-20121207_behavior+ecephys.nwb",
+        "bytes": 472807,
+        "sha256": "7c22be37fe51b4231622275fcf9404d7a59a4339380eb56c4be72e94c46018de",
+        "asset": "f46177d9-46b8-429f-81ea-09a8a9c496bd",
+        "blob": "868e169f-2ef6-4a51-9e6c-c71372310053"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-minival/sub-MonkeyX-held-in-minival_ses-20121210_behavior+ecephys.nwb",
+        "bytes": 451074,
+        "sha256": "b59a7d592fb92d5043cf135f99c3f0fd543572899097f1317ca4013b4ad2163f",
+        "asset": "2679e2e9-43c4-495f-b867-3e1538021f72",
+        "blob": "cb9afb79-df12-4559-b0ba-7808d60ddc08"
+      },
+      {
+        "path": "sub-MonkeyX-held-in-minival/sub-MonkeyX-held-in-minival_ses-20121212_behavior+ecephys.nwb",
+        "bytes": 530957,
+        "sha256": "31ca85143cc2b728104d8a862199e40c3846b1df63ef4558e7bfd5b8fbf55e4c",
+        "asset": "48d5a9e9-3371-4637-99d1-21e59c292cc5",
+        "blob": "a04f24d9-6027-448c-9581-36a1e7bea346"
+      },
+      {
+        "path": "sub-MonkeyX-held-out-calib/sub-MonkeyX-held-out-calib_ses-20121213_behavior+ecephys.nwb",
+        "bytes": 1588986,
+        "sha256": "3ae1daa1ccc80b02fbe3b89ae307e37ad60481bd8ce4aa3e7b1f5128562cc670",
+        "asset": "a5eb886f-9850-4d3f-b382-2f1117a6c3b7",
+        "blob": "90be3d8b-e1dc-4bf7-9823-02255fd7de8e"
+      },
+      {
+        "path": "sub-MonkeyX-held-out-calib/sub-MonkeyX-held-out-calib_ses-20121214_behavior+ecephys.nwb",
+        "bytes": 3370972,
+        "sha256": "2f1f21ba7010ce371d56e3a558efda0dd60ee6834b1646568caf84e3a10c9119",
+        "asset": "48e20195-bc1b-46d8-a626-9713ac9108ea",
+        "blob": "2eebf29a-af0b-4e5c-95ac-71d847220139"
+      },
+      {
+        "path": "sub-MonkeyX-held-out-calib/sub-MonkeyX-held-out-calib_ses-20121218_behavior+ecephys.nwb",
+        "bytes": 1143953,
+        "sha256": "0a1c8f8e78ea901177b83dd6461f7ff9ad79a41a32aec62301293714f3c60e7d",
+        "asset": "a9838f18-3581-4171-bf31-f4f0371b7ed5",
+        "blob": "464cf278-b764-4e3b-a706-5875e28051f8"
+      },
+      {
+        "path": "sub-MonkeyX-held-out-calib/sub-MonkeyX-held-out-calib_ses-20121219_behavior+ecephys.nwb",
+        "bytes": 1215936,
+        "sha256": "e7f7037bdcea4145a232b205f4ad15b34c03e56e351e0754e844a14183475371",
+        "asset": "1b18af54-d898-4d73-974d-ffc623e5308e",
+        "blob": "d29d202e-8542-4677-9714-771c586117d9"
+      }
+    ]
+  },
+  "m2": {
+    "dandiset": "000953",
+    "mirror_revision": "59e78cadd13200b315e65d026e58c0206f4343af",
+    "license": "CC-BY-4.0",
+    "files": [
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run1_behavior+ecephys.nwb",
+        "bytes": 2397151103,
+        "sha256": "dc40ef63a379ae71bd051cc3c5ec0e6756bc24e5eda604ee5d100a8af3abe91a",
+        "asset": "08243690-f05a-4b1a-8980-6bb6115d67c2",
+        "blob": "c22efb7c-8169-45ee-a349-30bf85101e0f"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run2_behavior+ecephys.nwb",
+        "bytes": 2407211257,
+        "sha256": "fdacf9f9cc55c5b778e5f7ae6c8014520cde038ef6f0dedb5e95ce2c51b0c677",
+        "asset": "ebf0646b-3a66-41e3-b395-1d973bc694ff",
+        "blob": "fce994a6-dbda-4879-aa4a-8efdbe090573"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+        "bytes": 1879943059,
+        "sha256": "757cf61bdbbdad4faaf363a7c6fc570ee3b7815bfa0359cad35cab4447f2fb49",
+        "asset": "8ce86e3b-0166-4a98-b08a-dfb60afe6201",
+        "blob": "5fe1c6d2-e752-4c60-b165-fdaefeb562ea"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+        "bytes": 1866625575,
+        "sha256": "5a11cded250929786d2991d3059b448e30a7e5aa57afc75ff4c514797f28ee1e",
+        "asset": "25ff78b8-62d3-435c-8ae1-a82acc265802",
+        "blob": "f9c2f669-fa45-4a6f-b4a4-3664ec88195b"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run1_behavior+ecephys.nwb",
+        "bytes": 1470730520,
+        "sha256": "f7a8e1288bf1fa225ba8cde85f969d6e5547d937fbb69f531580bec9c8c4f1e0",
+        "asset": "d80bc39d-0052-4468-bb4f-c1137c8ca985",
+        "blob": "eb7460d6-6c32-44da-ae9d-c44a7b11e881"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run2_behavior+ecephys.nwb",
+        "bytes": 1773775197,
+        "sha256": "e9d1bc0968f06bfe820fc3a036324032b35890a295dd8f9ad8b1b33a05e0bcd4",
+        "asset": "43f6c095-b7d3-4599-a9a8-a8b111813a56",
+        "blob": "9fbb79fa-8159-4225-a6e4-07e5ff314512"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-28-Run1_behavior+ecephys.nwb",
+        "bytes": 2137463302,
+        "sha256": "45a41f15110a8c950f2439cddfa0c207179cfa97d1035c7b1776d2b3dba1c601",
+        "asset": "66179cbd-a1a7-4c63-97fe-d92339f20f2d",
+        "blob": "8e1c7342-f8ea-4382-80a6-ca71f71f7402"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-19-Run1_behavior+ecephys.nwb",
+        "bytes": 21196248,
+        "sha256": "fc2a4f58e90eb528dfd31a69b01b29d26c029ca37114b10386d52e4eb84f28e5",
+        "asset": "9df908a2-3381-4486-b52d-358f68424033",
+        "blob": "2c2bd5be-9104-4d26-8216-40929257bebc"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-19-Run2_behavior+ecephys.nwb",
+        "bytes": 15855264,
+        "sha256": "fc8195cf3a10fcb467983c20141dad581da4a49e81de72d141d38b96db531368",
+        "asset": "08b354ca-d8e1-4c67-a84c-893e7c082454",
+        "blob": "d00b8dd6-41bb-4af3-b7e3-bea56ed20273"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+        "bytes": 14449040,
+        "sha256": "ba34874464934308e044270ef2cf4cf657cab61c6535b9464a63436f57754970",
+        "asset": "5f29fc64-32f8-41b1-93e7-82043fd87f72",
+        "blob": "0e557565-3616-4dd3-b39a-b9695970ef48"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+        "bytes": 14278472,
+        "sha256": "9103ac8c202bbfc0f7fca1e658ca39bdb1d1bde7930ee8b93528c329017aa7c4",
+        "asset": "5704e8e3-a8e9-42e1-9c94-f413cea74ba0",
+        "blob": "fa395fa5-69f2-4aa8-85eb-ace60265499d"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-27-Run1_behavior+ecephys.nwb",
+        "bytes": 17341136,
+        "sha256": "b7343ed721df7b50858eb25eb5b3dbba5cc91e393b05dc8bd2659df66486a2b7",
+        "asset": "bc2760ef-f23e-486c-9159-4264aeb514d0",
+        "blob": "e8e07310-b357-4bda-a88a-75bb5454022a"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-27-Run2_behavior+ecephys.nwb",
+        "bytes": 17360784,
+        "sha256": "b6fdaf80e698e7a7e664c3b72161655328be131e29b7366e045f599d63267dd8",
+        "asset": "c32a6c5a-db80-47ce-9501-8afaa1a2e62e",
+        "blob": "486ec2a6-51e1-453b-9e02-33c11db00dc2"
+      },
+      {
+        "path": "sub-MonkeyN-held-in-minival/sub-MonkeyN-held-in-minival_ses-2020-10-28-Run1_behavior+ecephys.nwb",
+        "bytes": 23694592,
+        "sha256": "bc578c5fda5a36a1ad979026277fc3573d2bde541e316f24f9431a01ab502412",
+        "asset": "3381f481-440a-4d80-92e1-0edd9927e060",
+        "blob": "5e7f8acd-a0c8-4b3c-b2ac-67e468300353"
+      },
+      {
+        "path": "sub-MonkeyN-held-out-calib/sub-MonkeyN-held-out-calib_ses-2020-10-30-Run1_behavior+ecephys.nwb",
+        "bytes": 329103743,
+        "sha256": "7f3a2c34684e0bcf6ea69096d7218ca24486a27402e5f07b0dc5010921595e2d",
+        "asset": "62d4ac13-b645-4997-ab79-08d6432ff731",
+        "blob": "455b506b-332e-4dd7-a2ea-cb6e33fd1782"
+      },
+      {
+        "path": "sub-MonkeyN-held-out-calib/sub-MonkeyN-held-out-calib_ses-2020-10-30-Run2_behavior+ecephys.nwb",
+        "bytes": 307734686,
+        "sha256": "57e910fdab4f2834cdacf17b0f5888c972d1e2c75ab16c1059ae5723cd901490",
+        "asset": "737b51aa-a009-4ceb-b6a8-2d68a34b9909",
+        "blob": "6ea13ba0-fc15-4b19-85c5-b6a128a0d72f"
+      },
+      {
+        "path": "sub-MonkeyN-held-out-calib/sub-MonkeyN-held-out-calib_ses-2020-11-18-Run1_behavior+ecephys.nwb",
+        "bytes": 303915197,
+        "sha256": "1f7e27989f0a2ec58d3d8c4b3cadb482c136c647934514d91476e14d1658e25e",
+        "asset": "f5d42e29-efe9-48ff-b0ae-ff1d0c2dc696",
+        "blob": "f64b30b3-cdf5-4bf4-9b40-1b5591f483e2"
+      },
+      {
+        "path": "sub-MonkeyN-held-out-calib/sub-MonkeyN-held-out-calib_ses-2020-11-19-Run1_behavior+ecephys.nwb",
+        "bytes": 367545853,
+        "sha256": "d621a056947723d4ac50b70d0b8688f456f0a046ed2a97c15cd77962e142c83d",
+        "asset": "0395a19a-467f-4c7c-8fdb-c21893da3923",
+        "blob": "ed51187b-27ee-48d3-9cff-8e33846526b8"
+      },
+      {
+        "path": "sub-MonkeyN-held-out-calib/sub-MonkeyN-held-out-calib_ses-2020-11-24-Run1_behavior+ecephys.nwb",
+        "bytes": 267286366,
+        "sha256": "0f8e3c6fc3afbecfc623626f19ee30c4a0f0008b475a4c0d06065d326d69ff7d",
+        "asset": "ca032164-b5ba-4dda-ab18-8bbc93a595b3",
+        "blob": "44396262-64ab-4a0c-bb39-1f88c5b03915"
+      },
+      {
+        "path": "sub-MonkeyN-held-out-calib/sub-MonkeyN-held-out-calib_ses-2020-11-24-Run2_behavior+ecephys.nwb",
+        "bytes": 283710806,
+        "sha256": "b1d7fec18eaf36ac4ef327d82a7ab6d89e1db5eb9c5653b727b6390135cc15ba",
+        "asset": "b173e285-c992-490d-a539-08c2843326a3",
+        "blob": "effef999-ec75-46ec-85b3-4ae27b8c4da8"
+      }
+    ]
+  }
+}
