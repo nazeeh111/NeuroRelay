@@ -134,8 +134,8 @@ def fit_kalman(runs):
 class StartupMLP(MLP):
     """Use preceding samples during the first block, then ordinary MLP normalization."""
 
-    def __init__(self, model, head, *, limits=Limits()):
-        super().__init__(model, head, "running", limits=limits)
+    def __init__(self, model, head, policy="running", *, limits=Limits(), ordinal=1):
+        super().__init__(model, head, policy, limits=limits, ordinal=ordinal)
 
     def _reset_state(self):
         super()._reset_state()

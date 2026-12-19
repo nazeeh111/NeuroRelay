@@ -47,12 +47,12 @@ def open_session(
     if decoder == "ridge":
         return Controller(model, policy or "relay", limits=limits, ordinal=ordinal)
     if decoder in ("mlp", "startup"):
-        if decoder == "startup" and policy is not None:
-            raise ValueError("startup uses a fixed neural-only preprocessing rule")
         with np.load(_member(root, receipt, "mlp.npz"), allow_pickle=False) as arrays:
             head = Nonlinear(**dict(arrays))
         if decoder == "startup":
-            return StartupMLP(model, head, limits=limits)
+            return StartupMLP(
+                model, head, policy or "running", limits=limits, ordinal=ordinal
+            )
         return MLP(model, head, policy or "running", limits=limits, ordinal=ordinal)
     if policy is not None:
         raise ValueError("Kalman and SPINT do not implement a separate request policy")
