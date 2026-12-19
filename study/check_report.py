@@ -25,6 +25,7 @@ if __name__ == "__main__":
         "inventory",
         "clocks",
         "startup",
+        "diagnostic",
     ):
         payload = Path(f"runs/{stage}.json").read_bytes()
         doc = json.loads(payload)
