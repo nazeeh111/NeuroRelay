@@ -1,0 +1,95 @@
+{
+  "phase": "public held-in minival only",
+  "training": "same-date later segments",
+  "excluded_prefix": {
+    "20120924": {
+      "spike_rows_matched": 806,
+      "bins": 806,
+      "mask_rows_matched": 806,
+      "omitted_training_bins": 906,
+      "training_bins": 181592,
+      "training_labels": 54597
+    },
+    "20120926": {
+      "spike_rows_matched": 652,
+      "bins": 652,
+      "mask_rows_matched": 652,
+      "omitted_training_bins": 752,
+      "training_bins": 171573,
+      "training_labels": 54219
+    },
+    "20120927": {
+      "spike_rows_matched": 1038,
+      "bins": 1039,
+      "mask_rows_matched": 1039,
+      "omitted_training_bins": 1139,
+      "training_bins": 176467,
+      "training_labels": 48973
+    },
+    "20120928": {
+      "spike_rows_matched": 727,
+      "bins": 727,
+      "mask_rows_matched": 727,
+      "omitted_training_bins": 827,
+      "training_bins": 159609,
+      "training_labels": 54521
+    }
+  },
+  "metrics": {
+    "Normalized Latency": 0.00032160995024309557,
+    "Held In R2 Mean": 0.5539426750446322,
+    "Held In R2 Std.": 0.13470019442047182
+  },
+  "independent_r2": [
+    0.5623284051807074,
+    0.3364049502613824,
+    0.6178289383962592,
+    0.6992084063401798
+  ],
+  "inputs": [
+    {
+      "run": "20120924",
+      "bins": 806,
+      "permitted": 252,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    },
+    {
+      "run": "20120926",
+      "bins": 652,
+      "permitted": 256,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    },
+    {
+      "run": "20120927",
+      "bins": 1039,
+      "permitted": 255,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    },
+    {
+      "run": "20120928",
+      "bins": 727,
+      "permitted": 262,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    }
+  ]
+}
