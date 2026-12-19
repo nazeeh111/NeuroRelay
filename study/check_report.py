@@ -13,8 +13,10 @@ def notice(title, text):
 
 if __name__ == "__main__":
     stage = os.environ["STAGE"]
-    if stage in ("native", "pilot"):
+    if stage in ("native", "pilot", "within", "tune"):
         payload = Path(f"runs/{stage}.json").read_bytes()
         doc = json.loads(payload)
         notice(f"{stage} sha256", hashlib.sha256(payload).hexdigest())
-        notice(f"{stage} summary", json.dumps(doc, separators=(",", ":")))
+        message = json.dumps(doc, separators=(",", ":"))
+        for i in range(0, len(message), 3400):
+            notice(f"{stage} part {i // 3400:03d}", message[i : i + 3400])

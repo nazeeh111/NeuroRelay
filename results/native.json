@@ -1,0 +1,67 @@
+{
+  "phase": "public held-in minival only",
+  "training": "20120924",
+  "excluded_prefix": {
+    "spike_rows_matched": 806,
+    "bins": 806,
+    "mask_rows_matched": 806,
+    "omitted_training_bins": 906
+  },
+  "metrics": {
+    "Normalized Latency": 0.00031888484954833984,
+    "Held In R2 Mean": -0.9686286497752847,
+    "Held In R2 Std.": 1.2115144777543987
+  },
+  "independent_r2": [
+    0.5623284051807074,
+    -2.4652134887821475,
+    -1.7879627834142853,
+    -0.18366673208541284
+  ],
+  "inputs": [
+    {
+      "run": "20120924",
+      "bins": 806,
+      "permitted": 252,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    },
+    {
+      "run": "20120926",
+      "bins": 652,
+      "permitted": 256,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    },
+    {
+      "run": "20120927",
+      "bins": 1039,
+      "permitted": 255,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    },
+    {
+      "run": "20120928",
+      "bins": 727,
+      "permitted": 262,
+      "trials": 2,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    }
+  ]
+}
