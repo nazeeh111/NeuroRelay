@@ -10,6 +10,7 @@ from neurorelay import Model, open_session
 from neurorelay.alternatives import Nonlinear
 from neurorelay.handoff import ClippedMLP
 from study.feedback import ARMS, compare
+from study.feedback_analysis import characterize, meets, validate
 from study.recordings import Run
 from study.replay import play
 
@@ -80,6 +81,18 @@ def test_seven_policies_share_the_released_weights_and_transform():
     )
     out = compare(r, d, True)
     assert tuple(out) == ARMS
+    report = json.loads((d / "report.json").read_text())
+    report.update(results=[v.stats for v in out.values()], test=[r.audit()])
+    for row in report["results"]:
+        validate(row, r.dataset, report["learning"])
+    analysis = characterize(report)
+    # A single date and an unpopulated comparison can never certify timing.
+    assert not meets(analysis["pairs"]["no_request_minus_fixed"])
+    assert not meets(analysis["pairs"]["matched_minus_cap_delayed"], timing=True)
+    assert not meets(None, timing=True)
+    damaged = {**out["relay"].stats, "base_checks": 4}
+    with pytest.raises(ValueError, match="boundary"):
+        validate(damaged, r.dataset, report["learning"])
     assert out["no_request"].stats["requests"] == 0
     for k in ("fixed", "delayed"):
         assert out[k].stats["labels"] == 900
@@ -90,3 +103,69 @@ def test_seven_policies_share_the_released_weights_and_transform():
     np.testing.assert_array_equal(out["no_request"].offline, old.offline)
     with pytest.raises(ValueError, match="unsupported clipped"):
         open_session(d, decoder="clipped", policy="retain")
+
+
+def test_a_missing_animal_or_identical_start_cannot_prove_better_timing():
+    from copy import deepcopy
+
+    v = {
+        "mean": 0.04,
+        "interval": [0.02, 0.06],
+        "subjects": dict.fromkeys("CJMT", 0.04),
+    }
+    costs = {
+        k: {"mean": 0}
+        for k in ("service", "availability", "occupied_s", "calibration_s")
+    }
+    case = dict(
+        files=9,
+        same_start=2,
+        animals=list("CJMT"),
+        within_budget=True,
+        effects=dict(r2=deepcopy(v), offline_r2=deepcopy(v), **costs),
+    )
+    assert meets(case, pooled=True, timing=True)
+    without_j = deepcopy(case)
+    without_j["animals"].remove("J")
+    for k in ("r2", "offline_r2"):
+        del without_j["effects"][k]["subjects"]["J"]
+    assert not meets(without_j, pooled=True, timing=True)
+    identical = deepcopy(case)
+    identical["same_start"] = 9
+    assert not meets(identical, pooled=True, timing=True)
+    case["effects"]["offline_r2"].update(mean=0.0, interval=[0.0, 0.0])
+    assert not meets(case, pooled=True, timing=True)
+
+
+def test_commit_uses_refreshed_nonconstant_base_on_the_same_third_block():
+    from study.replay import r2
+
+    r = example(1500)
+    r.x[500:1000] += 9
+    r.y[:, 0] = 18 + np.sin(np.arange(1500))
+    head = Nonlinear(
+        np.ones((1, 1)), np.full(1, 4.0), np.ones((1, 1)), np.full(1, -4.0)
+    )
+
+    def replay(policy):
+        return play(
+            r,
+            ClippedMLP(model(policy).model, head, policy),
+            timer=lambda: 0,
+            keep_offline=True,
+            audit_base=True,
+        )
+
+    paid = replay("fixed")
+    baseline = replay("no_request")
+    assert paid.stats["ledger"][0]["status"] == "accepted"
+    mask = r.mask[1000:]
+
+    def score(values):
+        return r2(r.y[1000:], values, mask)
+
+    actual = score(paid.offline[1000:])
+    expected = actual - score(baseline.offline[1000:])
+    old = paid.base_history[0](r.x[1000:].astype(float))
+    assert abs(expected - (actual - score(old))) > 0.02
+    assert paid.windows[1]["commit_delta"] == pytest.approx(expected)
