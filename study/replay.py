@@ -60,6 +60,7 @@ class PaidLabels:
         self.run = run
         self.occupancy = occupancy
         self.present = present
+        self.eligible = np.ones(len(present), bool)
         self.enabled = enabled
         self.now = 0
         self.last = 0
@@ -77,7 +78,11 @@ class PaidLabels:
         self.last = self.now
         if self.enabled:
             rows = (
-                np.flatnonzero(self.run.mask[start:stop] & self.present[start:stop])
+                np.flatnonzero(
+                    self.run.mask[start:stop]
+                    & self.present[start:stop]
+                    & self.eligible[start:stop]
+                )
                 + start
             )
         else:
@@ -120,13 +125,26 @@ def recovery(rows, start, floor, n):
     return dict(recovered=False, seconds=round((n - start) * DT, 4))
 
 
-def play(r, engine, *, fault="natural", labels=True, name=None):
+def after_loss(rows, floor, n):
+    first = next(
+        (v for v in rows if v["quality"] is not None and v["quality"] < floor), None
+    )
+    if first is None:
+        return None
+    return dict(loss_at=first["end"], **recovery(rows, first["end"], floor, n))
+
+
+def play(r, engine, *, fault="natural", labels=True, name=None, timer=perf_counter_ns):
     x, present, origin = deliver(r, fault)
     n = len(x)
     paid = np.zeros(n, bool)
     output = np.zeros(n, bool)
     predictions = np.empty_like(r.y, dtype=np.float64)
     latency = np.empty(n, dtype=np.int64)
+    queued = np.empty(n, dtype=np.int64)
+    arrival = np.rint((r.clock - r.clock[0]) * 1e9).astype(np.int64).tolist()
+    completion = 0
+    ready = 0
     gate = PaidLabels(r, paid, present, labels)
     boundaries = set(r.breaks())
     events = []
@@ -137,14 +155,22 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
     # included in process totals. Explicit offline scoring starts below.
     start_cpu = process_time_ns()
     for i, counts in enumerate(x):
-        start = perf_counter_ns()
+        start = timer()
         if i in boundaries:
             engine.interrupt()
             previous = engine.active
         gate.now = i + 1
         paid[i] = engine.calibrating
+        if paid[i] and arrival[i] < ready:
+            gate.eligible[i] = False
         result = engine.push(counts if present[i] else None, feedback=gate)
-        latency[i] = perf_counter_ns() - start
+        elapsed = timer() - start
+        latency[i] = elapsed
+        completion = max(completion, arrival[i]) + elapsed
+        queued[i] = completion - arrival[i]
+        if result.event is not None and result.event["request"]:
+            ready = completion
+            engine.requests[-1]["response_ms"] = queued[i].item() / 1e6
         predictions[i] = result.prediction
         output[i] = result.available
         if result.calibrating != paid[i]:
@@ -152,6 +178,10 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
         if result.event is not None:
             if result.event["action"] == "recalibrate":
                 candidate = engine.saved
+                if engine.policy == "full_fit":
+                    # Full fit has no previous patch. Isolate the paid change
+                    # against the just-updated, label-free normalization.
+                    commits.append((result.event, engine.mapping, engine.active))
             if result.event["action"] == "accept" and candidate is not None:
                 commits.append((result.event, candidate, engine.active))
             events.append((result.event, previous, engine.active))
@@ -174,9 +204,10 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
     # All remaining code is audit or outcome scoring. No live object receives it.
     ms = latency / 1e6
     # Deadline misses propagate on a sequential worker until the queue drains.
-    work = np.cumsum(latency - 20_000_000)
-    backlog = work - np.minimum.accumulate(np.minimum(0, work))
-    late = backlog > 0
+    late = queued > 20_000_000
+    for item in engine.requests:
+        a = item["start"]
+        item["ineligible_bins"] = int((~gate.eligible[a : a + item["observed"]]).sum())
     valid = output & ~late
     service = valid & ~paid
     scored = predictions.copy()
@@ -262,8 +293,6 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
                 rows_by_start[ev["start"]]["commit_delta"] = delta
                 accepted.append(delta)
                 continue
-            if ev["action"] == "recalibrate" and engine.policy == "full_fit":
-                accepted.append(delta)
             rows_by_start[ev["start"]]["harm_delta"] = delta
             harm.append(delta)
             counts = action_counts.setdefault(
@@ -312,6 +341,10 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
     unknown = harm.count(None)
     section = slice(WINDOW, 3 * WINDOW)
     stats = dict(
+        request_late_bins=int((~gate.eligible).sum()),
+        queued_p99_ms=float(np.percentile(queued, 99) / 1e6),
+        queued_max_ms=float(np.max(queued) / 1e6),
+        after_loss=after_loss(rows, floor, n),
         exposure_bins=int(len(x[section])),
         exposure_r2=r2(r.y[section], scored[section], r.mask[section]),
         post_exposure_r2=r2(
@@ -383,7 +416,7 @@ def interval(run, pred, relay):
     """
     blocks = []
     for a, b in run.segments():
-        for i in range(a, b, 1000):
+        for i in range(a, b - 999, 1000):
             ids = np.flatnonzero(run.mask[i : min(i + 1000, b)]) + i
             t = run.y[ids]
             blocks.append(
@@ -396,8 +429,14 @@ def interval(run, pred, relay):
                 ]
             )
     data = np.asarray(blocks)
-    count = int(np.sum(data[:, 0] > 0))
-    info = dict(blocks=len(data), scored=count, r2=None, relay_difference=None)
+    count = int(np.sum(data[:, 0] > 0)) if blocks else 0
+    info = dict(
+        tail_bins=len(run.x) - 1000 * len(data),
+        blocks=len(data),
+        scored=count,
+        r2=None,
+        relay_difference=None,
+    )
     if count < 5:
         return info
     rng = np.random.default_rng(2049)

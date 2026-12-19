@@ -60,6 +60,7 @@ class Controller:
         self.policy = policy
         self.ordinal = ordinal
         self.t = 0
+        self.next_due = 15000
         self.closed = False
         self.requests = []
         self.occupied = 0
@@ -116,7 +117,8 @@ class Controller:
         )
 
     def _trigger(self, raw, corrected, ok):
-        if self.policy == "periodic" and self.t % 15000 == 0:
+        if self.policy == "periodic" and self.t >= self.next_due:
+            self.next_due = (self.t // 15000 + 1) * 15000
             return "five minute schedule"
         if self.requests or not ok:
             return None

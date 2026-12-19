@@ -18,7 +18,7 @@ from neurorelay.controller import POLICIES, TUNED_LAGS, TUNED_PENALTY
 from .export import receipt, reload, save_heads, write_json
 from .learned import EPOCHS, SEED, Spint, train
 from .partition import checkpoint, prepare, setup, training_rows
-from .recordings import check_runs
+from .recordings import check_runs, files, session
 from .replay import FAULTS, common, interval, play, r2
 
 EXTRA = (
@@ -166,6 +166,7 @@ def main():
         raise FileExistsError("select a fresh run directory with RUN_ROOT")
     folder.mkdir(parents=True, exist_ok=True)
     models, meta, costs = build(train_runs, thresholds, folder)
+    costs["mlp"]["within"] &= costs["mlp"]["cpu_s"] + costs["ridge"]["cpu_s"] <= 900
     print("Fit complete", costs, flush=True)
     system = info()
     if any(lib["num_threads"] != 1 for lib in system["libraries"]):
@@ -178,6 +179,14 @@ def main():
         model=meta,
         thresholds=asdict(thresholds),
         train=[r.audit() for r in train_runs],
+        pilot_source=train_runs[0].key,
+        pilot_cut=int((len(train_runs[0].x) + train_runs[0].prefix) * 0.65),
+        input_digest={
+            a["path"].split("/")[-1]: a["sha256"]
+            for a in files(cohort)
+            if not trial
+            or session(a["path"]) in {train_runs[0].key, session(assets[0]["path"])}
+        },
         test=[],
         results=[],
     )
@@ -232,6 +241,15 @@ def main():
                         paired_r2=r2(run.y, o.pred, pair),
                         paired_relay=r2(run.y, results["relay"].pred, pair),
                     )
+                    if name.startswith("mlp"):
+                        shared = run.mask & o.service & results["mlp_relay"].service
+                        o.stats.update(
+                            mlp_paired_bins=int(shared.sum()),
+                            mlp_paired_r2=r2(run.y, o.pred, shared),
+                            mlp_paired_relay=r2(
+                                run.y, results["mlp_relay"].pred, shared
+                            ),
+                        )
                     o.stats["interval"] = interval(run, o.pred, results["relay"].pred)
                     report["results"].append(o.stats)
                 print("Finished", run.key, fault, len(results), flush=True)
