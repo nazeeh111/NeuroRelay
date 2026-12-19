@@ -1,0 +1,185 @@
+{
+  "m1a": {
+    "prefix": {
+      "20120924": {
+        "bins": 806,
+        "matching_counts": 806,
+        "matching_mask": 806,
+        "common_targets": 252,
+        "matching_targets": 0,
+        "training_date": true,
+        "removed": 906
+      },
+      "20120926": {
+        "bins": 652,
+        "matching_counts": 652,
+        "matching_mask": 652,
+        "common_targets": 256,
+        "matching_targets": 0,
+        "training_date": true,
+        "removed": 752
+      },
+      "20120927": {
+        "bins": 1039,
+        "matching_counts": 1038,
+        "matching_mask": 1039,
+        "common_targets": 255,
+        "matching_targets": 0,
+        "training_date": false,
+        "removed": null
+      },
+      "20120928": {
+        "bins": 727,
+        "matching_counts": 727,
+        "matching_mask": 727,
+        "common_targets": 262,
+        "matching_targets": 0,
+        "training_date": false,
+        "removed": null
+      }
+    },
+    "training": [
+      "20120924",
+      "20120926"
+    ],
+    "training_labels": 108816,
+    "resets": 4,
+    "independent_by_date": {
+      "20120924": 0.4938238760182607,
+      "20120926": 0.381419968906739,
+      "20120927": 0.571506904746681,
+      "20120928": 0.6096417017559289
+    },
+    "native": {
+      "Normalized Latency": 0.0018927284860729282,
+      "Held In R2 Mean": 0.5140981128569024,
+      "Held In R2 Std.": 0.08723371098291034
+    }
+  },
+  "m1b": {
+    "prefix": {
+      "20121206": {
+        "bins": 614,
+        "matching_counts": 614,
+        "matching_mask": 614,
+        "common_targets": 269,
+        "matching_targets": 0,
+        "training_date": true,
+        "removed": null
+      },
+      "20121207": {
+        "bins": 583,
+        "matching_counts": 583,
+        "matching_mask": 583,
+        "common_targets": 265,
+        "matching_targets": 0,
+        "training_date": true,
+        "removed": null
+      },
+      "20121210": {
+        "bins": 514,
+        "matching_counts": 514,
+        "matching_mask": 514,
+        "common_targets": 249,
+        "matching_targets": 0,
+        "training_date": false,
+        "removed": null
+      },
+      "20121212": {
+        "bins": 765,
+        "matching_counts": 765,
+        "matching_mask": 765,
+        "common_targets": 269,
+        "matching_targets": 0,
+        "training_date": false,
+        "removed": null
+      }
+    }
+  },
+  "m2": {
+    "prefix": {
+      "20201019Run1": {
+        "bins": 173,
+        "matching_counts": 172,
+        "matching_mask": 173,
+        "common_targets": 173,
+        "matching_targets": 160,
+        "training_date": true,
+        "removed": 273
+      },
+      "20201019Run2": {
+        "bins": 129,
+        "matching_counts": 128,
+        "matching_mask": 129,
+        "common_targets": 129,
+        "matching_targets": 115,
+        "training_date": true,
+        "removed": 229
+      },
+      "20201020Run1": {
+        "bins": 117,
+        "matching_counts": 117,
+        "matching_mask": 117,
+        "common_targets": 117,
+        "matching_targets": 104,
+        "training_date": true,
+        "removed": 217
+      },
+      "20201020Run2": {
+        "bins": 116,
+        "matching_counts": 115,
+        "matching_mask": 116,
+        "common_targets": 116,
+        "matching_targets": 102,
+        "training_date": true,
+        "removed": 216
+      },
+      "20201027Run1": {
+        "bins": 141,
+        "matching_counts": 140,
+        "matching_mask": 141,
+        "common_targets": 141,
+        "matching_targets": 128,
+        "training_date": false,
+        "removed": null
+      },
+      "20201027Run2": {
+        "bins": 141,
+        "matching_counts": 141,
+        "matching_mask": 141,
+        "common_targets": 141,
+        "matching_targets": 128,
+        "training_date": false,
+        "removed": null
+      },
+      "20201028Run1": {
+        "bins": 194,
+        "matching_counts": 193,
+        "matching_mask": 194,
+        "common_targets": 194,
+        "matching_targets": 181,
+        "training_date": false,
+        "removed": null
+      }
+    },
+    "training": [
+      "20201019Run1",
+      "20201019Run2",
+      "20201020Run1",
+      "20201020Run2"
+    ],
+    "training_labels": 70237,
+    "resets": 7,
+    "independent_by_date": {
+      "20201019": 0.08271062243227645,
+      "20201020": 0.5168253997383943,
+      "20201027": 0.16840555856414852,
+      "20201028": 0.05024424505117697
+    },
+    "native": {
+      "Normalized Latency": 0.0025764535136086064,
+      "Held In R2 Mean": 0.20454645644649905,
+      "Held In R2 Std.": 0.18538975552513207
+    }
+  }
+}

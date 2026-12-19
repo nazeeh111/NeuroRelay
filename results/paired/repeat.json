@@ -1,0 +1,32 @@
+{
+  "first": {
+    "code": "68a09896139f012053a749fc06ef59013b2f766e",
+    "run": "50519582143",
+    "files": {
+      "report.json": "7b2c876d3a307236c4069be943aee83b3fdcc9898393ebc3a5a09ac6ac6dc3a0",
+      "windows.json": "e7289128d7d6f2f06e0b09687177002dfe9af966dfe13147172254aad6a9f899"
+    }
+  },
+  "second": {
+    "code": "fe9e2caec1dd3d944725e3f7596790f7e622fb66",
+    "run": "50520887336",
+    "files": {
+      "report.json": "8d8cfa2efdeaa3ea30ec0991062cd0070a56ac9c3602250c907de85d38eab515",
+      "windows.json": "5a3da61b1a2f5d2f18a59fd80b2c9d1ca35d5481a9a2bd1894981ceb8feab0d4"
+    }
+  },
+  "replicates": {
+    "m1a": {
+      "rows": 40,
+      "max_predeadline_r2_difference": 5.551115123125783e-16
+    },
+    "m1b": {
+      "rows": 48,
+      "max_predeadline_r2_difference": 2.220446049250313e-16
+    },
+    "m2": {
+      "rows": 72,
+      "max_predeadline_r2_difference": 2.220446049250313e-16
+    }
+  }
+}

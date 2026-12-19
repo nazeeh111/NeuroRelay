@@ -121,83 +121,7 @@ def audit(report):
             (r["bins"], r["permitted"]) == lengths[r["run"]] and r["cohort"] == animal,
             "run mismatch",
         )
-        require(
-            r["requests"] == len(r["ledger"])
-            and r["calibration_s"] == 20 * r["requests"],
-            "free calibration",
-        )
-        require(
-            np.isclose(r["occupied_s"], sum(a["observed"] for a in r["ledger"]) * 0.02),
-            "unpriced input",
-        )
-        last = 0
-        for a in r["ledger"]:
-            require(
-                a["start"] >= last
-                and a["stop"] == a["start"] + 1000
-                and a["charged_s"] == 20
-                and 0 <= a["observed"] <= min(1000, r["bins"] - a["start"]),
-                "bad reservation extent",
-            )
-            require(a["status"] != "pending", "unresolved reservation")
-            last = a["stop"]
-        for rel in r["releases"]:
-            require(
-                rel["released"] == rel["stop"] + 50 == rel["start"] + 500,
-                "feedback timing",
-            )
-            require(
-                any(
-                    a["start"] <= rel["start"]
-                    and a["start"] + a["observed"] >= rel["released"]
-                    for a in r["ledger"]
-                ),
-                "unpaid release",
-            )
-        require(
-            sum(a["fit_labels"] + a["audit_labels"] for a in r["ledger"])
-            == r["labels"]
-            == sum(a["count"] for a in r["releases"]),
-            "labels disagree",
-        )
-        require(
-            not r["policy"].startswith("blind_") or r["labels"] == 0, "blind labels"
-        )
-        require(
-            0 <= r["labels"] <= r["permitted"]
-            and r["unknown"] + r["harmful"] <= r["updates"],
-            "impossible counts",
-        )
-        require(
-            np.isclose(r["downtime_s"], (r["bins"] - r["service_bins"]) * 0.02)
-            and r["occupied_s"] <= r["downtime_s"] + 1e-6,
-            "downtime mismatch",
-        )
-        require(
-            np.isclose(r["availability"], 1 - r["missing"] / r["bins"])
-            and r["missing"] <= r["abstentions"] + r["deadline_misses"],
-            "abstention mismatch",
-        )
-        require(
-            r["abstentions"]
-            == (
-                sum(1 for j in range(500, min(1500, r["bins"])) if (j - 500) % 100 < 6)
-                if r["fault"] == "timing"
-                else 0
-            ),
-            "unexplained abstention",
-        )
-        if r["r2"] is not None:
-            require(
-                np.isclose(
-                    r["cost_s"],
-                    r["calibration_s"]
-                    + r["downtime_s"]
-                    + r["cpu_s"]
-                    + r["duration_s"] * (1 - r["r2"]),
-                ),
-                "cost mismatch",
-            )
+        audit_row(r)
     if not rehearsal:
         require(
             report["input_digest"]
@@ -219,6 +143,98 @@ def audit(report):
                 "untracked change",
             )
     return True
+
+
+def audit_row(r):
+    """Accounting identities that hold even without access to the original signals."""
+    require(
+        r["requests"] == len(r["ledger"]) and r["calibration_s"] == 20 * r["requests"],
+        "free calibration",
+    )
+    require(
+        np.isclose(r["occupied_s"], sum(a["observed"] for a in r["ledger"]) * 0.02),
+        "unpriced input",
+    )
+    last = 0
+    for a in r["ledger"]:
+        require(
+            a["start"] >= last
+            and a["stop"] == a["start"] + 1000
+            and a["charged_s"] == 20
+            and 0 <= a["observed"] <= min(1000, r["bins"] - a["start"]),
+            "bad reservation extent",
+        )
+        require(a["status"] != "pending", "unresolved reservation")
+        last = a["stop"]
+    for rel in r["releases"]:
+        require(
+            rel["released"] == rel["stop"] + 50 == rel["start"] + 500,
+            "feedback timing",
+        )
+        require(
+            any(
+                a["start"] <= rel["start"]
+                and a["start"] + a["observed"] >= rel["released"]
+                for a in r["ledger"]
+            ),
+            "unpaid release",
+        )
+    require(
+        sum(a["fit_labels"] + a["audit_labels"] for a in r["ledger"])
+        == r["labels"]
+        == sum(a["count"] for a in r["releases"]),
+        "labels disagree",
+    )
+    require("blind_" not in r["policy"] or r["labels"] == 0, "blind labels")
+    require(
+        0 <= r["labels"] <= r["permitted"]
+        and r["unknown"] + r["harmful"] <= r["updates"],
+        "impossible counts",
+    )
+    require(
+        np.isclose(r["downtime_s"], (r["bins"] - r["service_bins"]) * 0.02)
+        and r["occupied_s"] <= r["downtime_s"] + 1e-6,
+        "downtime mismatch",
+    )
+    require(
+        np.isclose(r["availability"], 1 - r["missing"] / r["bins"])
+        and r["missing"] <= r["abstentions"] + r["deadline_misses"],
+        "abstention mismatch",
+    )
+    require(
+        r["abstentions"]
+        == (
+            sum(1 for j in range(500, min(1500, r["bins"])) if (j - 500) % 100 < 6)
+            if r["fault"] == "timing"
+            else 0
+        ),
+        "unexplained abstention",
+    )
+    if r["r2"] is not None:
+        require(
+            np.isclose(
+                r["cost_s"],
+                r["calibration_s"]
+                + r["downtime_s"]
+                + r["cpu_s"]
+                + r["duration_s"] * (1 - r["r2"]),
+            ),
+            "cost mismatch",
+        )
+    require(
+        np.isclose(r["unfilled_s"] + r["occupied_s"], r["calibration_s"]),
+        "unpaid portion of a truncated request",
+    )
+    require(
+        np.isclose(r["service"], r["service_bins"] / r["bins"])
+        and r["bins"] - r["service_bins"] <= round(r["occupied_s"] * 50) + r["missing"],
+        "service union mismatch",
+    )
+    require(
+        len({release["start"] for release in r["releases"]}) == len(r["releases"])
+        and all(0 <= rel["count"] <= 450 for rel in r["releases"]),
+        "duplicate release or excess label count",
+    )
 
 
 def date_means(rows, key):
