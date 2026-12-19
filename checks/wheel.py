@@ -48,7 +48,7 @@ def installed(root):
     assert len(folders) == 10
     for folder in folders:
         c = 64 if folder.name in ("m1a", "m1b") else 96
-        for decoder in ("ridge", "mlp", "startup", "kalman"):
+        for decoder in ("ridge", "mlp", "startup", "kalman", "clipped"):
             stream = neurorelay.open_session(
                 folder,
                 decoder=decoder,

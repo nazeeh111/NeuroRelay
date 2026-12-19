@@ -51,9 +51,13 @@ def open_session(
     limits = Limits(**meta["limits"])
     if decoder == "ridge":
         return Controller(model, policy or "relay", limits=limits, ordinal=ordinal)
-    if decoder in ("mlp", "startup"):
+    if decoder in ("mlp", "startup", "clipped"):
         with np.load(_member(root, receipt, "mlp.npz"), allow_pickle=False) as arrays:
             head = Nonlinear(**dict(arrays))
+        if decoder == "clipped":
+            from .handoff import ClippedMLP
+
+            return ClippedMLP(model, head, policy or "no_request", limits=limits)
         if handoff is not None:
             from .handoff import HandoffMLP
 

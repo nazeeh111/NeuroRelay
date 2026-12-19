@@ -6,7 +6,7 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer, guard, dose, change, licenses, refit, verify, transition, handoff]
+        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer, guard, dose, change, licenses, refit, verify, transition, handoff, feedback]
         required: true
       cohort:
         description: Cohort for full study (other stages have fixed inputs)
@@ -52,7 +52,7 @@ jobs:
               sh study/spint.sh
               module=suite
               ;;
-            guard|dose|verify|handoff) module="$STAGE" ;;
+            guard|dose|verify|handoff|feedback) module="$STAGE" ;;
             change) module=recheck ;;
             paired|stress|transfer) module=paired ;;
             recheck) sh study/spint.sh; module=recheck ;;
@@ -71,14 +71,14 @@ jobs:
           fi
           python -m study.check_report
           git diff --exit-code
-      - if: inputs.stage != 'trial' && inputs.stage != 'study' && inputs.stage != 'reaching' && inputs.stage != 'paired' && inputs.stage != 'stress' && inputs.stage != 'transfer' && inputs.stage != 'guard' && inputs.stage != 'dose' && inputs.stage != 'refit' && inputs.stage != 'handoff'
+      - if: inputs.stage != 'trial' && inputs.stage != 'study' && inputs.stage != 'reaching' && inputs.stage != 'paired' && inputs.stage != 'stress' && inputs.stage != 'transfer' && inputs.stage != 'guard' && inputs.stage != 'dose' && inputs.stage != 'refit' && inputs.stage != 'handoff' && inputs.stage != 'feedback'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ inputs.stage }}
           path: runs/${{ inputs.stage }}.json
           if-no-files-found: error
           retention-days: 5
-      - if: inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired' || inputs.stage == 'stress' || inputs.stage == 'transfer' || inputs.stage == 'guard' || inputs.stage == 'dose' || inputs.stage == 'refit' || inputs.stage == 'handoff'
+      - if: inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired' || inputs.stage == 'stress' || inputs.stage == 'transfer' || inputs.stage == 'guard' || inputs.stage == 'dose' || inputs.stage == 'refit' || inputs.stage == 'handoff' || inputs.stage == 'feedback'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: reports
@@ -94,7 +94,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   record:
-    if: inputs.record && github.ref == 'refs/heads/main' && (inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired' || inputs.stage == 'stress' || inputs.stage == 'transfer' || inputs.stage == 'guard' || inputs.stage == 'dose' || inputs.stage == 'refit' || inputs.stage == 'handoff')
+    if: inputs.record && github.ref == 'refs/heads/main' && (inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired' || inputs.stage == 'stress' || inputs.stage == 'transfer' || inputs.stage == 'guard' || inputs.stage == 'dose' || inputs.stage == 'refit' || inputs.stage == 'handoff' || inputs.stage == 'feedback')
     needs: reproduce
     permissions:
       contents: write

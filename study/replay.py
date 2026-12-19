@@ -123,6 +123,7 @@ class Outcome:
     service: np.ndarray
     valid: np.ndarray
     offline: np.ndarray | None = None
+    base_history: tuple | None = None
 
 
 def recovery(rows, start, floor, n):
@@ -167,6 +168,7 @@ def play(
     packet_guard=None,
     quota=None,
     keep_offline=False,
+    audit_base=False,
 ):
     x, present, origin = deliver(r, fault)
     n = len(x)
@@ -184,6 +186,7 @@ def play(
     gate = PaidLabels(r, paid, present, labels, quota=quota)
     boundaries = set(r.breaks())
     events = []
+    bases = [] if audit_base else None
     candidate = None
     commits = []
     previous = engine.active
@@ -224,7 +227,12 @@ def play(
                     # against the just-updated, label-free normalization.
                     commits.append((result.event, engine.mapping, engine.active))
             if result.event["action"] == "accept" and candidate is not None:
-                commits.append((result.event, candidate, engine.active))
+                unchanged = (
+                    engine.mapping if result.event.get("audit_refresh") else candidate
+                )
+                commits.append((result.event, unchanged, engine.active))
+            if audit_base:
+                bases.append(engine.mapping)
             if result.event.get("startup_boundary"):
                 previous = engine.startup_rule
             events.append((result.event, previous, engine.active))
@@ -457,7 +465,13 @@ def play(
         if sum(a["repaired_values"] for a in rows) != packet_guard.channels:
             raise ValueError("packet counters crossed a recording boundary")
     return Outcome(
-        stats, rows, scored, service, valid, predictions if keep_offline else None
+        stats,
+        rows,
+        scored,
+        service,
+        valid,
+        predictions if keep_offline else None,
+        tuple(bases) if audit_base else None,
     )
 
 

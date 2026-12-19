@@ -68,3 +68,17 @@ def test_task_counts_do_not_inflate_the_number_of_animals():
     assert r["subjects"] == {"C": 0.5, "J": 1.0, "T": 0.0}
     assert r["mean"] == 0.5
     assert animal_summary({"C-CO": 1, "C-RT": 0, "J-CO": 1})["interval"] is None
+
+
+def test_date_change_statement_totals_and_failure_statuses():
+    from study.recheck import statement
+
+    result = read(Path("results/change.json"))
+    output = statement(result)
+    assert "60.00 billed = 51.28 occupied + 8.72 unfilled" in output
+    assert "1,800 released labels" in output
+    assert output.count("truncated") == 2 and "reverted" in output
+    assert output.count("no request") == 3
+    result["checks"][0]["results"][0]["unfilled_s"] = 20
+    with pytest.raises(ValueError, match="unreconciled"):
+        statement(result)

@@ -1,11 +1,11 @@
-"""Request-free alternatives for leaving startup. No test labels or clock lookahead."""
+"""Causal changes of normalization, with an optional matched feedback test."""
 
 from dataclasses import dataclass
 
 import numpy as np
 
 from .adaptation import Limits
-from .alternatives import Nonlinear, StartupMLP
+from .alternatives import Nonlinear, Patched, StartupMLP
 
 HANDOFFS = ("switch", "hold", "continue")
 
@@ -20,6 +20,9 @@ class ScaledHead:
 
     def __call__(self, z):
         return self.head(np.clip((z - self.center) / self.scale, -4.0, 4.0))
+
+    def plus(self, other):
+        return Patched(self, other)
 
 
 class HandoffMLP(StartupMLP):
@@ -58,7 +61,10 @@ class HandoffMLP(StartupMLP):
                 m.mean[:] = self.total / self.n_prior
                 m.second[:] = self.total2 / self.n_prior
             scale = np.sqrt(np.maximum(m.second - m.mean**2, 0.12))
-            self.mapping = self.active = ScaledHead(self.head, m.mean.copy(), scale)
+            self.mapping = ScaledHead(self.head, m.mean.copy(), scale)
+            self.active = (
+                self.mapping if self.patch is None else self.mapping.plus(self.patch)
+            )
             self.normalized = True
             return "normalize"
 
@@ -87,4 +93,25 @@ class HandoffMLP(StartupMLP):
             event["changed"] = self.active is not self.startup_rule
             if event["action"] == "retain":
                 event["action"] = event["neural_action"] = "end_startup"
+        return event
+
+
+class ClippedMLP(HandoffMLP):
+    """Keep the neural-only mapping identical across feedback schedules."""
+
+    def __init__(self, model, head, policy="no_request", *, limits=Limits()):
+        if policy not in ("no_request", "relay", "fixed", "delayed"):
+            raise ValueError("unsupported clipped policy")
+        self.handoff = "continue"
+        StartupMLP.__init__(self, model, head, policy, limits=limits)
+
+    def _boundary(self, feedback):
+        auditing = self.phase == "audit" and self.proposal is not None
+        event = super()._boundary(feedback)
+        if auditing and event["valid"] >= 450:
+            # The audit used the previous pair of mappings. Only the next
+            # tick may use these new moments. A retained residual is additive.
+            event["neural_action"] = self._unlabeled(event["raw"], True)
+            event["audit_refresh"] = True
+            event["changed"] = True
         return event

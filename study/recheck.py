@@ -7,6 +7,7 @@ family including the seven cursor series. No refitting or test-time search.
 import argparse
 import gzip
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -196,6 +197,33 @@ def run_checks(root, quick, extended):
     return result
 
 
+def statement(results):
+    """Return the complete three-file invoice, including the counterfactual arms."""
+    m2 = next(x for x in results["checks"] if x["cohort"] == "m2")
+    lines = [
+        "M2 session change. Times are seconds, including unfilled reservations.",
+        "Recording      Policy               Billed  Occupied  Unfilled  Downtime  Labels  Decision",
+    ]
+    for row in m2["results"]:
+        if row["policy"] not in ("relay", "fixed", "startup_no_request"):
+            continue
+        require(
+            math.isclose(row["calibration_s"], row["occupied_s"] + row["unfilled_s"]),
+            "unreconciled invoice",
+        )
+        decisions = ", ".join(r["status"] for r in row["ledger"]) or "no request"
+        lines.append(
+            f"{row['run']:<14} {row['policy']:<20} {row['calibration_s']:6.2f}  {row['occupied_s']:8.2f}  "
+            f"{row['unfilled_s']:8.2f}  {row['downtime_s']:8.2f}  {row['labels']:6d}  {decisions}"
+        )
+    total = results["m2_controller"]
+    lines.append(
+        f"Ridge controller total  {total['requests']} requests, {total['calibration_s']:.2f} billed = "
+        f"{total['occupied_s']:.2f} occupied + {total['unfilled_s']:.2f} unfilled, {total['labels']:,} released labels."
+    )
+    return "\n".join(lines)
+
+
 def main():
     p = argparse.ArgumentParser()
     flags = p.add_mutually_exclusive_group()
@@ -218,12 +246,8 @@ def main():
     target = Path("runs") / ("change.json" if args.change else "recheck.json")
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    for cohort in result["checks"]:
-        print(cohort["cohort"], cohort["dates"])
-        for row in cohort["results"]:
-            if row["policy"] == "relay":
-                print(row)
-    print("M2 reservation accounting", result["m2_controller"])
+    print(statement(result))
+    print("Full report", target)
     print(result["verified"], "checkpoint replays verified")
 
 
