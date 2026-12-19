@@ -19,7 +19,7 @@ from .export import receipt, reload, save_heads, write_json
 from .learned import EPOCHS, SEED, Spint, train
 from .partition import checkpoint, prepare, setup, training_rows
 from .recordings import check_runs
-from .replay import FAULTS, common, play, r2
+from .replay import FAULTS, common, interval, play, r2
 
 EXTRA = (
     "single",
@@ -27,6 +27,9 @@ EXTRA = (
     "kalman",
     "mlp",
     "mlp_running",
+    "mlp_relay",
+    "mlp_fixed",
+    "mlp_no_request",
     "spint",
     "blind_fixed",
     "blind_relay",
@@ -43,6 +46,9 @@ TRACED = {
     "full_fit",
     "unguarded",
     "mlp_running",
+    "mlp_relay",
+    "mlp_fixed",
+    "spint",
 }
 
 
@@ -89,7 +95,13 @@ def create(name, m, limits, idx):
     if name == "kalman":
         return Kalman(m["kalman"], limits)
     if name.startswith("mlp"):
-        return MLP(m["base"], m["mlp"], limits=limits, running=name == "mlp_running")
+        return MLP(
+            m["base"],
+            m["mlp"],
+            "retain" if name == "mlp" else name[4:],
+            limits=limits,
+            ordinal=idx,
+        )
     if name in ("ols", "single"):
         return Controller(m[name], "retain", limits=limits, ordinal=idx)
     return Controller(
@@ -145,7 +157,13 @@ def main():
     train_runs, assets, thresholds = setup(cohort, rehearsal=trial)
     if trial:
         train_runs = [trim_trial(r) for r in train_runs]
-    folder = Path("runs") / ("trial" if trial else "study") / cohort
+    folder = (
+        Path(os.environ.get("RUN_ROOT", "runs"))
+        / ("trial" if trial else "study")
+        / cohort
+    )
+    if folder.exists() and any(folder.iterdir()):
+        raise FileExistsError("select a fresh run directory with RUN_ROOT")
     folder.mkdir(parents=True, exist_ok=True)
     models, meta, costs = build(train_runs, thresholds, folder)
     print("Fit complete", costs, flush=True)
@@ -178,7 +196,9 @@ def main():
                 rng.shuffle(names)
                 results = {}
                 for name in names:
+                    start_setup = process_time()
                     engine = create(name, models, thresholds, idx)
+                    setup_cpu = process_time() - start_setup
                     o = play(
                         run,
                         engine,
@@ -188,9 +208,10 @@ def main():
                     )
                     results[name] = o
                     stats = o.stats
+                    stats["setup_cpu_s"] = setup_cpu
                     family = (
                         "mlp"
-                        if name == "mlp_running"
+                        if name.startswith("mlp")
                         else name
                         if name in costs
                         else "ridge"
@@ -211,6 +232,7 @@ def main():
                         paired_r2=r2(run.y, o.pred, pair),
                         paired_relay=r2(run.y, results["relay"].pred, pair),
                     )
+                    o.stats["interval"] = interval(run, o.pred, results["relay"].pred)
                     report["results"].append(o.stats)
                 print("Finished", run.key, fault, len(results), flush=True)
     write_json(folder / "report.json", report)

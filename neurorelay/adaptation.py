@@ -66,14 +66,14 @@ class Moments:
         self.second += gain * ((z * z).mean(0) - self.second)
         self.cross += gain * ((z[:, :c].T @ z[:, :c]) / len(z) - self.cross)
 
-    def transform(self, mix, align):
+    def transform(self, mix, align, layer=None):
         """Fold each lag's affine transform into the readout once per update."""
         m = self.model
         c = m.channels
         scale = np.sqrt(np.maximum(self.second - self.mean**2, 0.12)).clip(max=4.0)
         gain = 1 + mix * (1 / scale - 1)
         bias = -mix * self.mean / scale
-        w = m.weight
+        w, b = (m.weight, m.intercept) if layer is None else layer
         if align:
             corr = (self.cross - np.outer(self.mean[:c], self.mean[:c])) / np.outer(
                 scale[:c], scale[:c]
@@ -82,7 +82,7 @@ class Moments:
                 corr, inv=True
             ) @ self.color
             w = (transform @ w.reshape(-1, c, w.shape[-1])).reshape(w.shape)
-        return Readout(gain[:, None] * w, m.intercept + bias @ w)
+        return Readout(gain[:, None] * w, b + bias @ w)
 
 
 def residual(z, y, baseline, penalty):

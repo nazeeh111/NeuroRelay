@@ -10,7 +10,7 @@ import torch
 from torch import nn
 
 from neurorelay.alternatives import Nonlinear, Passive
-from neurorelay.controller import WINDOW
+from neurorelay.controller import WINDOW, Step
 from neurorelay.decoder import bank
 
 SPINT_SHA = "855b9d06e9c22ca1c1ded78df4ec15af875707bace78b5528499f05f7a212519"
@@ -149,6 +149,41 @@ class Spint(Passive):
         self.collection = np.zeros((1, WINDOW, self.channels), np.float32)
         self.context = torch.zeros(1, 5, 100, self.channels)
         self.pos = 0
+
+    @property
+    def active(self):
+        return self.context
+
+    def push(self, counts, *, feedback=None):
+        sample = super().push(counts, feedback=feedback)
+        if counts is not None and self.pos == 0:
+            event = dict(
+                start=self.t - WINDOW,
+                end=self.t,
+                action="context",
+                changed=True,
+                raw=None,
+                corrected=None,
+                phase=None,
+                request=None,
+                valid=WINDOW,
+                streak=0,
+            )
+            return Step(sample.prediction, True, False, event)
+        return sample
+
+    def previous_predictions(self, x, gap, old):
+        # The full preceding block is contiguous by construction.
+        s = x[gap - HISTORY + 1 : gap + WINDOW].astype(np.float32)
+        view = np.lib.stride_tricks.sliding_window_view(s, HISTORY, axis=0).transpose(
+            0, 2, 1
+        )
+        out = []
+        for i in range(0, len(view), 64):
+            batch = torch.from_numpy(view[i : i + 64].copy())
+            pred = self.net(batch, old.expand(len(batch), -1, -1, -1))[:, -1]
+            out.append(pred.detach().numpy())
+        return np.concatenate(out) * self.sd + self.mu
 
     def predict(self, counts):
         self.ring[0, :-1] = self.ring[0, 1:]

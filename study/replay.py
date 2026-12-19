@@ -130,6 +130,8 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
     gate = PaidLabels(r, paid, present, labels)
     boundaries = set(r.breaks())
     events = []
+    candidate = None
+    commits = []
     previous = engine.active
     # Time only stream work. Extra CPU for bookkeeping in the feeder is
     # included in process totals. Explicit offline scoring starts below.
@@ -148,6 +150,10 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
         if result.calibrating != paid[i]:
             raise AssertionError("reservation changed retroactively")
         if result.event is not None:
+            if result.event["action"] == "recalibrate":
+                candidate = engine.saved
+            if result.event["action"] == "accept" and candidate is not None:
+                commits.append((result.event, candidate, engine.active))
             events.append((result.event, previous, engine.active))
             previous = engine.active
     engine.close()
@@ -216,13 +222,20 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
     harm = []
     action_counts = {}
     rows_by_start = {row["start"]: row for row in rows}
+    accepted = []
     if any(ev["changed"] for ev, _, _ in events):
-        model = engine.model
-        z = np.concatenate([bank(x[left:h], model.lags) for left, h in r.segments()])
-        z = (z - model.mean) / model.scale
-        for ev, old, new in events:
-            if not ev["changed"]:
-                continue
+        use_context = hasattr(engine, "previous_predictions")
+        if not use_context:
+            model = engine.model
+            z = np.concatenate(
+                [bank(x[left:h], model.lags) for left, h in r.segments()]
+            )
+            z = (z - model.mean) / model.scale
+        comparisons = [
+            (ev, old, new, False) for ev, old, new in events if ev["changed"]
+        ]
+        comparisons.extend((ev, old, new, True) for ev, old, new in commits)
+        for ev, old, new, audit in comparisons:
             gap = ev["end"]
             h = gap + WINDOW
             delta = None
@@ -234,13 +247,23 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
                 and valid[gap:h].all()
                 and r.mask[gap:h].sum() >= 50
             ):
-                before = r2(r.y[gap:h], old(z[gap:h]), r.mask[gap:h])
-                after = r2(r.y[gap:h], new(z[gap:h]), r.mask[gap:h])
-                if before is not None and after is not None:
-                    delta = after - before
+                if use_context:
+                    frozen = engine.previous_predictions(x, gap, old)
+                else:
+                    frozen = old(z[gap:h])
                     np.testing.assert_allclose(
                         new(z[gap:h]), predictions[gap:h], atol=1e-7, rtol=1e-6
                     )
+                before = r2(r.y[gap:h], frozen, r.mask[gap:h])
+                after = r2(r.y[gap:h], predictions[gap:h], r.mask[gap:h])
+                if before is not None and after is not None:
+                    delta = after - before
+            if audit:
+                rows_by_start[ev["start"]]["commit_delta"] = delta
+                accepted.append(delta)
+                continue
+            if ev["action"] == "recalibrate" and engine.policy == "full_fit":
+                accepted.append(delta)
             rows_by_start[ev["start"]]["harm_delta"] = delta
             harm.append(delta)
             counts = action_counts.setdefault(
@@ -257,7 +280,21 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
         known = [v for v in normal if v["quality"] is not None]
         bad = [v for v in known if v["quality"] < floor]
         negative = [v for v in known if v["quality"] < 0]
+        drops = [
+            v["start"]
+            for i, v in enumerate(rows)
+            if i
+            and v[key] is not None
+            and max(v[key]) <= 1
+            and v["quality"] is not None
+            and v["quality"] < floor
+            and not v["break_before"]
+            and rows[i - 1]["quality"] is not None
+            and rows[i - 1]["quality"] >= floor
+        ]
         blind[key] = dict(
+            crossings=len(drops),
+            first_crossing=drops[0] if drops else None,
             normal=len(normal),
             scorable=len(known),
             degraded=len(bad),
@@ -273,7 +310,16 @@ def play(r, engine, *, fault="natural", labels=True, name=None):
     cost = None if error is None else float(down + reserved + cpu + seconds * error)
     harmed = sum(v is not None and v < -0.02 for v in harm)
     unknown = harm.count(None)
+    section = slice(WINDOW, 3 * WINDOW)
     stats = dict(
+        exposure_bins=int(len(x[section])),
+        exposure_r2=r2(r.y[section], scored[section], r.mask[section]),
+        post_exposure_r2=r2(
+            r.y[3 * WINDOW :], scored[3 * WINDOW :], r.mask[3 * WINDOW :]
+        ),
+        committed=len(accepted),
+        commit_harm=sum(v is not None and v < -0.02 for v in accepted),
+        commit_unknown=accepted.count(None),
         policy=name or engine.policy,
         run=r.key,
         cohort=r.dataset,
@@ -328,3 +374,43 @@ def common(run, outcomes):
     for o in outcomes:
         o.stats["common_r2"] = r2(run.y, o.pred, shared)
         o.stats["common_bins"] = int(shared.sum())
+
+
+def interval(run, pred, relay):
+    """Exploratory paired bootstrap of contiguous 20 s blocks within a file.
+
+    Never resample bins independently. Labels contribute to this audit only.
+    """
+    blocks = []
+    for a, b in run.segments():
+        for i in range(a, b, 1000):
+            ids = np.flatnonzero(run.mask[i : min(i + 1000, b)]) + i
+            t = run.y[ids]
+            blocks.append(
+                [
+                    len(t),
+                    np.square(t).sum(),
+                    np.square(t - pred[ids]).sum(),
+                    np.square(t - relay[ids]).sum(),
+                    *t.sum(0),
+                ]
+            )
+    data = np.asarray(blocks)
+    count = int(np.sum(data[:, 0] > 0))
+    info = dict(blocks=len(data), scored=count, r2=None, relay_difference=None)
+    if count < 5:
+        return info
+    rng = np.random.default_rng(2049)
+    samples = (
+        rng.multinomial(len(data), np.full(len(data), 1 / len(data)), size=1000) @ data
+    )
+    sst = samples[:, 1] - np.square(samples[:, 4:]).sum(1) / np.maximum(
+        samples[:, 0], 1
+    )
+    ok = sst > 1e-12
+    if ok.sum() >= 950:
+        info["r2"] = np.percentile(1 - samples[ok, 2] / sst[ok], [2.5, 97.5]).tolist()
+        info["relay_difference"] = np.percentile(
+            (samples[ok, 2] - samples[ok, 3]) / sst[ok], [2.5, 97.5]
+        ).tolist()
+    return info

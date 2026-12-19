@@ -18,30 +18,36 @@ class Nonlinear:
     def __call__(self, z):
         return np.maximum(0, z @ self.a + self.b) @ self.c + self.d
 
+    def plus(self, other):
+        return Patched(self, other)
+
+
+@dataclass(frozen=True)
+class Patched:
+    head: Nonlinear
+    patch: object
+
+    def __call__(self, z):
+        return self.head(z) + self.patch(z)
+
+    def plus(self, other):
+        return Patched(self.head, self.patch.plus(other))
+
 
 class MLP(Controller):
-    """One hidden layer. The running variant folds past-block scaling into layer 1."""
+    """One hidden layer with the same policy and exposures as the ridge arm."""
 
-    def __init__(self, model, head, *, limits=Limits(), running=True):
+    def __init__(self, model, head, policy="running", *, limits=Limits(), ordinal=1):
         self.head = head
-        self.running = running
-        super().__init__(model, "running" if running else "retain", limits=limits)
-        self.policy = "mlp_running" if running else "mlp"
+        super().__init__(model, policy, limits=limits, ordinal=ordinal)
 
     def _reset_state(self):
         super()._reset_state()
-        self.active = self.head
+        self.active = self.mapping = self.head
 
-    def _unlabeled(self, raw, ok):
-        if self.running and ok:
-            m = self.moments
-            scale = np.sqrt(np.maximum(m.second - m.mean**2, 0.12)).clip(max=4.0)
-            a = self.head.a / scale[:, None]
-            self.active = Nonlinear(
-                a, self.head.b - m.mean @ a, self.head.c, self.head.d
-            )
-            return "normalize"
-        return "retain"
+    def _transform(self, mix):
+        layer = self.moments.transform(1.0, mix, (self.head.a, self.head.b))
+        return Nonlinear(layer.w, layer.b, self.head.c, self.head.d)
 
 
 class Passive:

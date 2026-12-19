@@ -137,6 +137,9 @@ class Controller:
                 return "two persistent excesses in first minute"
         return None
 
+    def _transform(self, mix):
+        return self.moments.transform(1.0, mix)
+
     def _unlabeled(self, raw, ok):
         if not ok or self.policy == "retain":
             return "retain"
@@ -148,7 +151,7 @@ class Controller:
             adaptive and self.policy != "no_align" and raw[2] > 1
         ):
             mix = 0.30
-        self.mapping = self.moments.transform(1.0, mix)
+        self.mapping = self._transform(mix)
         self.normalized = True
         self.active = (
             self.mapping if self.patch is None else self.mapping.plus(self.patch)
@@ -248,6 +251,7 @@ class Controller:
         if phase != "audit" or self.proposal is None:
             action = self._unlabeled(raw, ok)
         reason = None
+        neural_action = action
         if phase:
             action = self._supervised(feedback, action)
         else:
@@ -258,6 +262,7 @@ class Controller:
             start=self.t - WINDOW,
             end=self.t,
             action=action,
+            neural_action=neural_action,
             changed=previous is not self.active,
             raw=raw,
             corrected=corrected,

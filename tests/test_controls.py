@@ -29,3 +29,66 @@ def test_classical_models_and_mlp():
             assert np.isfinite(predictor.push(row).prediction).all()
         predictor.interrupt()
         np.testing.assert_allclose(first, predictor.push(x[0]).prediction)
+
+
+def test_policy_is_portable_between_readouts():
+    from neurorelay import Controller
+    from study.recordings import Run
+    from study.replay import play
+
+    train, (x, y, mask) = example()
+    model = fit([train])
+    head = Nonlinear(
+        np.eye(len(model.mean)),
+        np.zeros_like(model.mean),
+        model.weight,
+        model.intercept,
+    )
+    run = Run(
+        "sim",
+        "20201231",
+        x,
+        y,
+        mask,
+        np.zeros(len(x), bool),
+        np.arange(len(x)) * 0.02,
+        ("a", "b"),
+    )
+    for policy in ("fixed", "relay", "no_request", "full_fit"):
+        m = play(run, MLP(model, head, policy))
+        plain = play(run, Controller(model, policy))
+        assert m.stats["requests"] == plain.stats["requests"]
+        assert m.stats["labels"] == plain.stats["labels"]
+        assert m.stats["occupied_s"] == plain.stats["occupied_s"]
+
+
+def test_interval_does_not_overstate_short_followup():
+    from study.recordings import Run
+    from study.replay import interval
+
+    x, y, mask = next(example())
+    run = Run(
+        "sim",
+        "20201231",
+        x,
+        y,
+        mask,
+        np.zeros(len(x), bool),
+        np.arange(len(x)) * 0.02,
+        ("a", "b"),
+    )
+    assert interval(run, y, y)["r2"] is None
+    n = 7111
+    y = np.resize(y, (n, 2))
+    run = Run(
+        "sim",
+        "20201231",
+        np.resize(x, (n, 8)),
+        y,
+        np.ones(n, bool),
+        np.zeros(n, bool),
+        np.arange(n) * 0.02,
+        ("a", "b"),
+    )
+    out = interval(run, y, y)
+    assert out["r2"] == [1.0, 1.0] and out["relay_difference"] == [0.0, 0.0]
