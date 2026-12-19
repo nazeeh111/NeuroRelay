@@ -5,7 +5,8 @@ import json
 
 import numpy as np
 
-from .decoder import DT, Stream, bank, fit
+from .controller import Controller
+from .decoder import DT, bank, fit
 
 
 def example():
@@ -21,31 +22,39 @@ def example():
 def demo():
     train, (x, y, mask) = example()
     model = fit([train])
-    decoder = Stream(model)
-    duration = 250
-    before = []
-    # A single fixed request starting at the session boundary. No retroactive labels.
-    for t in range(duration):
-        pred = decoder.predict(x[t])
-        if mask[t]:
-            before.append(y[t] - pred)
-    bias = np.mean(before, axis=0)
-    predictions = np.stack([decoder.predict(u) + bias for u in x[duration:]])
-    selection = mask[duration:]
-    target = y[duration:][selection]
+    decoder = Controller(model, "fixed")
+    delivered = 0
+
+    def paid(start, stop):
+        nonlocal delivered
+        ids = np.flatnonzero(mask[start:stop]) + start
+        delivered += len(ids)
+        return ids, y[ids]
+
+    available = []
+    predictions = []
+    for i, row in enumerate(x):
+        frame = decoder.push(row, feedback=paid)
+        if not frame.calibrating and frame.available and mask[i]:
+            available.append(i)
+            predictions.append(frame.prediction)
+    decoder.close()
+    target = y[available]
     score = (
         1
-        - np.square(predictions[selection] - target).sum()
+        - np.square(np.asarray(predictions) - target).sum()
         / np.square(target - target.mean(0)).sum()
     )
     return dict(
         source="synthetic",
         sessions=2,
-        requests=1,
-        calibration_seconds=duration * DT,
-        labels=len(before),
-        downtime_seconds=duration * DT,
+        policy=decoder.policy,
+        requests=len(decoder.requests),
+        calibration_seconds=decoder.charged_seconds,
+        labels=delivered,
+        downtime_seconds=decoder.occupied * DT,
         post_calibration_r2=float(score),
+        ledger=decoder.requests,
     )
 
 

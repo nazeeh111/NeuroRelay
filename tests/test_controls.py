@@ -92,3 +92,30 @@ def test_interval_does_not_overstate_short_followup():
     )
     out = interval(run, y, y)
     assert out["r2"] == [1.0, 1.0] and out["relay_difference"] == [0.0, 0.0]
+
+
+def test_public_model_api(tmp_path):
+    from pathlib import Path
+    from shutil import copyfile
+
+    import pytest
+
+    from neurorelay import open_session
+
+    directory = Path("results/m2")
+    if not directory.exists():
+        pytest.skip("not built yet")
+    counts = np.zeros(96, np.uint8)
+    for name in ("ridge", "kalman", "mlp"):
+        active = open_session(directory, decoder=name, cohort="m2")
+        assert active.push(counts).prediction.shape == (2,)
+    with pytest.raises(ValueError):
+        open_session(directory, cohort="m1a")
+    with pytest.raises(ValueError):
+        open_session(directory, channel_key="wrong-order")
+    for f in ("decoder.json", "receipt.json", "decoder.npz"):
+        copyfile(directory / f, tmp_path / f)
+    with (tmp_path / "decoder.npz").open("ab") as f:
+        f.write(b"tampered")
+    with pytest.raises(ValueError, match="checksum"):
+        open_session(tmp_path)

@@ -3,6 +3,7 @@
 import argparse
 import json
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -201,6 +202,15 @@ def date_means(rows, key):
     return {k: float(np.mean(by_day[k])) for k in sorted(by_day)}
 
 
+@lru_cache(maxsize=32)
+def _indices(n):
+    rng = np.random.default_rng(SEED)
+    ii = rng.integers(n, size=(DRAWS, n))
+    starts = rng.integers(n, size=(DRAWS, (n + 1) // 2))
+    jj = np.stack((starts, (starts + 1) % n), axis=-1).reshape(DRAWS, -1)[:, :n]
+    return ii, jj
+
+
 def summarize_days(values):
     if values is None:
         return dict(mean=None, dates=None, ci=None, adjacent=None, leave_one_out=None)
@@ -210,10 +220,7 @@ def summarize_days(values):
         mean=float(np.mean(x)), dates=values, ci=None, adjacent=None, leave_one_out=None
     )
     if n >= 3:
-        rng = np.random.default_rng(SEED)
-        ii = rng.integers(n, size=(DRAWS, n))
-        starts = rng.integers(n, size=(DRAWS, (n + 1) // 2))
-        jj = np.stack((starts, (starts + 1) % n), axis=-1).reshape(DRAWS, -1)[:, :n]
+        ii, jj = _indices(n)
         for name, idx in (("ci", ii), ("adjacent", jj)):
             out[name] = np.percentile(x[idx].mean(axis=1), [2.5, 97.5]).tolist()
         loo = (x.sum() - x) / (n - 1)

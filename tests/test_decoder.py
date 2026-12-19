@@ -27,5 +27,7 @@ def test_masked_labels_are_invisible():
 
 def test_example():
     r = demo()
-    assert r["calibration_seconds"] == r["downtime_seconds"] == 5
-    assert r["post_calibration_r2"] > 0.95
+    assert r["calibration_seconds"] == r["downtime_seconds"] == 20
+    np.testing.assert_allclose(r["post_calibration_r2"], 0.9151303384876367, atol=1e-9)
+    assert r["ledger"][0]["status"] == "accepted" and r["labels"] == 771
+    assert r["labels"] == sum(r["ledger"][0][k] for k in ("fit_labels", "audit_labels"))

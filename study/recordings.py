@@ -77,7 +77,13 @@ def fetch(dataset, asset):
     validate_manifest()
     if asset not in MANIFEST[dataset]["files"]:
         raise ValueError("asset absent from selected manifest")
-    root = CACHE / MANIFEST[dataset]["dandiset"]
+    return download(MANIFEST[dataset]["dandiset"], asset)
+
+
+def download(dandiset, asset):
+    root = CACHE / dandiset
+    if not (root / asset["path"]).resolve().is_relative_to(root.resolve()):
+        raise ValueError("invalid archive path")
     dest = root / asset["path"]
     if dest.exists():
         if verified(dest, asset):

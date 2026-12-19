@@ -14,9 +14,10 @@ from threadpoolctl import threadpool_info
 from neurorelay import Controller, fit
 from neurorelay.alternatives import MLP, Kalman, fit_kalman
 from neurorelay.controller import POLICIES, TUNED_LAGS, TUNED_PENALTY
+from neurorelay.spint import Spint
 
 from .export import receipt, reload, save_heads, write_json
-from .learned import EPOCHS, SEED, Spint, train
+from .learned import EPOCHS, SEED, train
 from .partition import checkpoint, prepare, setup, training_rows
 from .recordings import check_runs, files, session
 from .replay import FAULTS, common, interval, play, r2

@@ -1,0 +1,785 @@
+{
+  "dandiset": "000688",
+  "version": "0.250122.1735",
+  "license": "CC-BY-4.0",
+  "revision": "d13c8a7cddd0cb0b6e1c4fa0e6ee64e9554a2da6",
+  "files": [
+    {
+      "path": "sub-C/sub-C_ses-CO-20131003_behavior+ecephys.nwb",
+      "bytes": 39553680,
+      "sha256": "0e7f3b786a56e96d9e0a7382d54346ea7cb9bd17a26fb04103994d3bddf07189",
+      "asset": "93f2d699-3b32-436e-a067-b26ce4b02225",
+      "blob": "59988495-e884-4db3-81aa-0bad68122cb1"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131022_behavior+ecephys.nwb",
+      "bytes": 27473024,
+      "sha256": "9b0887aedc936c66b99909433af3d8dea739d5eaad1a5c1960400ba6d3a6dc86",
+      "asset": "1467e015-d227-474a-b800-47bf150d1584",
+      "blob": "eec7d5d2-e170-4b29-aa4c-4eecd9ccfd4f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131023_behavior+ecephys.nwb",
+      "bytes": 50359916,
+      "sha256": "a74b3e3c0bf18f8a80666346f21a7d7abc17890c9649243576db73ec726a84a6",
+      "asset": "03bcdcb5-650b-40a0-9582-9bda5632966a",
+      "blob": "ddddc81d-8bd2-452f-9db1-56413be6f892"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131031_behavior+ecephys.nwb",
+      "bytes": 56314756,
+      "sha256": "14fd3b989044c34413de6c3219431aa239cb4a86434179a7b85e95424464ea7b",
+      "asset": "4bf642b6-7073-41ce-872d-77d416aa9015",
+      "blob": "be78a325-2d7c-4614-bc5a-84e951631a70"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131101_behavior+ecephys.nwb",
+      "bytes": 34324240,
+      "sha256": "0997364e284d995f3c13b364db0b95bffa711a412a6ed89e07a932d81c4f587d",
+      "asset": "4a55d7aa-2c8c-472f-9a2b-f5e8e81c38db",
+      "blob": "885ef281-fe02-4f26-af92-9d489c2db63c"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131203_behavior+ecephys.nwb",
+      "bytes": 61591484,
+      "sha256": "1ee07c4010f3b8a6cc040e2e941adf04c91fd29f91db4cc63ceae0304f1a72db",
+      "asset": "ed025a42-760d-4ee8-bc6b-bb4c29bdb846",
+      "blob": "33b5ab97-74e5-4408-b6e1-1f0302e3ffe8"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131204_behavior+ecephys.nwb",
+      "bytes": 30927920,
+      "sha256": "a743d0da739705a05b7ff4e109813be4543b5dcec84ad6b1846c74ceabc8ebe4",
+      "asset": "8767cf91-7f72-41f8-9bab-3846e1f873ef",
+      "blob": "c27c785a-0fe0-4997-9cb8-45848aa4e241"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131219_behavior+ecephys.nwb",
+      "bytes": 39938748,
+      "sha256": "63a165cc89075e1b20962d9635ab135d86e3fb7e349e0f0b2bfcf477331cef94",
+      "asset": "a71c0f64-4ecf-4e5f-91f0-2e9efb041a36",
+      "blob": "20bdb4f9-8d2b-4735-9a17-8f28dcd80398"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20131220_behavior+ecephys.nwb",
+      "bytes": 43346728,
+      "sha256": "15105f1d03cca0fa08cc721393f7e07d1616a89b2dde09dfd24f4dcfa4df2569",
+      "asset": "7b2b454c-dbcc-4da3-83e1-3e5ceb8300a9",
+      "blob": "71d3dba6-8035-4908-be64-67816d23d72f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150309_behavior+ecephys.nwb",
+      "bytes": 267801628,
+      "sha256": "1cbc841504ef0cd6fbbca3ca7ec00e6de456ab0238708c24fd814f5cab1a25cf",
+      "asset": "d5a4e8d0-1990-4712-bdfc-5348e6266334",
+      "blob": "c56e066f-91fe-4298-a9f3-c52995315c57"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150311_behavior+ecephys.nwb",
+      "bytes": 339557316,
+      "sha256": "224ceb08a716ef28e3c56e6210c01ac9da1f955649ec56992700c3d31158da48",
+      "asset": "5d53ac92-705a-41fb-8520-70abe48631f2",
+      "blob": "a7371c11-e0b4-492d-ae67-7d3f63f10918"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150312_behavior+ecephys.nwb",
+      "bytes": 407514328,
+      "sha256": "c1776817cb0a3feba238aacc5e75642ff510969f06a54be1c1f8efa56b136eed",
+      "asset": "d11bd7fc-288a-4aa7-b547-754ddddc92c2",
+      "blob": "3243faae-fc9b-4141-a2a0-3934038b33c1"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150313_behavior+ecephys.nwb",
+      "bytes": 404514456,
+      "sha256": "a0b6281cb351295dc6bdb989aba7af9d39ab62c208a01bf10e3c52960487f492",
+      "asset": "54dacd44-6465-4679-beee-d987de0514f5",
+      "blob": "309857c1-c3bf-476d-9233-791c590d2149"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150319_behavior+ecephys.nwb",
+      "bytes": 398628568,
+      "sha256": "9c389f24fa9ba33a5e3f8413ff903da4191bf13c9907362d3745fd4ed9f3d136",
+      "asset": "e5952050-6cb8-4ee1-a219-2fc56d7ecf96",
+      "blob": "0e87e458-a313-44cd-b69a-425fa89cd13d"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150629_behavior+ecephys.nwb",
+      "bytes": 87171521,
+      "sha256": "d2828ce8325a22b3d568c5ffa40fb44f5862fc527c6418b27a2468dfe93414cc",
+      "asset": "6d90ffcf-dae7-4b52-b64b-3e3ee9d8a0e7",
+      "blob": "e5021d36-b31a-424c-a0e8-ebe5c77e6910"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150630_behavior+ecephys.nwb",
+      "bytes": 55050244,
+      "sha256": "fae71fd4af2aefe6b2982eee8bd0ff28fdede84e723ac30741e37e1069d9a811",
+      "asset": "65e3e0b9-84af-4642-a813-1599bc6e4a6e",
+      "blob": "6424d6ef-1d92-40c2-ad00-1801b07e3c4e"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150701_behavior+ecephys.nwb",
+      "bytes": 82788273,
+      "sha256": "e9354e5a9de4757bb43640db6f1872a040b8ef686d265024c6bf7beb1c553222",
+      "asset": "87b2066b-73ad-49be-8496-0fa9367559d5",
+      "blob": "399d4d38-658e-44f6-95b5-bb1d1d9e89ec"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150703_behavior+ecephys.nwb",
+      "bytes": 85807408,
+      "sha256": "604fb2f206dce89254855d60cdaa1f3846f0f968c97e3c5b85448755d2f3c7ce",
+      "asset": "70c6707c-1e48-4ada-925b-dfb6bc2fa2a9",
+      "blob": "c6acae2f-d65f-401a-9308-f01e322efc3f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150706_behavior+ecephys.nwb",
+      "bytes": 69291692,
+      "sha256": "6a2cc423f8a83874e3d6f5217a2468d75074c60f9ec479f6187d670a28ae4ef7",
+      "asset": "9ac13aea-5d1c-4924-87b4-40ef0a3555d8",
+      "blob": "46049c72-b90b-4b2a-8903-e28ccac92c14"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150707_behavior+ecephys.nwb",
+      "bytes": 59110988,
+      "sha256": "5b9b09392e9944875f984dabc115d5aa40b2c3c23a0dde33b39b351522390097",
+      "asset": "818f5c6b-0587-4d93-8ef0-84448bb69de0",
+      "blob": "a98abb1b-a962-4c9d-aa3b-93f662a40c50"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150708_behavior+ecephys.nwb",
+      "bytes": 80276004,
+      "sha256": "975f7a968b2e83a45f5b160b992440ea099bdf05673c32a7fa3c6e7ad48d3b04",
+      "asset": "1506c3b2-fefd-4c31-90c8-669eccc9f67c",
+      "blob": "ab4b5174-8135-4bec-bfea-80f3007a6b12"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150709_behavior+ecephys.nwb",
+      "bytes": 81392804,
+      "sha256": "a7e2896ae58391420aa8c6b82f6cfeb2c648bb3fa13cf04e7a9bc9d46abd817a",
+      "asset": "8b71e6fb-a563-4d6a-ad24-323773ade446",
+      "blob": "5ed862f8-7c57-48f7-a846-fa8bd6a9f9e3"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150710_behavior+ecephys.nwb",
+      "bytes": 78977528,
+      "sha256": "6663eb6a164efa440d1cb8ed11e67078f9c297fecd8af44a5145e21e8711fd52",
+      "asset": "71880420-405e-4994-b67e-927165929080",
+      "blob": "f2e2ec29-39b0-4691-a2fc-a9d7bb9d7975"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150713_behavior+ecephys.nwb",
+      "bytes": 75468040,
+      "sha256": "34cc3a3d1d0087adaaf559bb676eaad1c758976b550302cf391ec60892ec7e03",
+      "asset": "898ae6f1-f84c-4908-90e2-8c7ddaa74fe9",
+      "blob": "55fc0f71-702f-45d5-b055-222cf9486c6e"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150714_behavior+ecephys.nwb",
+      "bytes": 78581724,
+      "sha256": "ced1c1c35f1622d54eaeece4ab01040578cf586d3469b7c10abc07131af7e567",
+      "asset": "675a5128-c999-491b-ad97-ee36035ad307",
+      "blob": "5832422d-2488-45f6-8d5a-7b17f8392518"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150715_behavior+ecephys.nwb",
+      "bytes": 72083552,
+      "sha256": "0368ecb9e15f6b2179309c57648400addce12f87fb6ae46b2daf477f917dbbbc",
+      "asset": "295ddb9e-ceaa-4f8e-a860-24737d0e2eea",
+      "blob": "350cbd50-b69e-4a44-9a65-7dd151d53e1d"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20150716_behavior+ecephys.nwb",
+      "bytes": 64380064,
+      "sha256": "c21dc12627827982071b049dd0b3182e799c1c1d96aad67e92d89fe6d40bfdcf",
+      "asset": "fda23022-b8f8-446c-81f2-c51b0f6d3d20",
+      "blob": "46284dab-98da-477b-99d5-a4e6ac7313bf"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151103_behavior+ecephys.nwb",
+      "bytes": 62145872,
+      "sha256": "7770b3c4ae13fde65276af4d67bcd157e878e7fa4b75d858ba92d90309e14de7",
+      "asset": "fc997b24-9212-411e-b3e7-237122d77e63",
+      "blob": "3b2c8657-c482-405c-875a-cfd6a4b54111"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151104_behavior+ecephys.nwb",
+      "bytes": 125164148,
+      "sha256": "7a5c0319414937ab9db5628701d3fe34db4ea876c730f77c3f5d8e9b593a65f1",
+      "asset": "3139ce91-4495-4f40-995a-c535fd4b5f1d",
+      "blob": "e53eb5e1-dd75-4449-b2ef-87eb128ff4da"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151106_behavior+ecephys.nwb",
+      "bytes": 119065400,
+      "sha256": "7020f6430a66f857da13254b6a367bff6da81175ed8ad92eb272fb7deb18aeb6",
+      "asset": "309016a6-6ff4-4722-b5dc-3ea7ddd21157",
+      "blob": "b787b180-1db0-4fb0-bf79-132f8d069955"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151109_behavior+ecephys.nwb",
+      "bytes": 88439880,
+      "sha256": "7c4b484387c73b707bee067289de694857db475256e7848c1b345c2b41657e4e",
+      "asset": "3873b4b4-b73c-4592-bd77-9f590f06bd07",
+      "blob": "e7cae4b5-d03c-40d0-bbf3-fb57eee69d27"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151110_behavior+ecephys.nwb",
+      "bytes": 73550120,
+      "sha256": "c5a9c48cdd187ea945a48d111fa640734f02e33aee78b188e9d90ca8df7df5f2",
+      "asset": "b808b0b0-2900-4321-a759-0d103dfa1256",
+      "blob": "e25d15ba-46c9-40ca-98e3-a50e746ec8e6"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151112_behavior+ecephys.nwb",
+      "bytes": 45326504,
+      "sha256": "1162d61afa85bcd33bc022dbeef2f34a7a421cfbc3d5b1f06864ca81bc6d74f2",
+      "asset": "34d5bc3b-60a3-4eb1-bab4-8db387511935",
+      "blob": "d7b9699a-88c7-441c-a844-710e97c20a22"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151113_behavior+ecephys.nwb",
+      "bytes": 63771916,
+      "sha256": "27228b028e192cfc8723163e812e14bea5d2bb7830047b12aad9633be6f209d4",
+      "asset": "229fee25-11f5-41ec-b3f1-4bb5a719d705",
+      "blob": "6a73ee82-b047-4e6e-af26-89e38e48ef17"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151116_behavior+ecephys.nwb",
+      "bytes": 60248616,
+      "sha256": "8dfa8e1ae32820c3e644330fcc003efc53ad8baf57e78b5e69341c4015a2697c",
+      "asset": "c2a977e7-b67b-4390-832a-274258b602e9",
+      "blob": "2d3cd9ad-eb71-4613-90d1-e735c4767e01"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151117_behavior+ecephys.nwb",
+      "bytes": 73502852,
+      "sha256": "006df5000087d50863b32607dc8bab83ddd5d7d0c8ce81f6cd51d193da0ba232",
+      "asset": "b169e0eb-dcd1-4e92-8d5d-0935a6006047",
+      "blob": "d706e9be-d0cc-414f-a49d-4bd101265b7e"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151119_behavior+ecephys.nwb",
+      "bytes": 74674692,
+      "sha256": "75a8a6697f9bef5287371c2a6167ba12efdfa3fa4f47b2de20baab10bba616a3",
+      "asset": "782f880c-2908-4e07-80c7-6439f5a5b211",
+      "blob": "bd8dce02-a4b0-43f5-a555-03e403abd851"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151120_behavior+ecephys.nwb",
+      "bytes": 70842624,
+      "sha256": "e2901b41caa11c769b3a274aecb8dadddc662d36d37d557ed752cf2b2b1a7982",
+      "asset": "c4b79dcc-6774-4dc6-b13a-c9cceedf2062",
+      "blob": "28a0ec97-ac6e-48ad-b983-69e33d3afdac"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20151201_behavior+ecephys.nwb",
+      "bytes": 57528140,
+      "sha256": "554aed10b18721a25b384610b2590831066d55183514e689b45534af85bfeec4",
+      "asset": "0b18d531-0122-4eab-9177-a0dabe4feeb3",
+      "blob": "490e8788-859c-4eac-a204-5f12de34aa8f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160909_behavior+ecephys.nwb",
+      "bytes": 211658016,
+      "sha256": "39d82594b1ae171d16505214c34aba9b93ee2fc6d26613f43082042739a26ff9",
+      "asset": "f6c3573e-aecd-46db-8bd8-5a092882d30d",
+      "blob": "7e83bfa8-1101-4076-a06d-73a2bc66b090"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160912_behavior+ecephys.nwb",
+      "bytes": 268283948,
+      "sha256": "c2a47418f8d880ddb13921b6be7a5a754a3ddb6db586e5701d9f028ef16a86d9",
+      "asset": "d5f29888-01ba-4749-aed1-9bf840d54b24",
+      "blob": "07bcd9fa-4715-40e2-8b4b-10681ae5e96f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160914_behavior+ecephys.nwb",
+      "bytes": 377023130,
+      "sha256": "ddbc1ca4b3e4824edc0adef6b502f193a7cbebdf388847ec7369bf7a389d467a",
+      "asset": "37dc38bc-e246-4376-996e-f75b312fcf18",
+      "blob": "3e57aee0-b66a-408b-aa8d-88fe230c7653"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160915_behavior+ecephys.nwb",
+      "bytes": 309344162,
+      "sha256": "e34d57591ba19dbbf11a990534a83c5da485237b0533260446335f04fc6d63a2",
+      "asset": "027c4eda-aa7f-4f25-bad4-b7e8844a2e83",
+      "blob": "d824b5fa-eb09-4d49-a6b9-ac6e7fbce412"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160919_behavior+ecephys.nwb",
+      "bytes": 291896782,
+      "sha256": "726cfaf091b33d35c3a54603bc2a90f7e890ba8124ec35753357e754a2095133",
+      "asset": "d1279fcd-715b-478d-9b94-0b464539e927",
+      "blob": "fbfc9be2-0b6f-4792-9803-f29691d2122f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160921_behavior+ecephys.nwb",
+      "bytes": 274025276,
+      "sha256": "866eb8fd2ea4f384884d766197e558d8a5ccf08c7c482ad86d8647caf23f72ae",
+      "asset": "65c147ab-06d3-4290-9c0f-1c2ad85a3f37",
+      "blob": "a665354a-2227-43fe-9bb2-e0c0ba94dd4e"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160923_behavior+ecephys.nwb",
+      "bytes": 267786526,
+      "sha256": "69407245268b5a39b719f1fe4e816031a4909e88921442edb110ac024690488e",
+      "asset": "c312f0a1-79cb-41ba-a943-b1c17bc277cf",
+      "blob": "c948b2ea-ee85-4a98-92e6-74fa0de8a2d3"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20160929_behavior+ecephys.nwb",
+      "bytes": 164551868,
+      "sha256": "381147a923af81b45219399b5633ecac8a6e0044f6f031581a112316af1eb7ba",
+      "asset": "37fde044-4c56-49d6-90bc-96a895653b77",
+      "blob": "42ac50f6-bed6-4417-b040-39faef458614"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20161005_behavior+ecephys.nwb",
+      "bytes": 236995028,
+      "sha256": "c2af54bc1c657c22e7faebb6ac657ea99afdcd581c0198c887911a648ead4d1b",
+      "asset": "670675a5-7614-4984-9410-1bcbfe919f70",
+      "blob": "289f589a-5127-45d8-b039-fe178a1aea6a"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20161006_behavior+ecephys.nwb",
+      "bytes": 223621832,
+      "sha256": "fcee5a28ab7aeb5339cd9e1b7ecd20b9a549a6b115822427e6acb647b11dd418",
+      "asset": "4821fbff-0e4f-4f77-84df-76b552508bb3",
+      "blob": "87ccf9a7-ac85-4009-819b-8434954acb05"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20161007_behavior+ecephys.nwb",
+      "bytes": 167789336,
+      "sha256": "4d2ba4eec2b3583ae13dc4e25036633c42a5868ceaf7f9a86a732a42a5a0d05a",
+      "asset": "5321c4a1-6fd4-423b-aa03-8c543e1d2cf8",
+      "blob": "c32b0988-38c2-4850-bb83-6c693a465cf2"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20161011_behavior+ecephys.nwb",
+      "bytes": 189239360,
+      "sha256": "fe6c5fd01ae787a79176309de8ea54a53bf79ef38bcc72915193d0d2eee2d351",
+      "asset": "bb887973-5e6d-4ebd-9f31-7e2b56291700",
+      "blob": "aa626aa5-3d94-43df-8979-b5d80fdf68a2"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20161013_behavior+ecephys.nwb",
+      "bytes": 196170704,
+      "sha256": "d259d370c9387284ea2950b097753e705afb3f457e6aec95897a78c629521a4b",
+      "asset": "e7efa56b-0867-4136-bd58-8d39910b3db4",
+      "blob": "8cd10db7-4b15-476f-9460-d9b9757ca848"
+    },
+    {
+      "path": "sub-C/sub-C_ses-CO-20161021_behavior+ecephys.nwb",
+      "bytes": 334532510,
+      "sha256": "4837e6ade3e437052fe9f671f45c42cee38fa589e6a9bab430dd5a76bd9d6473",
+      "asset": "ad22d0ae-0054-4cec-8d10-aceefe420bfb",
+      "blob": "6c6ff775-3615-4190-8f67-00cb4183d2cb"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131009_behavior+ecephys.nwb",
+      "bytes": 73479612,
+      "sha256": "5bd05b43ac590c70a3edb4e6fc4d0614dfe3e14d97ab5db54137dce5d6e0b11c",
+      "asset": "b019cfa0-ab9d-43a8-9db7-4d1d6d55ace9",
+      "blob": "6404ee8d-b821-4b6f-8676-5642cc7da523"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131010_behavior+ecephys.nwb",
+      "bytes": 29202816,
+      "sha256": "9d80e72fa4f5bbd3c69743bdf2401855b09cd88830db27b37acfec1fa781892c",
+      "asset": "8b2379dc-338b-4997-abc7-78f2eb4ccb6c",
+      "blob": "c86f91dc-17fd-49cc-8653-ccc7cdfdb082"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131011_behavior+ecephys.nwb",
+      "bytes": 86203072,
+      "sha256": "6760106326618e85241377ef85987b63335a56f8db59b7a5cc53b51aff62de70",
+      "asset": "0b929052-0dd9-4b85-b96c-cd308b85cf7d",
+      "blob": "991e84d1-195e-45ff-9837-b369cafc0ce8"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131028_behavior+ecephys.nwb",
+      "bytes": 47010616,
+      "sha256": "63c4af0cc0d8a6e320d460650734dc022ea615e78900bcfc8d9d39d801d1ae86",
+      "asset": "4b604405-cd6d-4c77-a10a-98237d0aa928",
+      "blob": "d1f1e6e6-d353-437c-8112-68926209311f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131029_behavior+ecephys.nwb",
+      "bytes": 37418392,
+      "sha256": "97ac62d772000a61954c1e45e758777d223585d17283077d2975b0807d942278",
+      "asset": "2202edea-9e36-414b-b642-bdfd69d96f43",
+      "blob": "2bd7cefd-7326-4963-bd79-fdd5230e1017"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131209_behavior+ecephys.nwb",
+      "bytes": 45505488,
+      "sha256": "a55b168aee1562764bb3c4bec096761cba228adb05b157ed3ee338980e17a8ab",
+      "asset": "65184a86-ce16-4b77-bba0-0a4b2ac42caf",
+      "blob": "5b24f144-8162-4275-98f2-a09ddb75c10f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131210_behavior+ecephys.nwb",
+      "bytes": 38876744,
+      "sha256": "aff552693cb334503d0b10e187f4db3b25ad7fa128d4e084b998596b5ca9a5a6",
+      "asset": "2f861c4e-613e-4228-b631-d180e66c9923",
+      "blob": "79ca32b6-408b-436c-a75a-e897791a00e6"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131212_behavior+ecephys.nwb",
+      "bytes": 38659564,
+      "sha256": "9a9d78b61c4e68d8157b89638c4f0ac11763d8246a6c6810a3358ed5b94aa357",
+      "asset": "d80e5a45-3f66-4605-9a31-6cf5958fc110",
+      "blob": "debd199b-86e4-4235-8cef-554cea0b6ca9"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131213_behavior+ecephys.nwb",
+      "bytes": 47796952,
+      "sha256": "3d6e3b41cd8fd78df82adbd490eda708a176868b8cb5b85db7cd6135be0eed52",
+      "asset": "1f75b7db-2f49-4b77-9478-0eeda72efe96",
+      "blob": "0e747274-378b-4075-88c2-263d72d8a622"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131217_behavior+ecephys.nwb",
+      "bytes": 54194516,
+      "sha256": "b446a417fb7e99efddf2ff46136104781dbf004189380bca5c7ffb8195199f6f",
+      "asset": "f2585a94-772c-41c6-8387-70f21ecb748c",
+      "blob": "77ab6cbb-358e-43df-8cc4-a0e8d0506d5c"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20131218_behavior+ecephys.nwb",
+      "bytes": 36852768,
+      "sha256": "57816c1a1c2f486a0211d6d916e7891fefeda2f4150541e64c50a543bee6913c",
+      "asset": "78f1e7b1-1677-4e06-b16b-5b26d9b800b2",
+      "blob": "e1067707-1f29-409d-9984-562960ca4c78"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20150316_behavior+ecephys.nwb",
+      "bytes": 404162138,
+      "sha256": "dc8610db1d9aa842a8640465449d55a1996532363ed29b118d68d26d5868809b",
+      "asset": "90850510-4662-496c-a486-27a8980b0168",
+      "blob": "38a0d0ee-5011-4d7d-8c81-ce60d8ebef4d"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20150317_behavior+ecephys.nwb",
+      "bytes": 394230146,
+      "sha256": "8097bb43d2ed9f8279ad1678131cd60c91c6f064c58bec393da4c871637ece51",
+      "asset": "fc8ed055-2054-4bf5-acf1-57d8b2924686",
+      "blob": "b1adb85e-79d1-4cad-be73-bea7ecb9077f"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20150318_behavior+ecephys.nwb",
+      "bytes": 451644157,
+      "sha256": "2d4add249df97f7c26e03f195b8a99b3146c7ac745097d4b0d45f506d3f33400",
+      "asset": "8d62927a-1942-4145-81c0-7745a732ba1a",
+      "blob": "d8301cb8-4c87-45b3-a2a0-678b1cc51930"
+    },
+    {
+      "path": "sub-C/sub-C_ses-RT-20150320_behavior+ecephys.nwb",
+      "bytes": 353376125,
+      "sha256": "2d3c20a55e91f8742e0144be1cc1fbf3317f523c561965a7a1fa7961b95b999f",
+      "asset": "1c2aef33-7716-41db-9dbf-a9fa065d0e99",
+      "blob": "01cf2425-0977-41d4-a541-0fa74a5f2961"
+    },
+    {
+      "path": "sub-J/sub-J_ses-CO-20160405_behavior+ecephys.nwb",
+      "bytes": 41902776,
+      "sha256": "6a8d793bacaf0b2341014bf7906f286d7669511db06108fd09131c16252595a6",
+      "asset": "a41ea12e-fb02-4cf2-bc0a-f6780ff564bd",
+      "blob": "d879275f-df85-44a1-8efb-3f5524d86edc"
+    },
+    {
+      "path": "sub-J/sub-J_ses-CO-20160406_behavior+ecephys.nwb",
+      "bytes": 23988300,
+      "sha256": "3c52a93628dc419aa01ac64d873d790ac99f25367a2af9b6a2f3d05c91d76d2d",
+      "asset": "a8313f0e-d9fd-463e-b6f8-271f2f41f13a",
+      "blob": "ea2700cd-a5fa-4e27-9701-ab2c212fd304"
+    },
+    {
+      "path": "sub-J/sub-J_ses-CO-20160407_behavior+ecephys.nwb",
+      "bytes": 22119020,
+      "sha256": "cd916e693ba7a69ed08a1c2bc27161697144c43dbf6add6804627f542ef8157e",
+      "asset": "fdaef189-c86d-4fd6-ac47-ad21a96040b8",
+      "blob": "56a4ef98-a6f0-4377-8a23-373fba80b153"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140203_behavior+ecephys.nwb",
+      "bytes": 65394068,
+      "sha256": "c19b8d59be8cf5fe5478ab4384058b31213762b7dd9d137a22a202e8ff5276c8",
+      "asset": "82d1048c-1fc8-437b-b915-a28e38987a3e",
+      "blob": "f6aeef07-5a71-4e2d-b524-e3aa06561a1a"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140217_behavior+ecephys.nwb",
+      "bytes": 85730748,
+      "sha256": "75af55f80c484759600c4d5304512dbd1dac30b785d3c03c9c42b9baa124a965",
+      "asset": "bb18b427-9fd9-4573-9819-621e8b511d51",
+      "blob": "14771180-33ec-462c-92e2-b365e39b0573"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140218_behavior+ecephys.nwb",
+      "bytes": 93470576,
+      "sha256": "a4a60bf0e986d89fa145ccd21b5ef4660baf432df9e2050fcd63796cc30e5496",
+      "asset": "f2dae8ff-28bf-441b-a332-ee25941fdd09",
+      "blob": "08fa2223-fb14-49cb-8b0c-8f01db9b0209"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140303_behavior+ecephys.nwb",
+      "bytes": 73095968,
+      "sha256": "2794aca5c1855bd63cc84a651f5b865c003b529fd822162142736f6605752dfc",
+      "asset": "48332962-71de-4b27-ab92-679b4a6f4d5b",
+      "blob": "e1dcd1ad-5287-4c04-86bb-01696cfd48ed"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140304_behavior+ecephys.nwb",
+      "bytes": 109669436,
+      "sha256": "eae050c2035808e826ed32978b186cdaef723e8ac33069152862f59faf060661",
+      "asset": "1bebe63c-80dc-498b-99c1-c7db6a79367d",
+      "blob": "5f567b8c-5f98-46aa-b657-e1147bcf240e"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140306_behavior+ecephys.nwb",
+      "bytes": 101093472,
+      "sha256": "0f093d31937a8a3fb1201c16d5eeb17878367e271cd6d5076077846169e606da",
+      "asset": "5026cfcf-8fe2-4394-a6c4-b03f51dc6d5d",
+      "blob": "1d00245c-4ee5-403c-8a74-147158a4df85"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140307_behavior+ecephys.nwb",
+      "bytes": 74037256,
+      "sha256": "2f109d6daed0ad2c3dba12742d62b7be1f385117c1b0b018205093a873c29927",
+      "asset": "a72cae17-6e18-4c36-bdaa-f0f31d557888",
+      "blob": "50c45d5f-e8de-4389-9408-ef5e74675100"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140626_behavior+ecephys.nwb",
+      "bytes": 165550228,
+      "sha256": "a18525c3b34b457b50f310a407c362d734977deed3d4ad28e3d7dfc7b893e24c",
+      "asset": "7111dfe8-4433-4e70-b146-7d901d7522a1",
+      "blob": "9fbbbe53-281a-4ef9-bc55-5bdce40839dc"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140627_behavior+ecephys.nwb",
+      "bytes": 171769384,
+      "sha256": "fea931a18b76837ee01d6f9fddacabdc3dd5617a87e48595d159aff7280612e7",
+      "asset": "826da0cb-8e87-4424-b59a-b3c7bde332d9",
+      "blob": "afa0d259-aa7f-4df2-936b-335e4d7454c1"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20140929_behavior+ecephys.nwb",
+      "bytes": 298961440,
+      "sha256": "74c7f6a86f82d101f60025665f71fb66fec3c1fa2566023619b507ec96172f93",
+      "asset": "fb5a9e43-84a5-4355-ab1f-e8534568e393",
+      "blob": "2ce63ab3-2533-4411-9778-f30fe40deaf4"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20141203_behavior+ecephys.nwb",
+      "bytes": 85072360,
+      "sha256": "57c278828255c0b21252f18b12da4e69ccf66e8cba41c629290aebb3f341c673",
+      "asset": "df4f4f5d-cc60-4df6-b3f4-11a7353d9c76",
+      "blob": "2d06c2ca-9da3-4f73-9cb4-77b4c5907223"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150511_behavior+ecephys.nwb",
+      "bytes": 225980460,
+      "sha256": "c77618af5f611a214b945a9fc8d3ff8af1a466d00c43bab03a052e877721fcf1",
+      "asset": "dec6c2c1-de1a-4fb5-9657-08e950360eb5",
+      "blob": "ad70d4af-28d4-4980-8b12-46c8722270ca"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150512_behavior+ecephys.nwb",
+      "bytes": 361586408,
+      "sha256": "c34531cb7ae44ede76ba896bb6aec15432d928f14edf765a628f8c11d5260639",
+      "asset": "fee6b912-477a-4fea-ad16-e89e4bd42d25",
+      "blob": "221ec39d-377c-45d9-ba06-3f608fc0dd75"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150610_behavior+ecephys.nwb",
+      "bytes": 38387200,
+      "sha256": "596f8dd782f158f46b9cba3d3962617ff302b9c2c96cb613fe9127bb58774c88",
+      "asset": "c18e956d-ecca-4cda-bd04-51730bcbfaff",
+      "blob": "74d2e551-b250-4d2a-8a31-5363eb1fb37c"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150611_behavior+ecephys.nwb",
+      "bytes": 44541220,
+      "sha256": "23df89f58e66f12a20ea92f00522826bb3d63e99f166b6c1549ca8fe5c780f88",
+      "asset": "43a8aa34-557e-44b9-a533-8456b7833f9b",
+      "blob": "7a99f1ec-5aa1-4add-a067-fd8fd10d3c45"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150612_behavior+ecephys.nwb",
+      "bytes": 36421880,
+      "sha256": "0afe4c229c840918d652de1c082285cabb5ccf94dbdbfcf2a370f204a98c2bb9",
+      "asset": "b73f70f2-b635-4060-8f0d-25d9835fa372",
+      "blob": "409992b7-2223-4f71-b3ed-770ee985cfb9"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150615_behavior+ecephys.nwb",
+      "bytes": 40806584,
+      "sha256": "6d67283a3157f9af5a638f5ff7b5fa61f445528415d5bde099443e811bd3e9f7",
+      "asset": "25132b17-a8bc-4529-9842-c5fb96655a22",
+      "blob": "5b4c68ac-1082-44cf-98d5-7106ed887f58"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150616_behavior+ecephys.nwb",
+      "bytes": 46198744,
+      "sha256": "09ac802f1f5ab281dd834fee241f93feeca7d4e186922b5c15fb7f7c70f87c92",
+      "asset": "d6255bcf-7d61-4dd8-82e5-b261caab5eaa",
+      "blob": "ddbe3f66-16de-4785-8623-d414cee76a2c"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150617_behavior+ecephys.nwb",
+      "bytes": 47598160,
+      "sha256": "c30da9ac91a76ee52e63cc2e710ef41b30ac0db783e4f6245d383fcbe8278225",
+      "asset": "ff56a217-3760-4859-b9d5-9b0ca471a0c0",
+      "blob": "0e228d93-8cd4-4c74-886d-0b93813f7a61"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150623_behavior+ecephys.nwb",
+      "bytes": 42407740,
+      "sha256": "1df2b39fda0a7aa8cbd25787e3e2dc1a79bc01e7203878ec7059c5c5e710f7aa",
+      "asset": "29a3c63b-c2e9-40d6-8bab-86bd0f7f97fd",
+      "blob": "cc88e7e7-1fed-4224-a269-644879cb41dd"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150625_behavior+ecephys.nwb",
+      "bytes": 56823220,
+      "sha256": "6bf4435427aa8443d9c5821b404b49fd945bb8e2f1482aab0d12acf38ad2b8fc",
+      "asset": "2568210f-1869-413c-b647-dcffd6353f00",
+      "blob": "36eb42e1-9475-460c-a7a4-8bcb2d51e894"
+    },
+    {
+      "path": "sub-M/sub-M_ses-CO-20150626_behavior+ecephys.nwb",
+      "bytes": 47764096,
+      "sha256": "122542a1b56e75c786c71055b5a0a924d72a97890d38609090c28bb11bbbb6d9",
+      "asset": "07513cb0-727d-4ad1-8499-a28e244419f2",
+      "blob": "2e70873a-ed1d-4cab-b0d4-2adcf4e5528b"
+    },
+    {
+      "path": "sub-M/sub-M_ses-RT-20140114_behavior+ecephys.nwb",
+      "bytes": 125206184,
+      "sha256": "0c09045624ccb55b3c51ae91a1c7b9595146c684aca53f9e26bb6eb273fee61f",
+      "asset": "aea9ae0b-0c2a-4c77-9210-c1bdbc4484de",
+      "blob": "88721240-2729-432f-a319-dbe488fdab17"
+    },
+    {
+      "path": "sub-M/sub-M_ses-RT-20140115_behavior+ecephys.nwb",
+      "bytes": 165437024,
+      "sha256": "8485f24db2c96842e19ebbc65da68797e6c5ff18fa346fcebe34c31acdcea733",
+      "asset": "a5fbfdf3-69dc-4492-8657-8daaa96af17d",
+      "blob": "dd39e125-f6d2-4eff-9b2b-18bdcd6d402c"
+    },
+    {
+      "path": "sub-M/sub-M_ses-RT-20140116_behavior+ecephys.nwb",
+      "bytes": 122320364,
+      "sha256": "b3ebaea596cc8be0a1a1815813b3dd108019014ae25512c0ecc23fbf5947a1b8",
+      "asset": "5899743e-5248-4656-bd0d-12b5c2a3dd7b",
+      "blob": "58c51126-9278-448c-a91a-054f6f5dba8f"
+    },
+    {
+      "path": "sub-M/sub-M_ses-RT-20140214_behavior+ecephys.nwb",
+      "bytes": 67770000,
+      "sha256": "d02ecb816c6407f7cbd9c92aa50229b739d18976ac3c768206c19b3c963c6a92",
+      "asset": "edf9d519-5209-44a4-8c7e-4e54afd32b70",
+      "blob": "35210ec3-88ba-4992-b982-dd4d91d7fba8"
+    },
+    {
+      "path": "sub-M/sub-M_ses-RT-20140221_behavior+ecephys.nwb",
+      "bytes": 63764128,
+      "sha256": "d15ecc122cebc38cee992d45d76139434e33d155b3a9f1144e9395aa9c1c5f81",
+      "asset": "7941219a-78db-4cbc-afdd-3c63ced7cb70",
+      "blob": "2708c284-0536-48a9-a0b3-f8cc4f9170b6"
+    },
+    {
+      "path": "sub-M/sub-M_ses-RT-20140224_behavior+ecephys.nwb",
+      "bytes": 58393832,
+      "sha256": "f81dd4f0674a2fc7c82ac840183bf1f0a013b89ed5c7c348233ffc295e8c93a1",
+      "asset": "8542b34a-abb4-44a0-8987-1291a66a988a",
+      "blob": "b0d23556-60dc-4cc7-9c83-b1065a58f245"
+    },
+    {
+      "path": "sub-T/sub-T_ses-CO-20130819_behavior+ecephys.nwb",
+      "bytes": 32052000,
+      "sha256": "97c79fdf8cee4346f1275ad073c7bdf68fa26c2fdda5eed5d39d03b2db0733af",
+      "asset": "fb65c6e9-e5d6-4812-a3ba-5f94ce157264",
+      "blob": "937e8671-1fe5-489e-808c-0f9ca3fa1796"
+    },
+    {
+      "path": "sub-T/sub-T_ses-CO-20130821_behavior+ecephys.nwb",
+      "bytes": 35048492,
+      "sha256": "f15250e138aa81348ad405e8ec9609defc65bac6948364196efa67d20f4efa16",
+      "asset": "809bae84-b741-4962-90fc-a2c81ee87889",
+      "blob": "943343ea-85ef-4859-b9c9-1d04c719e178"
+    },
+    {
+      "path": "sub-T/sub-T_ses-CO-20130823_behavior+ecephys.nwb",
+      "bytes": 32481092,
+      "sha256": "f42aeb722fa344e11f79ef269534892c5948ff685fb9d2ab999ba42918b376df",
+      "asset": "ad939d6c-86f0-4747-8ba9-61485931a272",
+      "blob": "2f66997e-e74d-41a9-8942-3b75a5ac9d5b"
+    },
+    {
+      "path": "sub-T/sub-T_ses-CO-20130903_behavior+ecephys.nwb",
+      "bytes": 32950756,
+      "sha256": "f3f2599d372dda31d2e9f6d0be1bed37e7d63acc24210588ba19e411b6fd68d9",
+      "asset": "10065be3-29af-41e9-a7ce-a9f9554c38c0",
+      "blob": "95632a00-fc0e-4960-8a23-6e3925f4591a"
+    },
+    {
+      "path": "sub-T/sub-T_ses-CO-20130905_behavior+ecephys.nwb",
+      "bytes": 34400056,
+      "sha256": "91d32f9300456868d8040d1737a9e9c1691b3c05c9d77a944c97d4c202cd6936",
+      "asset": "564c60ea-cd65-4c67-9aad-26fc028aa674",
+      "blob": "97e539b1-d3c1-4134-81ad-21e263de4d56"
+    },
+    {
+      "path": "sub-T/sub-T_ses-CO-20130909_behavior+ecephys.nwb",
+      "bytes": 45507900,
+      "sha256": "51139e993f95fb86caef9a3602049f1883647fdb32e5b7699169c06099a598f9",
+      "asset": "16386993-f2fd-4d50-8e9b-dd30e3de9a4c",
+      "blob": "8600284c-36d6-4467-84ff-4cb8702e65fd"
+    },
+    {
+      "path": "sub-T/sub-T_ses-RT-20130820_behavior+ecephys.nwb",
+      "bytes": 22155192,
+      "sha256": "95c833eff5a4fda22fea250b173f5501e8598bbf8204ab77b441f4544ea3bee2",
+      "asset": "44b53582-a7cb-44f4-bfdc-4db7781e5abb",
+      "blob": "cae6fffb-f1fd-4750-ac31-c34d14718474"
+    },
+    {
+      "path": "sub-T/sub-T_ses-RT-20130822_behavior+ecephys.nwb",
+      "bytes": 49038436,
+      "sha256": "d827959129894751eec926d28f8db3005714fb6af12f9a767ab27f168735c9d9",
+      "asset": "19f292f5-84bb-4cfc-a004-542364a9a7f2",
+      "blob": "795704fc-e939-4a59-9da6-4df3ff15c88c"
+    },
+    {
+      "path": "sub-T/sub-T_ses-RT-20130830_behavior+ecephys.nwb",
+      "bytes": 20180288,
+      "sha256": "dae3167063ffb082e0197f81b3d01aad56647ceeeb7d22f02131e488fcc7f822",
+      "asset": "9956a7fd-2490-4e91-a7c6-4070ca3529f6",
+      "blob": "ad332163-43c9-474e-ab49-d5173e502a24"
+    },
+    {
+      "path": "sub-T/sub-T_ses-RT-20130904_behavior+ecephys.nwb",
+      "bytes": 44220328,
+      "sha256": "02caa98c2369b172889d4f751308a560c2a055577852ac7acefa93952f0783f3",
+      "asset": "fd5a9398-a885-4fc8-b5bb-8bbe60e47463",
+      "blob": "2c35debf-38b6-4e4f-af97-63968217d268"
+    },
+    {
+      "path": "sub-T/sub-T_ses-RT-20130906_behavior+ecephys.nwb",
+      "bytes": 41528428,
+      "sha256": "83befb05b5d265c92e03c544c420e2bc0b6c7d3248fa14492c17f39a8aa1f124",
+      "asset": "b43dc1d6-0f6d-492f-a1e3-b82d78449b70",
+      "blob": "1d5eaaec-3dd9-427b-8dd7-ae0a10167bdf"
+    },
+    {
+      "path": "sub-T/sub-T_ses-RT-20130910_behavior+ecephys.nwb",
+      "bytes": 48639484,
+      "sha256": "3517f86d5f5e6493f77c9ff6977427997227c63c4c5eab1fdb5b8e163aaaad86",
+      "asset": "c4cf1761-27e0-495b-a498-43dcf7cb6bec",
+      "blob": "f7665a66-3ede-4774-ab51-40395ad770fd"
+    }
+  ]
+}
