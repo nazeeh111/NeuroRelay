@@ -81,7 +81,7 @@ def compare(all_rows, a, b, metric):
     return animal_summary(values)
 
 
-def summary(by_series):
+def summary(by_series, contrasts=None):
     names = sorted(next(iter(by_series.values())).keys())
     result = {"policies": {}, "contrasts": {}}
     for arm in names:
@@ -138,7 +138,7 @@ def summary(by_series):
             median_s=float(np.median(delays)) if delays else None,
         )
         result["policies"][arm] = stats
-    for a, b in [
+    for a, b in contrasts or [
         *(("relay", k) for k in MAIN),
         ("mlp_startup", "mlp_running"),
         ("mlp_startup", "mlp_fixed"),
