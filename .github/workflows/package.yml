@@ -1,0 +1,70 @@
+name: Check the installable package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE_DATE_EPOCH: '1797638400'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Build a Python-only wheel and check every member
+        run: |
+          python -m pip install numpy==1.26.4 pytest==8.3.5 setuptools==80.9.0 wheel==0.45.1
+          python -m pytest -q -p no:cacheprovider
+          python -m pip wheel . --no-deps --no-build-isolation --no-index -w "$RUNNER_TEMP/dist"
+          python checks/wheel.py "$RUNNER_TEMP"/dist/*.whl
+      - name: Import from outside the checkout
+        run: |
+          cd "$RUNNER_TEMP"
+          python -m pip install --no-index --no-deps dist/*.whl
+          python -I "$GITHUB_WORKSPACE/checks/wheel.py" dist/*.whl --installed
+          neurorelay demo
+          echo "::notice title=Wheel::$(sha256sum dist/*.whl)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: package
+          path: ${{ runner.temp }}/dist/*.whl
+          if-no-files-found: error
+          retention-days: 5
+  evidence:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: wheel
+    permissions:
+      contents: write
+    concurrency: publish-replay-evidence
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: package
+          path: pkg
+      - name: Keep only the checked package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=neurorelay-0.1.0-py3-none-any.whl
+          test -f "pkg/$f" && test ! -L "pkg/$f"
+          git init -b evidence ledger
+          cd ledger
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin refs/heads/evidence
+          git merge --ff-only FETCH_HEAD
+          mkdir "$GITHUB_RUN_ID"
+          cp "../pkg/$f" "$GITHUB_RUN_ID/$f"
+          git add -- "$GITHUB_RUN_ID/$f"
+          git commit -m "Check installable artifact $GITHUB_RUN_ID at $GITHUB_SHA"
+          git push origin HEAD:refs/heads/evidence

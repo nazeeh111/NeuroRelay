@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,9 @@ version = "0.1.0"
 description = "Causal movement decoding and calibration accounting across recording sessions"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26"]
-license = {file="LICENSE"}
-readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "docs/package.md"
 
 [project.scripts]
 neurorelay = "neurorelay.__main__:main"
