@@ -33,7 +33,7 @@ jobs:
         run: |
           set -o pipefail
           python checks/viewer.py replay.html 2>&1 | tee "$RUNNER_TEMP/viewer.log" || {
-            echo "::error::$(tail -n 12 "$RUNNER_TEMP/viewer.log" | tr '\n' ' ' | cut -c1-700)"
+            echo "::error::$(tail -c 1150 "$RUNNER_TEMP/viewer.log" | tr '\n' ' ')"
             exit 1
           }
       - if: always()

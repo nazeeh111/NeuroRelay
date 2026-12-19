@@ -21,6 +21,7 @@ def exercise(browser, url, folder):
         "**/*", lambda r: r.continue_() if r.request.url == url else r.abort()
     )
     page = context.new_page()
+    page.set_default_timeout(7000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
