@@ -132,6 +132,17 @@ def additional(browser, url, folder, kind):
     assert ("000688" if reaching else "000941") in method
     assert "mlp.npz" in method and "undefined" not in method
     page.get_by_role("button", name="Session replay").click()
+    if reaching:
+        page.locator('[data-cohort="C-RT"]').click()
+        page.set_viewport_size({"width": 390, "height": 844})
+        assert "e10" in page.locator("#floorHint").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.locator("#toggleFloor").click()
+        assert "Using 0" in page.locator("#floorHint").inner_text()
+        assert page.url.endswith("/zero")
+        page.locator("#toggleFloor").click()
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.locator('[data-cohort="C-CO"]').click()
     if kind == "packets":
         page.locator('[data-cohort="m2"]').click()
         page.locator("#fault").select_option("endpoint")

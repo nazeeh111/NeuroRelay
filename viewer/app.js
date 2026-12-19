@@ -27,7 +27,7 @@ const receiptForSelection=()=>fault!=="natural"&&pack.injections?pack.injections
 const isCursor=()=>["reaching","transfer"].includes(report.stage);
 const isInjected=()=>!["natural","endpoint"].includes(fault);
 const policyTitle=k=>fault==="endpoint"?(k.startsWith("startup_")?"Startup · ":"Ridge · ")+policies[k]:policies[k];
-const number=(v,n=3)=>v==null?"—":Number(v).toFixed(n).replace("-","−");
+const number=(v,n=3)=>v==null?"—":(Math.abs(v)>=10000?Number(v).toExponential(n===0?1:2).replace("e+","e"):Number(v).toFixed(n)).replace("-","−");
 const count=v=>v==null?"—":Number(v).toLocaleString("en-US");
 const signed=(v,n=3)=>v==null?"—":(v>0?"+":"")+number(v,n);
 const percent=v=>v==null?"—":number(100*v,2)+"%";
@@ -36,10 +36,12 @@ const when=t=>Math.floor(t/3000).toString().padStart(2,"0")+":"+Math.floor((t%30
 const calDate=k=>k.slice(0,4)+"-"+k.slice(4,6)+"-"+k.slice(6,8)+(k.slice(8)?" · Run "+k.slice(11):"");
 const peak=values=>values?Math.max(...values):null;
 const ratio=v=>v==null?"—":number(v,2)+"×";
-const low=v=>v.quality!=null && v.quality<report.thresholds.floor;
+let floorCheck=false;
+const qualityFloor=()=>floorCheck?Math.max(0,report.thresholds.floor):report.thresholds.floor;
+const low=v=>v.quality!=null && v.quality<qualityFloor();
 const missed=v=>low(v)&&v.corrected!=null&&peak(v.corrected)<=1;
 const pushHash=()=>{
-  const fragment="#"+[cohort,run,fault,policy,index,active].join("/");
+  const fragment="#"+[cohort,run,fault,policy,index,active].join("/")+(floorCheck?"/zero":"");
   try{history.replaceState(null,"",fragment)}catch(_){location.hash=fragment}
 };
 const selected=el=>el.setAttribute("aria-pressed","true");
@@ -58,6 +60,13 @@ function choose(next={}) {
   cohort=next.cohort in data && Object.hasOwn(data,next.cohort)?next.cohort:cohort||keys(data)[0];
   pack=data[cohort];
   report=pack.report;
+  const allowed=isCursor()&&report.thresholds.floor<0;
+  floorCheck=allowed&&(next.floorCheck??floorCheck);
+  $("floorChoice").hidden=!allowed;
+  $("toggleFloor").textContent=floorCheck?"Use pilot floor":"Use zero floor";
+  mark($("toggleFloor"),floorCheck);
+  const cutoff=number(report.thresholds.floor);
+  $("floorHint").textContent=floorCheck?`Using 0 in this display only. The pilot floor was ${cutoff}. Actions are unchanged.`:`The pilot floor is negative (${cutoff}). Even a negative R² can pass this threshold.`;
   const runs=report.test.map(r=>r.run);
   run=runs.includes(next.run)?next.run:runs.includes(run)?run:runs[0];
   const availableFaults=keys(faults).filter(f=>report.results.some(r=>r.run===run&&r.fault===f));
@@ -79,8 +88,8 @@ function choose(next={}) {
   $("origin").innerHTML=`${trial?"Development rehearsal · ":""}${animalNames[cohort]} · ${task} · ${link(repo+"/actions/runs/"+receiptForSelection().run,"Run "+receiptForSelection().run)} · ${link(repo+"/tree/"+receiptForSelection().code,receiptForSelection().code.slice(0,8))}`;
   const relevant=stats.blind.corrected;
   const drops=blocks.filter(missed);
-  if(relevant.degraded!==drops.length||stats.bins!==blocks.reduce((n,b)=>n+b.end-b.start,0))throw Error("inconsistent totals");
-  const first=blocks.findIndex((b,i)=>missed(b)&&i>0&&blocks[i-1].quality!=null&&blocks[i-1].quality>=report.thresholds.floor);
+  if((!floorCheck&&relevant.degraded!==drops.length)||stats.bins!==blocks.reduce((n,b)=>n+b.end-b.start,0))throw Error("inconsistent totals");
+  const first=blocks.findIndex((b,i)=>missed(b)&&i>0&&blocks[i-1].quality!=null&&blocks[i-1].quality>=qualityFloor());
   let preferred=first>=0?first:blocks.findIndex(missed);
   if(stats.requests&&policy!=="relay")preferred=blocks.findIndex(b=>b.action==="rollback"||b.action==="accept"||b.action==="recalibrate");
   index=Number.isInteger(next.index)?Math.max(0,Math.min(next.index,blocks.length-1)):Math.max(0,preferred);
@@ -128,7 +137,7 @@ function focusWindow(i) {
   if (b.occupied && policy.endsWith("full_fit"))rule="Paid fit interval";
   if (b.action==="incomplete")rule=b.occupied?"Interrupted request":"End of recording";
   const context=`<div class="context"><div class="row"><span>Window use</span><span>${rule}</span></div><div class="row"><span>On-time service</span><span>${count(b.service_bins)} / ${count(b.end-b.start)} bins</span></div></div>`;
-  $("decision").innerHTML=`<div class="row"><span>Decision at ${when(b.end)}</span><span>${labels?count(labels.count)+" paid labels":"No labels released"}</span></div><div><h3>${head}</h3><p class="desc">${desc}</p></div>${drift}${context}<div class="audit"><div class="row"><span>Retrospective R²</span><span class="metric ${low(b)?"loss":""}">${number(b.quality)}</span></div><div class="row"><span>${missed(b)?"Missed drop":low(b)?"Below floor":b.quality==null?"Unscored window":"At or above floor"}</span><small>Floor ${number(report.thresholds.floor)}</small></div></div>`;
+  $("decision").innerHTML=`<div class="row"><span>Decision at ${when(b.end)}</span><span>${labels?count(labels.count)+" paid labels":"No labels released"}</span></div><div><h3>${head}</h3><p class="desc">${desc}</p></div>${drift}${context}<div class="audit"><div class="row"><span>Retrospective R²</span><span class="metric ${low(b)?"loss":""}">${number(b.quality)}</span></div><div class="row"><span>${missed(b)?"Missed drop":low(b)?"Below floor":b.quality==null?"Unscored window":"At or above floor"}</span><small>Floor ${number(qualityFloor())}</small></div></div>`;
   $("time").textContent=when(b.start)+"–"+when(b.end);
   $("cursor").value=index;
   $("cursor").setAttribute("aria-valuetext",$("time").textContent);
@@ -175,7 +184,8 @@ function toggle() {
 function draw() {
   if(active!=="trace"||!blocks?.length)return;
   const chart=$("chart");
-  const w=Math.max(240,Math.floor(chart.clientWidth)),left=48,right=w-12,small=w<440;
+  const extreme=Math.abs(qualityFloor())>9999||blocks.some(v=>Math.abs(v.quality)>9999);
+  const w=Math.max(240,Math.floor(chart.clientWidth)),left=extreme?74:48,right=w-12,small=w<440;
   const first=zoom?Math.min(blocks.length-12,Math.max(index-6,0)):0;
   const last=zoom?Math.min(first+12,blocks.length):blocks.length;
   const slice=blocks.slice(first,last),a=slice[0].start,b=slice.at(-1).end;
@@ -227,7 +237,7 @@ function draw() {
     svg+=label(right,18,"10 s each","end");
     for(const v of slice)if(v.action==="context")svg+=line(mid(v),56,mid(v),96,"#64a9f3");
   }
-  track(base,v=>v.quality,report.thresholds.floor,"Retrospective R²","#f2f2f3");
+  track(base,v=>v.quality,qualityFloor(),"Retrospective R²","#f2f2f3");
   const ticks=small?3:5;
   for(let j=0;j<ticks;j++){
     const moment=a+(b-a)*j/(ticks-1);
@@ -284,14 +294,18 @@ function source(){
   <p>Input SHA-256<br><code>${file.sha256}</code></p>
   <p>${modelLinks}</p>
   <p>${link(repo+"/tree/evidence/"+receipt.run,"Public evidence")} · ${link(repo+"/tree/evidence/"+cp.run,"Weights")} · ${link(repo+"/tree/"+receipt.code,"Source commit")}</p></article>
-  <article class="prose"><h3>What the cursor means</h3><p>Each 10 s window covers 500 input bins. Decisions apply after the last prediction in that window. The three drift ratios compare observations with first-date pilot limits. Corrected ratios use earlier running moments.</p>
-  <p>A missed drop is a scored window with corrected ratios at or below 1 and R² below ${number(report.thresholds.floor)}. R² uses retrospective labels. A window with fewer than 50 permitted bins or insufficient variance is unscored.</p>
+  <article class="prose"><h3>What the cursor means</h3><p>Each 10 s window covers 500 input bins. Decisions apply after the last prediction in that window. The three drift ratios compare observations with first-date pilot limits. A zero-floor display affects retrospective flags alone. Exports retain the measured outcomes under the original pilot rule. Corrected ratios use earlier running moments.</p>
+  <p>A missed drop is a scored window with corrected ratios at or below 1 and R² below ${number(qualityFloor())}. R² uses retrospective labels. A window with fewer than 50 permitted bins or insufficient variance is unscored.</p>
   <p>${cohort==="m2"?"FALCON timestamps mark bin starts. The corresponding packet is complete 20 ms later. The separate target-clock check uses the previous bin.":"Spikes are binned up to the recorded target timestamp."}</p>
   <p>Paid replay assumes prior archived labels become available after a withholding interval. The archive contains offline processing, so target availability in real time is unknown. Blind comparisons withhold every test label.</p>
   <p>All values summarize recorded replay. ${external?"This comparison uses recorded inputs only.":"The injected conditions are separate simulations."} This viewer contains no raw counts, sample predictions or target vectors.</p>
   <p>${link(repo+"/blob/main/docs/"+protocol+".md","Study protocol")} · ${link(repo+"/blob/main/viewer/OFL.txt","Public Sans license")}</p></article></div>`;
 }
 function attach(){
+  $("toggleFloor").onclick=()=>{
+    filter="all";
+    choose({floorCheck:!floorCheck,index});
+  };
   $("prev").onclick=()=>move(index-1);
   $("next").onclick=()=>move(index+1);
   $("cursor").oninput=e=>move(Number(e.target.value));
@@ -322,7 +336,7 @@ function attach(){
     e.preventDefault();
   });
   $("save").onclick=()=>{
-    const json=JSON.stringify({receipt:receiptForSelection(),checkpoint:pack.checkpoint||receiptForSelection(),asset:pack.assets[run],thresholds:report.thresholds,
+    const json=JSON.stringify({receipt:receiptForSelection(),checkpoint:pack.checkpoint||receiptForSelection(),asset:pack.assets[run],thresholds:report.thresholds,displayFloor:qualityFloor(),
       outcome:stats,windows:blocks},null,2);
     const url=URL.createObjectURL(new Blob([json],{type:"application/json"}));
     const item=document.createElement("a");
@@ -338,10 +352,10 @@ async function start(){
   const source=new Blob([bytes]).stream();
   const response=new Response(source.pipeThrough(new DecompressionStream("gzip")));
   data=await response.json();
-  const [c,r,f,p,i,v]=location.hash.slice(1).split("/");
+  const [c,r,f,p,i,v,mode]=location.hash.slice(1).split("/");
   await document.fonts.ready;
   attach();
-  choose({cohort:c,run:r,fault:f,policy:p,index:parseInt(i,10),view:v});
+  choose({cohort:c,run:r,fault:f,policy:p,index:parseInt(i,10),view:v,floorCheck:mode==="zero"});
   $("status").hidden=true;
   const label={transfer:"Cursor velocity · Startup comparison",guard:"Packet and timing checks",trial:"Development rehearsal",paired:"Startup MLP · Exploratory",reaching:"Cursor velocity · External validation"}[report.stage];
   if(label){

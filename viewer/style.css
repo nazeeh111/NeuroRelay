@@ -198,3 +198,10 @@ footer{margin-top:32px;color:var(--meta);font-size:12px;flex-wrap:wrap;gap:8px}
   #filters.recorded #animals button{font-size:13px;min-height:40px}
   #filters.recorded #animals:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+#floorChoice:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 16px;color:var(--muted);font-size:13px}
+#toggleFloor{white-space:nowrap;flex-shrink:0}
+@media(max-width:480px){
+  #floorChoice:not([hidden]){font-size:12px;gap:8px}
+  #toggleFloor{font-size:12px;padding:0 8px}
+}

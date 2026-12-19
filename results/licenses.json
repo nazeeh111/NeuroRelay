@@ -1,0 +1,179 @@
+{
+  "numpy": {
+    "version": "1.26.4",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "Copyright (c) 2005-2023, NumPy Developers."
+    },
+    "license_digests": {
+      "LICENSE.txt": "1107b0c831e918d4f1dbc28a33190c77215ef278d4a4c4009572088770d4334a"
+    }
+  },
+  "scipy": {
+    "version": "1.13.1",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "Copyright (c) 2001-2002 Enthought, Inc. 2003-2024, SciPy Developers."
+    },
+    "license_digests": {
+      "LICENSE.txt": "18128be14d9ea3bc9440075a898a948e3327e96886d01678ee8e052510571580"
+    }
+  },
+  "pandas": {
+    "version": "2.2.3",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD 3-Clause License"
+    },
+    "license_digests": {
+      "LICENSE": "1dea2e80ed1cbd0233f84cee4486b29689f133babaccf4d295e51c43051f3216"
+    }
+  },
+  "scikit-learn": {
+    "version": "1.5.2",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD 3-Clause License"
+    },
+    "license_digests": {
+      "COPYING": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8"
+    }
+  },
+  "h5py": {
+    "version": "3.12.1",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD-3-Clause"
+    },
+    "license_digests": {
+      "LICENSE": "e574b296655cfb0ca5180ec6eee3c95d122b0906736d3ca7e3ce19e0f297f0c9"
+    }
+  },
+  "pynwb": {
+    "version": "2.8.3",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD-3-Clause"
+    },
+    "license_digests": {}
+  },
+  "hdmf": {
+    "version": "3.14.6",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD-3-Clause"
+    },
+    "license_digests": {}
+  },
+  "hydra-core": {
+    "version": "1.3.2",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: MIT License"
+      ],
+      "license_header": "MIT"
+    },
+    "license_digests": {
+      "LICENSE": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
+  },
+  "edit-distance": {
+    "version": "1.0.6",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: Apache Software License"
+      ],
+      "license_header": "LICENSE.txt"
+    },
+    "license_digests": {
+      "LICENSE": "00bd21773fedb26841f94cba613bea8edc1cb5fc6cebf1514efba4c49cf21f5e"
+    }
+  },
+  "tqdm": {
+    "version": "4.67.1",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: MIT License",
+        "OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_header": "MPL-2.0 AND MIT"
+    },
+    "license_digests": {
+      "LICENCE": "dc33252e829015e3b150086fb9b3a40f6ad6fb32c2f4610ce812fa677d35986a"
+    }
+  },
+  "pytest": {
+    "version": "8.3.5",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: MIT License"
+      ],
+      "license_header": "MIT"
+    },
+    "license_digests": {
+      "LICENSE": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+    }
+  },
+  "threadpoolctl": {
+    "version": "3.5.0",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD-3-Clause"
+    },
+    "license_digests": {
+      "LICENSE": "81ac619075248b06e53660b652d10e485f4675f5d0ae0f97ea22370da1f7e23b"
+    }
+  },
+  "falcon-challenge": {
+    "version": "1.0.2",
+    "declarations": {
+      "license_expression": null,
+      "classifier": []
+    },
+    "license_digests": {
+      "licenses/LICENSE": "c7e65defeceb6fe50d698299831394a783f507519bd8d209978cf3e2c8eed59b"
+    }
+  },
+  "torch": {
+    "version": "2.6.0+cpu",
+    "declarations": {
+      "license_expression": null,
+      "classifier": [
+        "OSI Approved :: BSD License"
+      ],
+      "license_header": "BSD-3-Clause"
+    },
+    "license_digests": {
+      "LICENSE": "6ecc267746f8c2b9c1faa1facc857c6f0d26db9bd00e6f43017da06f06120313",
+      "NOTICE": "c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0"
+    }
+  }
+}
