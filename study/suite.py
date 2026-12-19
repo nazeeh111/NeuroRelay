@@ -8,11 +8,12 @@ from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter, process_time
 
+import numpy as np
 import torch
 from threadpoolctl import threadpool_info
 
 from neurorelay import Controller, fit
-from neurorelay.alternatives import MLP, Kalman, fit_kalman
+from neurorelay.alternatives import MLP, Kalman, StartupMLP, fit_kalman
 from neurorelay.controller import POLICIES, TUNED_LAGS, TUNED_PENALTY
 from neurorelay.spint import Spint
 
@@ -95,6 +96,8 @@ def create(name, m, limits, idx):
         return Spint(m["spint"], limits, m["base"].channels)
     if name == "kalman":
         return Kalman(m["kalman"], limits)
+    if name == "mlp_startup":
+        return StartupMLP(m["base"], m["mlp"], limits=limits)
     if name.startswith("mlp"):
         return MLP(
             m["base"],
@@ -152,17 +155,25 @@ def info():
 def main():
     cohort = os.environ.get("COHORT", "m1a")
     trial = os.environ.get("STAGE", "study") == "trial"
+    external = os.environ.get("STAGE") == "reaching"
+    if not trial and not external and cohort not in ("m1a", "m1b", "m2"):
+        raise ValueError("choose a FALCON cohort for this stage")
     if trial and cohort != "m1a":
         raise ValueError("the rehearsal uses development data only")
     torch.set_num_threads(1)
-    train_runs, assets, thresholds = setup(cohort, rehearsal=trial)
+    if external:
+        from .reaching import groups, load_reaching, source_setup
+
+        train_runs, assets, thresholds, extra = source_setup(cohort)
+        inputs = groups()[cohort]
+    else:
+        train_runs, assets, thresholds = setup(cohort, rehearsal=trial)
+        inputs = files(cohort)
+        extra = {}
+    stage = "trial" if trial else "reaching" if external else "study"
     if trial:
         train_runs = [trim_trial(r) for r in train_runs]
-    folder = (
-        Path(os.environ.get("RUN_ROOT", "runs"))
-        / ("trial" if trial else "study")
-        / cohort
-    )
+    folder = Path(os.environ.get("RUN_ROOT", "runs")) / stage / cohort
     if folder.exists() and any(folder.iterdir()):
         raise FileExistsError("select a fresh run directory with RUN_ROOT")
     folder.mkdir(parents=True, exist_ok=True)
@@ -174,7 +185,7 @@ def main():
         raise RuntimeError("study requires one thread per library")
     report = dict(
         cohort=cohort,
-        stage="trial" if trial else "study",
+        stage=stage,
         environment=system,
         learning=costs,
         model=meta,
@@ -184,10 +195,11 @@ def main():
         pilot_cut=int((len(train_runs[0].x) + train_runs[0].prefix) * 0.65),
         input_digest={
             a["path"].split("/")[-1]: a["sha256"]
-            for a in files(cohort)
+            for a in inputs
             if not trial
             or session(a["path"]) in {train_runs[0].key, session(assets[0]["path"])}
         },
+        source_audit=extra,
         test=[],
         results=[],
     )
@@ -195,14 +207,20 @@ def main():
     rng = random.Random(4207)
     with torch.inference_mode():
         for idx, asset in enumerate(assets, 1):
-            run = prepare(cohort, asset)
+            if external:
+                run, source = load_reaching(asset)
+                extra[run.key] = source
+            else:
+                run = prepare(cohort, asset)
             if trial:
                 run = trim_trial(run)
             check_runs(train_runs + [run])
             report["test"].append(run.audit())
             print("Testing", run.key, len(run.x), flush=True)
-            for fault in ("natural", *FAULTS):
+            for fault in ("natural",) if external else ("natural", *FAULTS):
                 names = list(POLICIES + EXTRA if fault == "natural" else STRESS)
+                if external:
+                    names.append("mlp_startup")
                 rng.shuffle(names)
                 results = {}
                 for name in names:
@@ -232,7 +250,19 @@ def main():
                         and stats["cpu_ms"] <= 1
                         and costs[family]["within"]
                     )
-                    if name in TRACED:
+                    if name in (
+                        {
+                            "relay",
+                            "fixed",
+                            "running",
+                            "no_request",
+                            "mlp_running",
+                            "mlp_startup",
+                            "spint",
+                        }
+                        if external
+                        else TRACED
+                    ):
                         trace[f"{run.key}/{fault}/{name}"] = o.windows
                 common(run, results.values())
                 for name, o in results.items():
@@ -253,8 +283,15 @@ def main():
                         )
                     o.stats["interval"] = interval(run, o.pred, results["relay"].pred)
                     report["results"].append(o.stats)
+                if external:
+                    np.testing.assert_allclose(
+                        results["mlp_startup"].stats["later_offline_r2"],
+                        results["mlp_running"].stats["later_offline_r2"],
+                        rtol=0,
+                        atol=1e-7,
+                    )
                 print("Finished", run.key, fault, len(results), flush=True)
-    write_json(folder / "report.json", report)
+    write_json(folder / "report.json", report, compact=external)
     write_json(folder / "windows.json", trace, compact=True)
     receipt(folder)
     print("Recorded", len(report["results"]), "outcomes", flush=True)

@@ -129,3 +129,27 @@ def fit_kalman(runs):
         p = ahead - k @ h @ ahead
         p = (p + p.T) / 2
     return mean, (np.eye(len(mean)) - k @ h) @ f, k, center
+
+
+class StartupMLP(MLP):
+    """Use preceding samples during the first block, then ordinary MLP normalization."""
+
+    def __init__(self, model, head, *, limits=Limits()):
+        super().__init__(model, head, "running", limits=limits)
+
+    def _reset_state(self):
+        super()._reset_state()
+        self.n_prior = 10
+        self.total = np.zeros_like(self.model.mean)
+        self.total2 = np.full_like(self.model.mean, 10.0)
+
+    def _predict(self, z):
+        if self.moments.n:
+            return self.active(z)
+        mean = self.total / self.n_prior
+        sd = np.sqrt(np.maximum(self.total2 / self.n_prior - mean**2, 0.12))
+        p = self.head(np.clip((z - mean) / sd, -4.0, 4.0))
+        self.total += z
+        self.total2 += z * z
+        self.n_prior += 1
+        return p

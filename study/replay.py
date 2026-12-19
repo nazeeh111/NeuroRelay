@@ -341,6 +341,9 @@ def play(r, engine, *, fault="natural", labels=True, name=None, timer=perf_count
     unknown = harm.count(None)
     section = slice(WINDOW, 3 * WINDOW)
     stats = dict(
+        initial_r2=r2(r.y[:WINDOW], scored[:WINDOW], r.mask[:WINDOW]),
+        later_r2=r2(r.y[WINDOW:], scored[WINDOW:], r.mask[WINDOW:]),
+        later_offline_r2=r2(r.y[WINDOW:], predictions[WINDOW:], r.mask[WINDOW:]),
         request_late_bins=int((~gate.eligible).sum()),
         queued_p99_ms=float(np.percentile(queued, 99) / 1e6),
         queued_max_ms=float(np.max(queued) / 1e6),

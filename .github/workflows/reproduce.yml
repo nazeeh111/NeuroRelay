@@ -6,12 +6,12 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks]
+        options: [pilot, native, within, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup]
         required: true
       cohort:
         description: Cohort for full study (other stages have fixed inputs)
         type: choice
-        options: [m1a, m1b, m2]
+        options: [m1a, m1b, m2, C-CO, C-RT, M-CO, M-RT, T-CO, T-RT, J-CO]
         required: true
       record:
         description: Save public study or trial report and model parameters on the evidence branch
@@ -22,7 +22,7 @@ permissions:
 jobs:
   reproduce:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 250
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -44,12 +44,12 @@ jobs:
         run: |
           set -o pipefail
           case "$STAGE" in
-            trial|study)
+            trial|study|reaching)
               sh study/spint.sh
               module=suite
               ;;
             recheck) sh study/spint.sh; module=recheck ;;
-            native|within|tune|pilot|smoke|audit|probe|inventory|clocks) module="$STAGE" ;;
+            native|within|tune|pilot|smoke|audit|probe|inventory|clocks|startup) module="$STAGE" ;;
             *) exit 2 ;;
           esac
           python -m "study.$module" 2>&1 | tee "$RUNNER_TEMP/replay.log" || {
@@ -58,14 +58,14 @@ jobs:
           }
           python -m study.check_report
           git diff --exit-code
-      - if: inputs.stage != 'trial' && inputs.stage != 'study'
+      - if: inputs.stage != 'trial' && inputs.stage != 'study' && inputs.stage != 'reaching'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ inputs.stage }}
           path: runs/${{ inputs.stage }}.json
           if-no-files-found: error
           retention-days: 5
-      - if: inputs.stage == 'trial' || inputs.stage == 'study'
+      - if: inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: reports
@@ -81,7 +81,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   record:
-    if: inputs.record && github.ref == 'refs/heads/main' && (inputs.stage == 'trial' || inputs.stage == 'study')
+    if: inputs.record && github.ref == 'refs/heads/main' && (inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching')
     needs: reproduce
     permissions:
       contents: write

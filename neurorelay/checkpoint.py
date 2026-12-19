@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .adaptation import Limits
-from .alternatives import MLP, Kalman, Nonlinear
+from .alternatives import MLP, Kalman, Nonlinear, StartupMLP
 from .controller import Controller
 from .decoder import Model
 
@@ -46,9 +46,13 @@ def open_session(
     limits = Limits(**meta["limits"])
     if decoder == "ridge":
         return Controller(model, policy or "relay", limits=limits, ordinal=ordinal)
-    if decoder == "mlp":
+    if decoder in ("mlp", "startup"):
+        if decoder == "startup" and policy is not None:
+            raise ValueError("startup uses a fixed neural-only preprocessing rule")
         with np.load(_member(root, receipt, "mlp.npz"), allow_pickle=False) as arrays:
             head = Nonlinear(**dict(arrays))
+        if decoder == "startup":
+            return StartupMLP(model, head, limits=limits)
         return MLP(model, head, policy or "running", limits=limits, ordinal=ordinal)
     if policy is not None:
         raise ValueError("Kalman and SPINT do not implement a separate request policy")

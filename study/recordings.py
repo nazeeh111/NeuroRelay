@@ -161,7 +161,10 @@ class Run:
         gaps = np.diff(self.clock)
         return dict(
             run=self.key,
-            subject=ANIMALS.get(self.dataset, "simulation"),
+            subject=ANIMALS.get(
+                self.dataset,
+                self.dataset.split("-")[0] if "-" in self.dataset else "simulation",
+            ),
             channel_order_sha256=self.channel_key,
             prefix_bins=self.prefix,
             bins=len(self.x),

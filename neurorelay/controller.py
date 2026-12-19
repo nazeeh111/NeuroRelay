@@ -274,6 +274,9 @@ class Controller:
             streak=self.streak,
         )
 
+    def _predict(self, z):
+        return self.active(z)
+
     def push(self, counts, *, feedback=None):
         """Consume a bin, predict, and only then service a boundary if due."""
         if self.closed:
@@ -294,7 +297,7 @@ class Controller:
         z = (
             self.filter.features(counts if valid else self.zero) - self.model.mean
         ) / self.model.scale
-        prediction = self.active(z) if valid else self.model.intercept.copy()
+        prediction = self._predict(z) if valid else self.model.intercept.copy()
         paid = self.calibrating
         if paid:
             self.occupied += 1
