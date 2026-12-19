@@ -1,0 +1,13 @@
+{
+  "code": "06b5a702b6c851e0a1273277427d6a9f8ff92cbd",
+  "run": "50512901144",
+  "files": {
+    "decoder.json": "6ce94f46dfe4f8abbf44a730f6c47376fe2f08035bf970bdba7cb2f6f8bab6b1",
+    "kalman.npz": "3197d082a980105e8e03951d038adb1109a44158b522eb6a91688c4b8de6b73b",
+    "report.json": "8999c7a2666a6b9e762b321e7589c763cd14ec863a8a907f1eaa128a5375390c",
+    "mlp.npz": "919c643ec5f07fa7e207516506f5d17987f27acce4e887398efeb037776f1002",
+    "spint.npz": "deed382345498a10ad0e413398762eb88f05d3d9fdbd973993706581f4e9ba13",
+    "windows.json": "985ee4d336e35ab7d0c144d8ec1372436ee7458e6cd91a40d50bdf899d0e3c5b",
+    "decoder.npz": "f5ef49db0d0f9a73d785c537571bf72abcd8f4403fc4eabdbca645fd1dc147bf"
+  }
+}
