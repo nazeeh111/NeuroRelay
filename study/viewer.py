@@ -11,8 +11,66 @@ from .evidence import verify
 from .recordings import MANIFEST, files, session
 
 
+def timing(root):
+    """Use published screen names while retaining each receipt's original row key."""
+    from .analyze import audit_row, require
+    from .dose import ARMS, MODELS
+    from .evidence import read, verify_windows
+    from .ledger import records as source
+    from .paired_analysis import inputs
+    from .probe import groups
+
+    receipt, blobs = inputs(root / "dose")
+    reports = json.loads(blobs["report.json"])
+    traces = json.loads(blobs["windows.json"])
+    result = {}
+    for k in ("m2", "m1a", "m1b", *sorted(groups())):
+        directory = root / k if k in SOURCES else root / "reaching" / k
+        _, d = source(directory)
+        rows = []
+        windows = {}
+        expected = {
+            (x["run"], family, policy)
+            for x in d["test"]
+            for family in MODELS
+            for policy in ARMS
+        }
+        for family in MODELS:
+            for v in reports[k]["results"][family]:
+                identity = (v["run"], family, v["policy"])
+                require(identity in expected and v["cohort"] == k, "timing coverage")
+                expected.remove(identity)
+                audit_row(v)
+                tag = ("startup_" if family == "startup" else "") + v["policy"]
+                key = f"{k}/{family}/{v['run']}/natural/{v['policy']}"
+                if v["policy"] in ("relay", "delayed"):
+                    windows[v["run"] + "/natural/" + tag] = traces.pop(key)
+                rows.append({**v, "source_key": key, "policy": tag})
+        require(not expected, "incomplete matched replay")
+        d.update(stage="dose", results=rows)
+        verify_windows(
+            {
+                **d,
+                "results": [
+                    v for v in rows if v["policy"].endswith(("relay", "delayed"))
+                ],
+            },
+            windows,
+        )
+        result[k] = dict(
+            receipt=receipt,
+            checkpoint=read(directory / "receipt.json"),
+            report=d,
+            windows=windows,
+        )
+    require(not traces, "unexpected timing trace")
+    return result
+
+
 def build(dirs, output, stage="study"):
-    if stage == "paired":
+    if stage == "dose":
+        records = timing(dirs[0])
+    elif stage == "paired":
         from .followup import bundles
         from .paired_analysis import package
 
@@ -36,7 +94,7 @@ def build(dirs, output, stage="study"):
             key = item["report"]["cohort"]
             records[key] = item
     for key, item in records.items():
-        if stage in ("reaching", "transfer"):
+        if key not in SOURCES:
             from .probe import ARCHIVE, groups, parts
 
             item["source"] = ARCHIVE["dandiset"]
@@ -84,6 +142,7 @@ if __name__ == "__main__":
     choice.add_argument("--reaching", action="store_true")
     choice.add_argument("--transfer", action="store_true")
     choice.add_argument("--guard", action="store_true")
+    choice.add_argument("--dose", action="store_true")
     args = parser.parse_args()
     if args.reaching:
         from .probe import groups
@@ -93,6 +152,8 @@ if __name__ == "__main__":
             args.output or Path("reaching.html"),
             "reaching",
         )
+    elif args.dose:
+        build([args.input], args.output or Path("timing.html"), "dose")
     elif args.transfer:
         build([args.input], args.output or Path("transfer.html"), "transfer")
     elif args.guard:

@@ -89,6 +89,7 @@ def additional(browser, url, folder, kind):
     """Inspect all selectors, timeline integrity and checkpoint sources offline."""
     reaching = kind in ("reaching", "transfer")
     arm = {
+        "timing": "startup_delayed",
         "reaching": "mlp_startup",
         "transfer": "startup_no_request",
         "startup": "startup_running",
@@ -106,7 +107,7 @@ def additional(browser, url, folder, kind):
     page.goto(url)
     expect(page.get_by_role("heading", name="Window log")).to_be_visible(timeout=30000)
     context.set_offline(True)
-    if reaching:
+    if reaching or kind == "timing":
         expect(page.locator("#fault")).to_be_hidden()
     else:
         for fault in ("timing", "burst", "loss", "swap", "natural"):
@@ -124,12 +125,16 @@ def additional(browser, url, folder, kind):
     page.get_by_role("button", name="Compare policies").click()
     assert (
         page.locator("#compare tbody tr").count()
-        == {"packets": 2, "startup": 8, "transfer": 11, "reaching": 26}[kind]
+        == {"packets": 2, "startup": 8, "transfer": 11, "reaching": 26, "timing": 8}[
+            kind
+        ]
     )
     page.locator(f"#compare [data-open={arm}]").click()
     page.get_by_role("button", name="Sources and method").click()
     method = page.locator("#source").inner_text()
-    assert ("000688" if reaching else "000941") in method
+    assert (
+        "000688" if reaching else "000953" if kind == "timing" else "000941"
+    ) in method
     assert "mlp.npz" in method and "undefined" not in method
     page.get_by_role("button", name="Session replay").click()
     if reaching:
@@ -150,7 +155,11 @@ def additional(browser, url, folder, kind):
         assert "Prior completed bin" in page.locator("#finding").inner_text()
     else:
         page.locator("#policy").select_option(
-            "fixed" if kind == "reaching" else "startup_fixed"
+            "fixed"
+            if kind == "reaching"
+            else "startup_delayed"
+            if kind == "timing"
+            else "startup_fixed"
         )
     page.get_by_role("button", name="Calibration ledger").click()
     assert "20 s" in page.locator("#ledger").inner_text()
@@ -159,7 +168,7 @@ def additional(browser, url, folder, kind):
         page.locator("#fault").select_option("natural")
     page.locator("#policy").select_option(arm)
     buttons = page.locator("#animals button").all()
-    assert len(buttons) == (7 if reaching else 3)
+    assert len(buttons) == (7 if reaching else 10 if kind == "timing" else 3)
     files = 0
     for button in buttons:
         button.click()
@@ -179,7 +188,7 @@ def additional(browser, url, folder, kind):
             )
             assert "undefined" not in page.locator("#trace").inner_text()
             files += 1
-    assert files == (97 if reaching else 20)
+    assert files == (97 if reaching else 117 if kind == "timing" else 20)
     with page.expect_download() as download:
         page.get_by_role("button", name="Export trace").click()
     trace = json.loads(Path(download.value.path()).read_text())

@@ -3,6 +3,7 @@ const $ = id => document.getElementById(id);
 const repo = "https://github.com/nazeeh111/NeuroRelay";
 const animalNames = {m1a:"M1-A",m1b:"M1-B",m2:"M2","C-CO":"C-CO","C-RT":"C-RT","J-CO":"J-CO","M-CO":"M-CO","M-RT":"M-RT","T-CO":"T-CO","T-RT":"T-RT"};
 const policies = {
+  delayed:"Scheduled at 30 s", startup_delayed:"Scheduled at 30 s",
   input_guard:"Simultaneous outlier check", no_guard:"Unfiltered packet",
   startup_full_fit:"Fixed · all labels", startup_align:"Always align", startup_no_align:"No alignment",
   mlp_startup:"MLP · startup", startup_running:"Running normalization", startup_relay:"Controller",
@@ -24,9 +25,9 @@ const notes={retain:"Kept the current mapping for the next window.",align:"Adjus
 let data,pack,report,cohort,run,fault,policy,stats,blocks,index=0,active="trace",filter="all",timer=null,zoom=false;
 const keys=Object.keys;
 const receiptForSelection=()=>fault!=="natural"&&pack.injections?pack.injections:pack.receipt;
-const isCursor=()=>["reaching","transfer"].includes(report.stage);
+const isCursor=()=>pack.source==="000688";
 const isInjected=()=>!["natural","endpoint"].includes(fault);
-const policyTitle=k=>fault==="endpoint"?(k.startsWith("startup_")?"Startup · ":"Ridge · ")+policies[k]:policies[k];
+const policyTitle=k=>fault==="endpoint"||report.stage==="dose"?(k.startsWith("startup_")?"Startup · ":"Ridge · ")+policies[k]:policies[k];
 const number=(v,n=3)=>v==null?"—":(Math.abs(v)>=10000?Number(v).toExponential(n===0?1:2).replace("e+","e"):Number(v).toFixed(n)).replace("-","−");
 const count=v=>v==null?"—":Number(v).toLocaleString("en-US");
 const signed=(v,n=3)=>v==null?"—":(v>0?"+":"")+number(v,n);
@@ -100,7 +101,7 @@ function choose(next={}) {
     `${count(drops.length)} of ${count(relevant.scorable)} scored windows with normal corrected drift fell below the quality floor.`:
     "No scorable window met all three corrected drift limits.";
   const condition=isInjected()?"Injected 00:10–00:30. ":fault==="endpoint"?"Prior completed bin. ":"";
-  const repair=stats.repaired_bins!=null?`Replaced counts in ${count(stats.repaired_bins)} bins. `:"";
+  const repair=report.stage==="dose"?"50 fit and 25 audit labels at most. ":stats.repaired_bins!=null?`Replaced counts in ${count(stats.repaired_bins)} bins. `:"";
   $("finding").textContent=condition+repair+finding;
   $("totals").innerHTML=[
     row("Recording R²",number(stats.r2)),row("Time charged",sec(stats.calibration_s)),
@@ -282,8 +283,8 @@ function source(){
   const modelLinks=names.map(n=>`${n} · SHA-256<br><code>${cp.files[n]}</code>`).join("<br>");
   const external=isCursor();
   const credits=external?"M. G. Perich, L. E. Miller, M. Azabou and E. L. Dyer":cohort==="m2"?"S. R. Nason-Tomaszewski, M. J. Mender and C. Chestek":"A. G. Rouse and M. H. Schieber";
-  const protocol=report.stage==="guard"?"packet-plan":report.stage==="transfer"?"transfer-plan":external?"external-plan":report.stage==="paired"?"startup-plan":"lock";
-  const detail=report.stage==="guard"?"<p>The input check is exploratory. When 5% or more channels exceed a conservative training range together, replace those counts by their rounded training means. The M2 target-clock check uses the preceding packet and counts a first-bin abstention.</p>":external?`<p>${count(report.source_audit[run].active_electrodes)} electrodes carried spikes. CO is center-out and RT is random target. Only unique recorded velocity samples at the ends of 20 ms bins inside trials were scored.</p>`:
+  const protocol=report.stage==="dose"?"dose-plan":report.stage==="guard"?"packet-plan":report.stage==="transfer"?"transfer-plan":external?"external-plan":report.stage==="paired"?"startup-plan":"lock";
+  const detail=report.stage==="dose"?"<p>Each paid request reserves 20 s. Feedback is capped at 50 fit and 25 audit labels. Compare a drift trigger with the earliest allowed scheduled start. Only these two policies have window traces.</p>":report.stage==="guard"?"<p>The input check is exploratory. When 5% or more channels exceed a conservative training range together, replace those counts by their rounded training means. The M2 target-clock check uses the preceding packet and counts a first-bin abstention.</p>":external?`<p>${count(report.source_audit[run].active_electrodes)} electrodes carried spikes. CO is center-out and RT is random target. Only unique recorded velocity samples at the ends of 20 ms bins inside trials were scored.</p>`:
     report.stage==="paired"?"<p>Every arm uses the same startup MLP. During the first ten seconds it uses only preceding observations to adjust the next input.</p>":"";
   $("source").innerHTML=`<div class="lead"><h2>${calDate(run)} · ${animalNames[cohort]}</h2></div>
   <div class="panes"><article class="prose"><h3>Recorded inputs</h3>
@@ -357,7 +358,7 @@ async function start(){
   attach();
   choose({cohort:c,run:r,fault:f,policy:p,index:parseInt(i,10),view:v,floorCheck:mode==="zero"});
   $("status").hidden=true;
-  const label={transfer:"Cursor velocity · Startup comparison",guard:"Packet and timing checks",trial:"Development rehearsal",paired:"Startup MLP · Exploratory",reaching:"Cursor velocity · External validation"}[report.stage];
+  const label={dose:"Calibration timing · Capped labels",transfer:"Cursor velocity · Startup comparison",guard:"Packet and timing checks",trial:"Development rehearsal",paired:"Startup MLP · Exploratory",reaching:"Cursor velocity · External validation"}[report.stage];
   if(label){
     document.querySelector(".crumb").textContent="NeuroRelay / "+label;
     document.title="NeuroRelay · "+label;
