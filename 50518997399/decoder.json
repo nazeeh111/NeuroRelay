@@ -1,0 +1,26 @@
+{
+  "limits": {
+    "mean": 0.191618,
+    "spread": 0.266439,
+    "covariance": 3.382972,
+    "floor": -62.553896
+  },
+  "cohort": "T-CO",
+  "dates": [
+    "20130819",
+    "20130821"
+  ],
+  "parameters_sha256": "5f00817afbfb31efffa8a6acc87706279499cc1bb9fb5228b48385d761bbb780",
+  "sha256": "b6051dd03c153265a5f391ae916c1094991795dc5378bfa9a2452fc0efce8133",
+  "order": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+  "targets": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+  "lags": [
+    0,
+    3,
+    8,
+    16,
+    30,
+    50
+  ],
+  "penalty": 1.0
+}
