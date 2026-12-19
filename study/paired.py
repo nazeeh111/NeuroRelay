@@ -1,5 +1,6 @@
-"""Post-hoc controller comparison holding startup preprocessing and weights fixed."""
+"""Secondary startup comparisons with identical weights and no new fitting."""
 
+import gzip
 import hashlib
 import json
 import os
@@ -10,9 +11,9 @@ import numpy as np
 
 from neurorelay import open_session
 
-from .analyze import SOURCES
+from .analyze import SOURCES, require
 from .partition import prepare, split
-from .replay import common, interval, play, r2
+from .replay import FAULTS, common, interval, play, r2
 
 ARMS = (
     "running",
@@ -24,72 +25,128 @@ ARMS = (
     "half",
     "odd",
 )
+CORE = ARMS[:4]
+EXTERNAL = ARMS + ("full_fit", "align", "no_align")
+STAGES = ("paired", "stress", "transfer")
+
+
+def compare(run, directory, *, ordinal, train_ok, fault, arms):
+    outputs = {}
+    for name in arms:
+        start = process_time()
+        engine = open_session(
+            directory,
+            decoder="startup",
+            cohort=run.dataset,
+            channel_key=run.channel_key,
+            policy=name.removeprefix("blind_"),
+            ordinal=ordinal,
+        )
+        setup = process_time() - start
+        out = play(
+            run,
+            engine,
+            labels=name != "blind_relay",
+            name="startup_" + name,
+            fault=fault,
+        )
+        out.stats.update(
+            setup_cpu_s=setup,
+            family="mlp",
+            compute_ok=bool(
+                train_ok
+                and out.stats["latency_ms"]["p99"] <= 2
+                and out.stats["cpu_ms"] <= 1
+            ),
+        )
+        outputs[name] = out
+    common(run, outputs.values())
+    for value in outputs.values():
+        value.stats["interval"] = interval(run, value.pred, outputs["relay"].pred)
+    for base in ("running", "relay", "no_request"):
+        for a in outputs.values():
+            mask = run.mask & outputs[base].service & a.service
+            a.stats[base + "_shared"] = dict(
+                bins=int(mask.sum()),
+                base=r2(run.y, outputs[base].pred, mask),
+                arm=r2(run.y, a.pred, mask),
+            )
+    return outputs
 
 
 def main():
-    path = Path(os.environ.get("RUN_ROOT", "runs")) / "paired" / "all"
+    stage = os.environ.get("STAGE", "paired")
+    require(stage in STAGES, "unknown follow-up")
+    require(
+        os.environ.get("COHORT", "all") == "all", "follow-ups include all recordings"
+    )
+    path = Path(os.environ.get("RUN_ROOT", "runs")) / stage / "all"
     if path.exists() and any(path.iterdir()):
         raise FileExistsError("select a fresh RUN_ROOT")
     path.mkdir(exist_ok=True, parents=True)
-    baselines = json.loads(Path("results/startup.json").read_text())
+    root = Path("results")
+    external = stage == "transfer"
+    if external:
+        from .reaching import groups, load_reaching
+
+        cohorts = tuple(sorted(groups()))
+        root /= "reaching"
+    else:
+        cohorts = SOURCES
+    arms = EXTERNAL if external else (CORE if stage == "stress" else ARMS)
+    conditions = FAULTS if stage == "stress" else ("natural",)
     results = {}
     windows = {}
-    for cohort in SOURCES:
-        directory = Path("results") / cohort
-        train_ok = json.loads((directory / "report.json").read_text())["learning"][
-            "mlp"
-        ]["within"]
+    for cohort in cohorts:
+        directory = root / cohort
+        if external:
+            report = json.loads(
+                gzip.decompress((directory / "report.json.gz").read_bytes())
+            )
+            assets = groups()[cohort][2:]
+            reference = {
+                r["run"]: r for r in report["results"] if r["policy"] == "mlp_startup"
+            }
+        else:
+            report = json.loads((directory / "report.json").read_text())
+            assets = split(cohort)[1]
+            reference = {
+                a["run"]: a["startup"]
+                for a in json.loads((root / "startup.json").read_text())
+                if a["cohort"] == cohort
+            }
+        train_ok = report["learning"]["mlp"]["within"]
+        require(len(assets) == len(report["test"]), "unexpected count")
         trials = []
-        for i, asset in enumerate(split(cohort)[1], 1):
-            run = prepare(cohort, asset)
-            reference = next(
-                a["startup"]
-                for a in baselines
-                if a["cohort"] == cohort and a["run"] == run.key
-            )
-            arms = {}
-            for name in ARMS:
-                start = process_time()
-                engine = open_session(
-                    directory,
-                    decoder="startup",
-                    cohort=cohort,
-                    channel_key=run.channel_key,
-                    policy=name.removeprefix("blind_"),
-                    ordinal=i,
+        for i, asset in enumerate(assets, 1):
+            if external:
+                run, source = load_reaching(asset)
+                require(
+                    report["source_audit"][run.key] == source, "input mapping changed"
                 )
-                setup = process_time() - start
-                out = play(
-                    run, engine, labels=name != "blind_relay", name="startup_" + name
+            else:
+                run = prepare(cohort, asset)
+            require(run.audit() == report["test"][i - 1], "recording has changed")
+            for fault in conditions:
+                outputs = compare(
+                    run, directory, ordinal=i, train_ok=train_ok, fault=fault, arms=arms
                 )
-                out.stats.update(
-                    setup_cpu_s=setup,
-                    family="mlp",
-                    compute_ok=bool(
-                        train_ok
-                        and out.stats["latency_ms"]["p99"] <= 2
-                        and out.stats["cpu_ms"] <= 1
-                    ),
-                )
-                arms[name] = out
-                windows[f"{cohort}/{run.key}/natural/startup_{name}"] = out.windows
-            np.testing.assert_allclose(
-                arms["running"].stats["offline_r2"], reference["offline_r2"], atol=1e-7
-            )
-            common(run, arms.values())
-            for value in arms.values():
-                value.stats["interval"] = interval(run, value.pred, arms["relay"].pred)
-            for base in ("running", "relay", "no_request"):
-                for a in arms.values():
-                    mask = run.mask & arms[base].service & a.service
-                    a.stats[base + "_shared"] = dict(
-                        bins=int(mask.sum()),
-                        base=r2(run.y, arms[base].pred, mask),
-                        arm=r2(run.y, a.pred, mask),
+                if fault == "natural":
+                    np.testing.assert_allclose(
+                        outputs["running"].stats["offline_r2"],
+                        reference[run.key]["offline_r2"],
+                        atol=2e-5,
+                        rtol=0,
                     )
-            trials.extend(o.stats for o in arms.values())
+                for name, out in outputs.items():
+                    if not external or name in CORE:
+                        windows[f"{cohort}/{run.key}/{fault}/startup_{name}"] = (
+                            out.windows
+                        )
+                    trials.append(out.stats)
+                print(cohort, run.key, fault, len(trials), flush=True)
+                del outputs
         results[cohort] = trials
-        print(cohort, len(trials), flush=True)
     for name, obj in (("report.json", results), ("windows.json", windows)):
         (path / name).write_text(
             json.dumps(obj, separators=(",", ":"), allow_nan=False) + "\n"

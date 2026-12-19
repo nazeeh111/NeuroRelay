@@ -6,7 +6,7 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired]
+        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer]
         required: true
       cohort:
         description: Cohort for full study (other stages have fixed inputs)
@@ -48,7 +48,7 @@ jobs:
               sh study/spint.sh
               module=suite
               ;;
-            paired) module=paired ;;
+            paired|stress|transfer) module=paired ;;
             recheck) sh study/spint.sh; module=recheck ;;
             native|within|minival|tune|pilot|smoke|audit|probe|inventory|clocks|startup|diagnostic) module="$STAGE" ;;
             *) exit 2 ;;
@@ -59,14 +59,14 @@ jobs:
           }
           python -m study.check_report
           git diff --exit-code
-      - if: inputs.stage != 'trial' && inputs.stage != 'study' && inputs.stage != 'reaching' && inputs.stage != 'paired'
+      - if: inputs.stage != 'trial' && inputs.stage != 'study' && inputs.stage != 'reaching' && inputs.stage != 'paired' && inputs.stage != 'stress' && inputs.stage != 'transfer'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ inputs.stage }}
           path: runs/${{ inputs.stage }}.json
           if-no-files-found: error
           retention-days: 5
-      - if: inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired'
+      - if: inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired' || inputs.stage == 'stress' || inputs.stage == 'transfer'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: reports
@@ -82,7 +82,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   record:
-    if: inputs.record && github.ref == 'refs/heads/main' && (inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired')
+    if: inputs.record && github.ref == 'refs/heads/main' && (inputs.stage == 'trial' || inputs.stage == 'study' || inputs.stage == 'reaching' || inputs.stage == 'paired' || inputs.stage == 'stress' || inputs.stage == 'transfer')
     needs: reproduce
     permissions:
       contents: write
@@ -111,7 +111,7 @@ jobs:
           fi
           mkdir "$GITHUB_RUN_ID"
           members="report.json receipt.json windows.json"
-          if test "${{ inputs.stage }}" != "paired"; then members="$members decoder.json decoder.npz kalman.npz mlp.npz spint.npz"; fi
+          if [[ "${{ inputs.stage }}" =~ ^(study|reaching|trial)$ ]]; then members="$members decoder.json decoder.npz kalman.npz mlp.npz spint.npz"; fi
           for f in $members; do
             test -f "../bundle/$f" && test ! -L "../bundle/$f" || exit 1
             cp "../bundle/$f" "$GITHUB_RUN_ID/$f"
