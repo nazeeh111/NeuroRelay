@@ -15,7 +15,7 @@ const faults = {natural:"Recorded only",loss:"Channel loss",swap:"Channel permut
 const viewTitle={trace:"Session replay",compare:"Policy comparison",ledger:"Calibration ledger",source:"Sources and method"};
 const actionNames={retain:"Retain",align:"Align",normalize:"Normalize",recalibrate:"Recalibrate",accept:"Accept correction",rollback:"Roll back",incomplete:"Partial window",context:"Update context"};
 const statuses={accepted:"Accepted", accepted_all:"Full fit", insufficient_fit:"Too few fit labels", insufficient_audit:"Audit unavailable",reverted:"Rolled back",interrupted:"Interrupted",truncated:"Truncated"};
-const notes={retain:"Kept the current mapping for the next window.",align:"Updated the running scale and transported the channel covariance.",normalize:"Updated the running mean and scale with observations through this window.",recalibrate:"Fitted a correction using only the paid interval. The change applies to later bins.",accept:"Kept the provisional correction after the paid audit.",rollback:"Restored the mapping in use immediately before the correction.",incomplete:"The recording ended or broke before a complete decision window.",context:"Encoded the preceding 10 s for the next SPINT context."};
+const notes={retain:"Kept the current mapping for the next window.",align:"Adjusted the scale and aligned channel covariance.",normalize:"Updated the running mean and scale with observations through this window.",recalibrate:"Fitted a correction using only the paid interval. The change applies to later bins.",accept:"Kept the provisional correction after the paid audit.",rollback:"Restored the mapping in use immediately before the correction.",incomplete:"The recording ended or broke before a complete decision window.",context:"Encoded the preceding 10 s for the next SPINT context."};
 let data,pack,report,cohort,run,fault,policy,stats,blocks,index=0,active="trace",filter="all",timer=null,zoom=false;
 const keys=Object.keys;
 const number=(v,n=3)=>v==null?"—":Number(v).toFixed(n).replace("-","−");
@@ -71,6 +71,7 @@ function choose(next={}) {
   let preferred=first>=0?first:blocks.findIndex(missed);
   if(stats.requests&&policy!=="relay")preferred=blocks.findIndex(b=>b.action==="rollback"||b.action==="accept"||b.action==="recalibrate");
   index=Number.isInteger(next.index)?Math.max(0,Math.min(next.index,blocks.length-1)):Math.max(0,preferred);
+  zoom=blocks.length>80;
   $("cursor").max=blocks.length-1;
   $("nextMiss").disabled=!drops.length;
   const finding=policy==="spint"?"Context updates use only the preceding 10 seconds.":relevant.scorable?
@@ -107,7 +108,11 @@ function focusWindow(i) {
   if (b.action==="rollback" && req?.audit_ratio!=null)desc=`Audit error was ${ratio(req.audit_ratio)} the prior mapping’s error. Restored that mapping.`;
   const drift=policy==="spint"?message("The reduced SPINT model uses prior snippets as channel context. It has no explicit drift alarm."):
     `<table aria-label="Drift relative to pilot limits"><thead><tr><th>Drift / limit</th><th>Raw</th><th>Corrected</th><th>Limit</th></tr></thead><tbody>${["Mean","Spread","Covariance"].map((s,i)=>`<tr><td>${s}</td><td>${ratio(b.raw?.[i])}</td><td>${ratio(b.corrected?.[i])}</td><td>1.00×</td></tr>`).join("")}</tbody></table>`;
-  $("decision").innerHTML=`<div class="row"><span>Decision at ${when(b.end)}</span><span>${labels?count(labels.count)+" paid labels":"No labels released"}</span></div><div><h3>${head}</h3><p class="desc">${desc}</p></div>${drift}<div class="audit"><div class="row"><span>Retrospective R²</span><span class="metric ${low(b)?"loss":""}">${number(b.quality)}</span></div><div class="row"><span>${missed(b)?"Missed drop":low(b)?"Below floor":b.quality==null?"Unscored window":"At or above floor"}</span><small>Floor ${number(report.thresholds.floor)}</small></div></div>`;
+  let rule= b.request ? "Reserved the next 20 s" : b.phase === "fit" ? "Paid fit interval" : b.phase === "audit" ? "Paid audit interval" : "Regular service";
+  if (b.occupied && policy==="full_fit")rule="Paid fit interval";
+  if (b.action==="incomplete")rule=b.occupied?"Interrupted request":"End of recording";
+  const context=`<div class="context"><div class="row"><span>Window use</span><span>${rule}</span></div><div class="row"><span>On-time service</span><span>${count(b.service_bins)} / ${count(b.end-b.start)} bins</span></div></div>`;
+  $("decision").innerHTML=`<div class="row"><span>Decision at ${when(b.end)}</span><span>${labels?count(labels.count)+" paid labels":"No labels released"}</span></div><div><h3>${head}</h3><p class="desc">${desc}</p></div>${drift}${context}<div class="audit"><div class="row"><span>Retrospective R²</span><span class="metric ${low(b)?"loss":""}">${number(b.quality)}</span></div><div class="row"><span>${missed(b)?"Missed drop":low(b)?"Below floor":b.quality==null?"Unscored window":"At or above floor"}</span><small>Floor ${number(report.thresholds.floor)}</small></div></div>`;
   $("time").textContent=when(b.start)+"–"+when(b.end);
   $("cursor").value=index;
   $("cursor").setAttribute("aria-valuetext",$("time").textContent);
@@ -163,13 +168,14 @@ function draw() {
   const x=mid(blocks[index]);
   const line=(x1,y1,x2,y2,stroke,dashed=false)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" ${dashed?'stroke-dasharray="4 4"':""}/>`;
   const label=(x,y,text,anchor="start",cls="")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${text}</text>`;
+  const axis=small?212:274,end=axis-20,base=small?128:164;
   let svg="";
   for(const v of slice){
-    if(v.occupied)svg+=`<rect x="${px(v.start)}" y="24" width="${px(v.end)-px(v.start)}" height="225" fill="#ffffff" opacity=".06"/>`;
-    if(missed(v))svg+=line(mid(v),250,mid(v),256,"#ef7888");
+    if(v.occupied)svg+=`<rect x="${px(v.start)}" y="24" width="${px(v.end)-px(v.start)}" height="${end-28}" fill="#ffffff" opacity=".06"/>`;
+    if(missed(v))svg+=line(mid(v),end-4,mid(v),end+2,"#ef7888");
   }
   function track(top,source,ref,title,color){
-    const h=84;
+    const h=small?58:84;
     const vals=slice.map(source).filter(Number.isFinite);
     const min=Math.min(0,ref,...vals),max=Math.max(0,ref,...vals);
     const power=10**Math.floor(Math.log10(Math.max(.01,(max-min)/3)));
@@ -205,14 +211,14 @@ function draw() {
     svg+=label(right,18,"10 s each","end");
     for(const v of slice)if(v.action==="context")svg+=line(mid(v),56,mid(v),96,"#64a9f3");
   }
-  track(164,v=>v.quality,report.thresholds.floor,"Retrospective R²","#f2f2f3");
+  track(base,v=>v.quality,report.thresholds.floor,"Retrospective R²","#f2f2f3");
   const ticks=small?3:5;
   for(let j=0;j<ticks;j++){
     const moment=a+(b-a)*j/(ticks-1);
-    svg+=label(px(moment),274,when(moment),j===ticks-1?"end":j?"middle":"start","scale");
+    svg+=label(px(moment),axis,when(moment),j===ticks-1?"end":j?"middle":"start","scale");
   }
-  svg+=line(x,26,x,254,"#64a9f3");
-  chart.innerHTML=`<svg viewBox="0 0 ${w} 282" role="img" aria-label="Drift relative to its limit and retrospective R squared over elapsed time"><title>${when(a)} to ${when(b)}. Cursor at ${when(blocks[index].end)}</title>${svg}</svg><div class="chartnote"><span>${stats.calibration_s?'Shading marks calibration':'No calibration requested'}</span><span>${slice.some(missed)?'<i></i> Missed drop':'Elapsed time'}</span></div>`;
+  svg+=line(x,26,x,end,"#64a9f3");
+  chart.innerHTML=`<svg viewBox="0 0 ${w} ${axis+8}" role="img" aria-label="Drift relative to its limit and retrospective R squared over elapsed time"><title>${when(a)} to ${when(b)}. Cursor at ${when(blocks[index].end)}</title>${svg}</svg><div class="chartnote"><span>${stats.calibration_s?'Shading marks calibration':'No calibration requested'}</span><span>${slice.some(missed)?'<i></i> Missed drop':'Elapsed time'}</span></div>`;
   chart.onclick=e=>{
     const fraction=Math.min(1,Math.max(0,(e.clientX-chart.getBoundingClientRect().left-left)/(right-left)));
     const t=a+fraction*(b-a);
@@ -241,7 +247,7 @@ function ledger(){
   const tableHTML=items.length?table(["Start","Charged","Occupied","First half","Second half","Error ratio","Disposition","Reason"],items,"Calibration ledger"):message("No paid interval was requested by this policy.");
   $("ledger").innerHTML=`<div class="lead"><h2>${policies[policy]} · ${calDate(run)}</h2></div><div class="ledger-totals">${row("Requests",count(stats.requests))}${row("Charged",sec(stats.calibration_s))}${row("Occupied",sec(stats.occupied_s))}${row("Labels",count(stats.labels))}</div>${tableHTML}
   <div class="prose"><p>Each request costs 20 s, including failed or interrupted requests. The two halves count released target vectors. Only the guarded policies use the second half as an audit. The error ratio compares the proposed and prior mappings on that audit.</p>
-  <p>${sec(stats.unfilled_s)} were reserved outside observed calibration. ${count(stats.request_late_bins)} bins were ineligible because their packets arrived before the request completed. Total downtime includes unavailable service during calibration and missed outputs without double counting.</p></div>`;
+  <p>Unfilled reservation time was ${sec(stats.unfilled_s)}. The late request filter excluded ${count(stats.request_late_bins)} bins. Total downtime includes unavailable service during calibration and missed outputs without double counting.</p></div>`;
 }
 function source(){
   const file=pack.assets[run],r=report.test.find(v=>v.run===run),receipt=pack.receipt;

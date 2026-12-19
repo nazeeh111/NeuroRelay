@@ -49,7 +49,7 @@ select{font-size:13px;color:var(--text);padding:0 12px;background-color:var(--gr
 .lead h2{font-size:16px;font-weight:450;color:var(--text);line-height:24px}
 /* At 1264 px, the 1200 px canvas = 494 + 24 + 682. */
 .panes{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:var(--gap)}
-article{padding:var(--pad);background:var(--surface);border-radius:6px;box-shadow:0 12px 28px rgba(0,0,0,.15);min-width:0}
+article{padding:var(--pad);background:var(--surface);border-radius:6px;min-width:0}
 .timeline{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding-top:12px}
 #chart{width:100%;cursor:crosshair;position:relative;min-height:216px}
 #chart svg{vertical-align:top;width:100%;overflow:visible}
@@ -172,5 +172,16 @@ footer{margin-top:32px;color:var(--meta);font-size:12px;flex-wrap:wrap;gap:8px}
 .ledger-totals{grid-template-columns:repeat(2,1fr)}
 .chartnote{flex-wrap:wrap;gap:4px}
 }
-/* The dark instrument face uses two levels only. */
-article{box-shadow:none}
+
+.context{padding:12px 0 0;border-top:1px solid var(--rule);display:grid;gap:8px}
+.context .row span:last-child{color:var(--text)}
+@media(max-width:650px){
+  #chart{min-height:0}
+  .lead{display:grid;grid-template-columns:1fr 120px;gap:8px}
+  .lead h2{font-size:13px}
+  .lead #nextMiss{padding:0 6px;font-size:12px}
+  #decision .context{font-size:13px}
+  .transport output{white-space:nowrap}
+  .tabs{gap:12px}
+}
+@media(max-width:360px){.transport output{width:100%;text-align:right}.timeline .row{gap:4px}}

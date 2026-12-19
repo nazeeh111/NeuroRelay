@@ -32,7 +32,7 @@ def exercise(browser, url, folder):
     for w, h in [(1440, 900), (768, 1024), (390, 844)]:
         page.set_viewport_size({"width": w, "height": h})
         page.evaluate("document.fonts.ready")
-        page.wait_for_function("document.querySelector('#chart svg').clientWidth > 100")
+        expect(page.locator("#chart svg")).to_be_visible()
         page.screenshot(path=folder / f"view-{w}.png", full_page=w < 1000)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), w
         assert page.evaluate("document.fonts.check('500 13px Public Sans')"), w
@@ -52,7 +52,7 @@ def exercise(browser, url, folder):
     page.get_by_role("button", name="Next window", exact=True).click()
     expect(page.locator("#cursor")).to_have_value("1")
     page.get_by_role("button", name="Play", exact=True).click()
-    page.wait_for_function("document.querySelector('#cursor').value>1")
+    expect(page.locator("#cursor")).not_to_have_value("1", timeout=5000)
     page.get_by_role("button", name="Pause", exact=True).click()
     page.locator("#detail").click()
     expect(page.locator("#detail")).to_have_attribute("aria-pressed", "true")
