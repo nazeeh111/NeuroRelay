@@ -85,18 +85,116 @@ def exercise(browser, url, folder):
     context.close()
 
 
-if __name__ == "__main__":
-    folder = Path("screen-check")
-    folder.mkdir(exist_ok=True)
+def additional(browser, url, folder, kind):
+    """Inspect all selectors, timeline integrity and checkpoint sources offline."""
+    reaching = kind in ("reaching", "transfer")
+    arm = {
+        "reaching": "mlp_startup",
+        "transfer": "startup_no_request",
+        "startup": "startup_running",
+        "packets": "input_guard",
+    }[kind]
+    context = browser.new_context(
+        viewport={"width": 1440, "height": 900}, accept_downloads=True
+    )
+    context.route(
+        "**/*", lambda r: r.continue_() if r.request.url == url else r.abort()
+    )
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url)
+    expect(page.get_by_role("heading", name="Window log")).to_be_visible(timeout=30000)
+    context.set_offline(True)
+    if reaching:
+        expect(page.locator("#fault")).to_be_hidden()
+    else:
+        for fault in ("timing", "burst", "loss", "swap", "natural"):
+            page.locator("#fault").select_option(fault)
+            assert fault in page.url
+    page.locator("#policy").select_option(arm)
+    for width, height in ((1440, 900), (768, 1024), (390, 844)):
+        page.set_viewport_size({"width": width, "height": height})
+        page.evaluate("document.fonts.ready")
+        expect(page.locator("#chart svg")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if width != 768:
+            page.screenshot(path=folder / f"{kind}-{width}.png", full_page=width < 1000)
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.get_by_role("button", name="Compare policies").click()
+    assert (
+        page.locator("#compare tbody tr").count()
+        == {"packets": 2, "startup": 8, "transfer": 11, "reaching": 26}[kind]
+    )
+    page.locator(f"#compare [data-open={arm}]").click()
+    page.get_by_role("button", name="Sources and method").click()
+    method = page.locator("#source").inner_text()
+    assert ("000688" if reaching else "000941") in method
+    assert "mlp.npz" in method and "undefined" not in method
+    page.get_by_role("button", name="Session replay").click()
+    if kind == "packets":
+        page.locator('[data-cohort="m2"]').click()
+        page.locator("#fault").select_option("endpoint")
+        page.locator("#policy").select_option("startup_fixed")
+        assert "Prior completed bin" in page.locator("#finding").inner_text()
+    else:
+        page.locator("#policy").select_option(
+            "fixed" if kind == "reaching" else "startup_fixed"
+        )
+    page.get_by_role("button", name="Calibration ledger").click()
+    assert "20 s" in page.locator("#ledger").inner_text()
+    page.get_by_role("button", name="Session replay").click()
+    if kind == "packets":
+        page.locator("#fault").select_option("natural")
+    page.locator("#policy").select_option(arm)
+    buttons = page.locator("#animals button").all()
+    assert len(buttons) == (7 if reaching else 3)
+    files = 0
+    for button in buttons:
+        button.click()
+        for i in range(page.locator("#recording option").count()):
+            page.locator("#recording").select_option(index=i)
+            expect(page.locator("#policy")).to_have_value(arm)
+            expect(page.locator("#decision h3")).to_be_visible()
+            page.locator("#cursor").press("End")
+            assert page.evaluate(
+                "document.querySelector('#cursor').value === document.querySelector('#cursor').max"
+            )
+            assert "undefined" not in page.locator("#trace").inner_text()
+            files += 1
+    assert files == (97 if reaching else 20)
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Export trace").click()
+    trace = json.loads(Path(download.value.path()).read_text())
+    assert trace["outcome"]["policy"] == arm
+    assert trace["windows"][-1]["end"] == trace["outcome"]["bins"]
+    assert trace["checkpoint"]["files"]["mlp.npz"]
+    assert not errors, errors
+    context.close()
+    print(kind, files, "recordings inspected offline", flush=True)
+
+
+def run(browser, path, folder):
     with tempfile.TemporaryDirectory() as public:
-        shutil.copyfile(sys.argv[1], Path(public) / "index.html")
+        shutil.copyfile(path, Path(public) / "index.html")
         with ThreadingHTTPServer(
             ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=public)
         ) as server:
             Thread(target=server.serve_forever, daemon=True).start()
-            with sync_playwright() as api:
-                browser = api.chromium.launch(channel="chrome", headless=True)
-                exercise(browser, f"http://127.0.0.1:{server.server_port}/", folder)
-                browser.close()
+            url = f"http://127.0.0.1:{server.server_port}/"
+            if path.stem == "replay":
+                exercise(browser, url, folder)
+            else:
+                additional(browser, url, folder, path.stem)
             server.shutdown()
+
+
+if __name__ == "__main__":
+    folder = Path("screen-check")
+    folder.mkdir(exist_ok=True)
+    with sync_playwright() as api:
+        browser = api.chromium.launch(channel="chrome", headless=True)
+        for target in sys.argv[1:]:
+            run(browser, Path(target), folder)
+        browser.close()
     print("Viewer controls, offline operation and responsive widths verified")

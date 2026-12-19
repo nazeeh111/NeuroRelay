@@ -194,6 +194,19 @@ footer{margin-top:32px;color:var(--meta);font-size:12px;flex-wrap:wrap;gap:8px}
   .tabs{gap:12px}
 }
 @media(max-width:360px){.transport output{width:100%;text-align:right}.timeline .row{gap:4px}}
+
+#animals{flex-wrap:wrap;row-gap:0}
+#animals button{white-space:nowrap}
+@media(max-width:900px){
+  #filters.recorded .selects{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #filters.recorded .selects label:last-child{grid-column:auto}
+}
+@media(max-width:650px){
+  .crumb{max-width:210px}
+  #filters.recorded #animals{gap:0 12px}
+  #filters.recorded #animals button{font-size:13px;min-height:40px}
+  #filters.recorded #animals:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -246,8 +259,13 @@ footer{margin-top:32px;color:var(--meta);font-size:12px;flex-wrap:wrap;gap:8px}
 <script>"use strict";
 const $ = id => document.getElementById(id);
 const repo = "https://github.com/nazeeh111/NeuroRelay";
-const animalNames = {m1a:"M1-A",m1b:"M1-B",m2:"M2"};
+const animalNames = {m1a:"M1-A",m1b:"M1-B",m2:"M2","C-CO":"C-CO","C-RT":"C-RT","J-CO":"J-CO","M-CO":"M-CO","M-RT":"M-RT","T-CO":"T-CO","T-RT":"T-RT"};
 const policies = {
+  input_guard:"Simultaneous outlier check", no_guard:"Unfiltered packet",
+  startup_full_fit:"Fixed · all labels", startup_align:"Always align", startup_no_align:"No alignment",
+  mlp_startup:"MLP · startup", startup_running:"Running normalization", startup_relay:"Controller",
+  startup_fixed:"Fixed 20 s", startup_no_request:"Requests disabled", startup_half:"Even files",
+  startup_odd:"Odd files", startup_blind_relay:"Controller · no labels",startup_unguarded:"No audit veto",
   relay:"Controller", running:"Running normalization", fixed:"Fixed 20 s", no_request:"Requests disabled",
   threshold:"Drift threshold", cusum:"Cumulative drift", blind_relay:"Controller · no labels",
   full_fit:"Fixed · all labels", unguarded:"No audit veto", mlp_running:"MLP · running",
@@ -256,13 +274,17 @@ const policies = {
   kalman:"Kalman", odd:"Odd files",half:"Even files",periodic:"Every 5 min",no_align:"No alignment",
   mlp_no_request:"MLP · requests disabled", mlp:"Frozen MLP",blind_fixed:"Fixed · no labels"
 };
-const faults = {natural:"Recorded only",loss:"Channel loss",swap:"Channel permutation",burst:"Count corruption", timing:"Late packets"};
+const faults = {natural:"Recorded only",loss:"Channel loss",swap:"Channel permutation",burst:"Count corruption", timing:"Late packets",sparse:"Sparse corruption",mild:"Mild corruption",endpoint:"M2 · Target clock"};
 const viewTitle={trace:"Session replay",compare:"Policy comparison",ledger:"Calibration ledger",source:"Sources and method"};
 const actionNames={retain:"Retain",align:"Align",normalize:"Normalize",recalibrate:"Recalibrate",accept:"Accept correction",rollback:"Roll back",incomplete:"Partial window",context:"Update context"};
 const statuses={accepted:"Accepted", accepted_all:"Full fit", insufficient_fit:"Too few fit labels", insufficient_audit:"Audit unavailable",reverted:"Rolled back",interrupted:"Interrupted",truncated:"Truncated"};
 const notes={retain:"Kept the current mapping for the next window.",align:"Adjusted the scale and aligned channel covariance.",normalize:"Updated the running mean and scale with observations through this window.",recalibrate:"Fitted a correction using only the paid interval. The change applies to later bins.",accept:"Kept the provisional correction after the paid audit.",rollback:"Restored the mapping in use immediately before the correction.",incomplete:"The recording ended or broke before a complete decision window.",context:"Encoded the preceding 10 s for the next SPINT context."};
 let data,pack,report,cohort,run,fault,policy,stats,blocks,index=0,active="trace",filter="all",timer=null,zoom=false;
 const keys=Object.keys;
+const receiptForSelection=()=>fault!=="natural"&&pack.injections?pack.injections:pack.receipt;
+const isCursor=()=>["reaching","transfer"].includes(report.stage);
+const isInjected=()=>!["natural","endpoint"].includes(fault);
+const policyTitle=k=>fault==="endpoint"?(k.startsWith("startup_")?"Startup · ":"Ridge · ")+policies[k]:policies[k];
 const number=(v,n=3)=>v==null?"—":Number(v).toFixed(n).replace("-","−");
 const count=v=>v==null?"—":Number(v).toLocaleString("en-US");
 const signed=(v,n=3)=>v==null?"—":(v>0?"+":"")+number(v,n);
@@ -296,19 +318,23 @@ function choose(next={}) {
   report=pack.report;
   const runs=report.test.map(r=>r.run);
   run=runs.includes(next.run)?next.run:runs.includes(run)?run:runs[0];
-  fault=Object.hasOwn(faults,next.fault)?next.fault:fault||"natural";
+  const availableFaults=keys(faults).filter(f=>report.results.some(r=>r.run===run&&r.fault===f));
+  fault=availableFaults.includes(next.fault)?next.fault:availableFaults.includes(fault)?fault:"natural";
   const list=keys(policies).filter(k=>pack.windows[[run,fault,k].join("/")]);
-  policy=list.includes(next.policy)?next.policy:list.includes(policy)?policy:"relay";
+  policy=list.includes(next.policy)?next.policy:list.includes(policy)?policy:list.includes("input_guard")?"input_guard":list.includes("relay")?"relay":list.includes("startup_no_request")?"startup_no_request":list[0];
   stats=report.results.find(s=>s.run===run&&s.policy===policy&&s.fault===fault);
   blocks=pack.windows[[run,fault,policy].join("/")];
   if(!stats||!blocks||!blocks.length) throw Error("missing timeline");
   const trial=report.stage==="trial";
   $("animals").innerHTML=keys(data).map(k=>`<button data-cohort="${k}" aria-pressed="${cohort===k}">${animalNames[k]}</button>`).join("");
   opts($("recording"),runs,run,calDate);
-  opts($("fault"),keys(faults),fault,k=>faults[k]);
-  opts($("policy"),list,policy,k=>policies[k]);
+  opts($("fault"),availableFaults,fault,k=>faults[k]);
+  $("fault").parentElement.hidden=availableFaults.length===1;
+  $("filters").classList.toggle("recorded",availableFaults.length===1);
+  const task=isCursor()?"Cursor velocity · "+(cohort.endsWith("CO")?"Center-out":"Random target"):cohort==="m2"?"Finger velocity":"Reach-to-grasp EMG";
+  opts($("policy"),list,policy,policyTitle);
   $("save").disabled=false;
-  $("origin").innerHTML=`${trial?"Development rehearsal · ":""}${animalNames[cohort]} · ${cohort==="m2"?"Finger velocity":"Reach-to-grasp EMG"} · ${link(repo+"/actions/runs/"+pack.receipt.run,"Run "+pack.receipt.run)} · ${link(repo+"/tree/"+pack.receipt.code,pack.receipt.code.slice(0,8))}`;
+  $("origin").innerHTML=`${trial?"Development rehearsal · ":""}${animalNames[cohort]} · ${task} · ${link(repo+"/actions/runs/"+receiptForSelection().run,"Run "+receiptForSelection().run)} · ${link(repo+"/tree/"+receiptForSelection().code,receiptForSelection().code.slice(0,8))}`;
   const relevant=stats.blind.corrected;
   const drops=blocks.filter(missed);
   if(relevant.degraded!==drops.length||stats.bins!==blocks.reduce((n,b)=>n+b.end-b.start,0))throw Error("inconsistent totals");
@@ -322,7 +348,9 @@ function choose(next={}) {
   const finding=policy==="spint"?"Context updates use only the preceding 10 seconds.":relevant.scorable?
     `${count(drops.length)} of ${count(relevant.scorable)} scored windows with normal corrected drift fell below the quality floor.`:
     "No scorable window met all three corrected drift limits.";
-  $("finding").textContent=(fault!=="natural"?"Injected 00:10–00:30. ":"")+finding;
+  const condition=isInjected()?"Injected 00:10–00:30. ":fault==="endpoint"?"Prior completed bin. ":"";
+  const repair=stats.repaired_bins!=null?`Replaced counts in ${count(stats.repaired_bins)} bins. `:"";
+  $("finding").textContent=condition+repair+finding;
   $("totals").innerHTML=[
     row("Recording R²",number(stats.r2)),row("Time charged",sec(stats.calibration_s)),
     row("Downtime",sec(stats.downtime_s)),row("On-time output",percent(stats.availability)),
@@ -349,12 +377,13 @@ function focusWindow(i) {
   const req=stats.ledger.find(r=>r.start===b.start||r.start<b.end&&r.stop>b.start);
   const head= b.request?"Request 20 s":actionNames[b.action];
   let desc=b.request?`${actionNames[b.neural_action]}. Request triggered by ${b.request}.`:notes[b.action];
-  if (b.action==="accept" && policy==="unguarded")desc="Kept the provisional correction without an audit veto.";
+  if (b.action==="accept" && policy.endsWith("unguarded"))desc="Kept the provisional correction without an audit veto.";
   if (b.action==="rollback" && req?.audit_ratio!=null)desc=`Audit error was ${ratio(req.audit_ratio)} the prior mapping’s error. Restored that mapping.`;
+  if(b.repaired_bins)desc+=` Replaced ${count(b.repaired_values)} counts in ${count(b.repaired_bins)} bins.`;
   const drift=policy==="spint"?message("The reduced SPINT model uses prior snippets as channel context. It has no explicit drift alarm."):
     `<table aria-label="Drift relative to pilot limits"><thead><tr><th>Drift / limit</th><th>Raw</th><th>Corrected</th><th>Limit</th></tr></thead><tbody>${["Mean","Spread","Covariance"].map((s,i)=>`<tr><td>${s}</td><td>${ratio(b.raw?.[i])}</td><td>${ratio(b.corrected?.[i])}</td><td>1.00×</td></tr>`).join("")}</tbody></table>`;
   let rule= b.request ? "Reserved the next 20 s" : b.phase === "fit" ? "Paid fit interval" : b.phase === "audit" ? "Paid audit interval" : "Regular service";
-  if (b.occupied && policy==="full_fit")rule="Paid fit interval";
+  if (b.occupied && policy.endsWith("full_fit"))rule="Paid fit interval";
   if (b.action==="incomplete")rule=b.occupied?"Interrupted request":"End of recording";
   const context=`<div class="context"><div class="row"><span>Window use</span><span>${rule}</span></div><div class="row"><span>On-time service</span><span>${count(b.service_bins)} / ${count(b.end-b.start)} bins</span></div></div>`;
   $("decision").innerHTML=`<div class="row"><span>Decision at ${when(b.end)}</span><span>${labels?count(labels.count)+" paid labels":"No labels released"}</span></div><div><h3>${head}</h3><p class="desc">${desc}</p></div>${drift}${context}<div class="audit"><div class="row"><span>Retrospective R²</span><span class="metric ${low(b)?"loss":""}">${number(b.quality)}</span></div><div class="row"><span>${missed(b)?"Missed drop":low(b)?"Below floor":b.quality==null?"Unscored window":"At or above floor"}</span><small>Floor ${number(report.thresholds.floor)}</small></div></div>`;
@@ -474,8 +503,8 @@ function compare(){
   const rows=report.results.filter(s=>s.run===run&&s.fault===fault).sort((a,b)=>(b.r2??-Infinity)-(a.r2??-Infinity));
   const items=rows.map(s=>{
     const ok=!!pack.windows[[run,fault,s.policy].join("/")];
-    const title=ok?`<button class="link" title="Inspect windows" data-open="${s.policy}">${policies[s.policy]} ↗</button>`:policies[s.policy];
-    const bounds=s.interval.r2;
+    const title=ok?`<button class="link" title="Inspect windows" data-open="${s.policy}">${policyTitle(s.policy)} ↗</button>`:policyTitle(s.policy);
+    const bounds=s.interval?.r2;
     return `<tr ${ok?'data-policy="'+s.policy+'"':""} class="${s.policy===policy?"sel":""}"><td>${title}</td><td>${number(s.r2)}</td><td>${bounds?bounds.map(t=>number(t)).join(" to "):"—"}</td><td>${sec(s.calibration_s)}</td><td>${sec(s.downtime_s)}</td><td>${percent(s.service)}</td><td>${number(s.latency_ms.p99)}</td><td>${count(s.harmful)} / ${count(s.updates-s.unknown)}</td><td>${number(s.cost_s,1)}</td></tr>`;
   });
   $("compare").innerHTML=`<div class="lead"><h2>${rows.length} policies on ${calDate(run)} · ${faults[fault]}</h2></div>`+
@@ -490,26 +519,35 @@ function ledger(){
     return `<tr ${k>=0?'data-i="'+k+'"':""}><td>${dateCell}</td><td>${sec(s.charged_s)}</td><td>${sec(s.observed/50)}</td><td>${count(s.fit_labels)}</td><td>${count(s.audit_labels)}</td><td>${ratio(s.audit_ratio)}</td><td>${label}</td><td>${s.reason}</td></tr>`;
   });
   const tableHTML=items.length?table(["Start","Charged","Occupied","First half","Second half","Error ratio","Disposition","Reason"],items,"Calibration ledger"):message("No paid interval was requested by this policy.");
-  $("ledger").innerHTML=`<div class="lead"><h2>${policies[policy]} · ${calDate(run)}</h2></div><div class="ledger-totals">${row("Requests",count(stats.requests))}${row("Charged",sec(stats.calibration_s))}${row("Occupied",sec(stats.occupied_s))}${row("Labels",count(stats.labels))}</div>${tableHTML}
+  $("ledger").innerHTML=`<div class="lead"><h2>${policyTitle(policy)} · ${calDate(run)}</h2></div><div class="ledger-totals">${row("Requests",count(stats.requests))}${row("Charged",sec(stats.calibration_s))}${row("Occupied",sec(stats.occupied_s))}${row("Labels",count(stats.labels))}</div>${tableHTML}
   <div class="prose"><p>Each request costs 20 s, including failed or interrupted requests. The two halves count released target vectors. Only the guarded policies use the second half as an audit. The error ratio compares the proposed and prior mappings on that audit.</p>
   <p>Unfilled reservation time was ${sec(stats.unfilled_s)}. The late request filter excluded ${count(stats.request_late_bins)} bins. Total downtime includes unavailable service during calibration and missed outputs without double counting.</p></div>`;
 }
 function source(){
-  const file=pack.assets[run],r=report.test.find(v=>v.run===run),receipt=pack.receipt;
+  const file=pack.assets[run],r=report.test.find(v=>v.run===run),receipt=receiptForSelection();
+  const cp=pack.checkpoint||receipt;
+  const names=stats.family==="spint"?["spint.npz"]:stats.family==="mlp"?["decoder.npz","mlp.npz"]:["decoder.npz"];
+  const modelLinks=names.map(n=>`${n} · SHA-256<br><code>${cp.files[n]}</code>`).join("<br>");
+  const external=isCursor();
+  const credits=external?"M. G. Perich, L. E. Miller, M. Azabou and E. L. Dyer":cohort==="m2"?"S. R. Nason-Tomaszewski, M. J. Mender and C. Chestek":"A. G. Rouse and M. H. Schieber";
+  const protocol=report.stage==="guard"?"packet-plan":report.stage==="transfer"?"transfer-plan":external?"external-plan":report.stage==="paired"?"startup-plan":"lock";
+  const detail=report.stage==="guard"?"<p>The input check is exploratory. When 5% or more channels exceed a conservative training range together, replace those counts by their rounded training means. The M2 target-clock check uses the preceding packet and counts a first-bin abstention.</p>":external?`<p>${count(report.source_audit[run].active_electrodes)} electrodes carried spikes. CO is center-out and RT is random target. Only unique recorded velocity samples at the ends of 20 ms bins inside trials were scored.</p>`:
+    report.stage==="paired"?"<p>Every arm uses the same startup MLP. During the first ten seconds it uses only preceding observations to adjust the next input.</p>":"";
   $("source").innerHTML=`<div class="lead"><h2>${calDate(run)} · ${animalNames[cohort]}</h2></div>
   <div class="panes"><article class="prose"><h3>Recorded inputs</h3>
-  <p>${link("https://dandiarchive.org/dandiset/"+pack.source,"DANDI "+pack.source)} · CC BY 4.0<br>
-  ${cohort==="m2"?"S. R. Nason-Tomaszewski, M. J. Mender and C. Chestek":"A. G. Rouse and M. H. Schieber"} · One macaque</p>
+  <p>${link("https://dandiarchive.org/dandiset/"+pack.source+(external?"/0.250122.1735":"/draft"),"DANDI "+pack.source)} · CC BY 4.0<br>
+  ${credits} · One macaque</p>${detail}
   <p>${count(r.channels)} channels, ${count(r.dimensions)} outputs, ${count(r.bins)} replayed bins, ${count(r.permitted)} scored. The elapsed clock starts after ${count(r.prefix_bins)} excluded prefix bins.</p>
   <p>Checkpoint training dates<br>${report.train.map(s=>calDate(s.run)).join(", ")}</p>
   <p>Input SHA-256<br><code>${file.sha256}</code></p>
-  <p>Checkpoint SHA-256<br><code>${receipt.files["decoder.npz"]}</code></p>
-  <p>${link(repo+"/tree/evidence/"+receipt.run,"Public evidence")} · ${link(repo+"/tree/"+receipt.code,"Source commit")}</p></article>
+  <p>${modelLinks}</p>
+  <p>${link(repo+"/tree/evidence/"+receipt.run,"Public evidence")} · ${link(repo+"/tree/evidence/"+cp.run,"Weights")} · ${link(repo+"/tree/"+receipt.code,"Source commit")}</p></article>
   <article class="prose"><h3>What the cursor means</h3><p>Each 10 s window covers 500 input bins. Decisions apply after the last prediction in that window. The three drift ratios compare observations with first-date pilot limits. Corrected ratios use earlier running moments.</p>
   <p>A missed drop is a scored window with corrected ratios at or below 1 and R² below ${number(report.thresholds.floor)}. R² uses retrospective labels. A window with fewer than 50 permitted bins or insufficient variance is unscored.</p>
+  <p>${cohort==="m2"?"FALCON timestamps mark bin starts. The corresponding packet is complete 20 ms later. The separate target-clock check uses the previous bin.":"Spikes are binned up to the recorded target timestamp."}</p>
   <p>Paid replay assumes prior archived labels become available after a withholding interval. The archive contains offline processing, so target availability in real time is unknown. Blind comparisons withhold every test label.</p>
-  <p>All values summarize recorded replay. The injected conditions are separate simulations. This viewer contains no raw counts, sample predictions or target vectors.</p>
-  <p>${link(repo+"/blob/main/docs/lock.md","Study protocol")} · ${link(repo+"/blob/main/viewer/OFL.txt","Public Sans license")}</p></article></div>`;
+  <p>All values summarize recorded replay. ${external?"This comparison uses recorded inputs only.":"The injected conditions are separate simulations."} This viewer contains no raw counts, sample predictions or target vectors.</p>
+  <p>${link(repo+"/blob/main/docs/"+protocol+".md","Study protocol")} · ${link(repo+"/blob/main/viewer/OFL.txt","Public Sans license")}</p></article></div>`;
 }
 function attach(){
   $("prev").onclick=()=>move(index-1);
@@ -542,7 +580,7 @@ function attach(){
     e.preventDefault();
   });
   $("save").onclick=()=>{
-    const json=JSON.stringify({receipt:pack.receipt,asset:pack.assets[run],thresholds:report.thresholds,
+    const json=JSON.stringify({receipt:receiptForSelection(),checkpoint:pack.checkpoint||receiptForSelection(),asset:pack.assets[run],thresholds:report.thresholds,
       outcome:stats,windows:blocks},null,2);
     const url=URL.createObjectURL(new Blob([json],{type:"application/json"}));
     const item=document.createElement("a");
@@ -553,7 +591,9 @@ function attach(){
 }
 async function start(){
   const payload=atob($("payload").textContent.trim());
-  const source=new Blob([Uint8Array.from(payload,c=>c.charCodeAt(0))]).stream();
+  const bytes=new Uint8Array(payload.length);
+  for(let i=0;i<bytes.length;i++)bytes[i]=payload.charCodeAt(i);
+  const source=new Blob([bytes]).stream();
   const response=new Response(source.pipeThrough(new DecompressionStream("gzip")));
   data=await response.json();
   const [c,r,f,p,i,v]=location.hash.slice(1).split("/");
@@ -561,7 +601,11 @@ async function start(){
   attach();
   choose({cohort:c,run:r,fault:f,policy:p,index:parseInt(i,10),view:v});
   $("status").hidden=true;
-  if(report.stage==="trial")document.querySelector(".crumb").textContent="NeuroRelay / Development rehearsal";
+  const label={transfer:"Cursor velocity · Startup comparison",guard:"Packet and timing checks",trial:"Development rehearsal",paired:"Startup MLP · Exploratory",reaching:"Cursor velocity · External validation"}[report.stage];
+  if(label){
+    document.querySelector(".crumb").textContent="NeuroRelay / "+label;
+    document.title="NeuroRelay · "+label;
+  }
 }
 start().catch(error=>{
   $("status").textContent="Could not read the bundled results. Open the complete HTML file in a current browser.";

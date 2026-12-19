@@ -185,3 +185,16 @@ footer{margin-top:32px;color:var(--meta);font-size:12px;flex-wrap:wrap;gap:8px}
   .tabs{gap:12px}
 }
 @media(max-width:360px){.transport output{width:100%;text-align:right}.timeline .row{gap:4px}}
+
+#animals{flex-wrap:wrap;row-gap:0}
+#animals button{white-space:nowrap}
+@media(max-width:900px){
+  #filters.recorded .selects{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #filters.recorded .selects label:last-child{grid-column:auto}
+}
+@media(max-width:650px){
+  .crumb{max-width:210px}
+  #filters.recorded #animals{gap:0 12px}
+  #filters.recorded #animals button{font-size:13px;min-height:40px}
+  #filters.recorded #animals:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+}

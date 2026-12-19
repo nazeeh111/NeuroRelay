@@ -1,0 +1,2702 @@
+{
+  "series": {
+    "C-CO": {
+      "files": {
+        "20131023": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 71,
+            "degraded": 6,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 71,
+            "degraded": 6,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131031": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 116,
+            "degraded": 32,
+            "corrected_normal": 106,
+            "missed": 28,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 116,
+            "degraded": 37,
+            "corrected_normal": 106,
+            "missed": 32,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131101": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 88,
+            "degraded": 5,
+            "corrected_normal": 83,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 8500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 88,
+            "degraded": 6,
+            "corrected_normal": 83,
+            "missed": 1,
+            "first_loss": {
+              "loss_at": 8500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131203": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 127,
+            "degraded": 50,
+            "corrected_normal": 125,
+            "missed": 50,
+            "first_loss": {
+              "loss_at": 4500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 127,
+            "degraded": 54,
+            "corrected_normal": 125,
+            "missed": 54,
+            "first_loss": {
+              "loss_at": 4500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          }
+        },
+        "20131204": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 63,
+            "degraded": 5,
+            "corrected_normal": 56,
+            "missed": 1,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 63,
+            "degraded": 6,
+            "corrected_normal": 56,
+            "missed": 2,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131219": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 71,
+            "degraded": 4,
+            "corrected_normal": 67,
+            "missed": 1,
+            "first_loss": {
+              "loss_at": 2500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 71,
+            "degraded": 4,
+            "corrected_normal": 67,
+            "missed": 1,
+            "first_loss": {
+              "loss_at": 2500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131220": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 76,
+            "degraded": 7,
+            "corrected_normal": 70,
+            "missed": 5,
+            "first_loss": {
+              "loss_at": 6000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 76,
+            "degraded": 8,
+            "corrected_normal": 70,
+            "missed": 6,
+            "first_loss": {
+              "loss_at": 6000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150309": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 346,
+            "degraded": 116,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 180.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 346,
+            "degraded": 152,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 180.0
+            }
+          }
+        },
+        "20150311": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 363,
+            "degraded": 59,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 363,
+            "degraded": 70,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20150312": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 342,
+            "degraded": 35,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 342,
+            "degraded": 62,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150313": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 371,
+            "degraded": 34,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 371,
+            "degraded": 56,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20150319": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 374,
+            "degraded": 49,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 374,
+            "degraded": 71,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 90.0
+            }
+          }
+        },
+        "20150629": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 120,
+            "degraded": 63,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 120,
+            "degraded": 73,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          }
+        },
+        "20150630": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 83,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": false,
+              "seconds": 897.94
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 88,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": false,
+              "seconds": 897.94
+            }
+          }
+        },
+        "20150701": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 103,
+            "degraded": 60,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 90.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 103,
+            "degraded": 83,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 360.0
+            }
+          }
+        },
+        "20150703": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 98,
+            "degraded": 36,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 98,
+            "degraded": 46,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          }
+        },
+        "20150706": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 92,
+            "degraded": 60,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 160.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 92,
+            "degraded": 76,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 790.0
+            }
+          }
+        },
+        "20150707": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 44,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 120.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 58,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 120.0
+            }
+          }
+        },
+        "20150708": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 86,
+            "degraded": 70,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 230.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 86,
+            "degraded": 79,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": false,
+              "seconds": 857.32
+            }
+          }
+        },
+        "20150709": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 74,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 590.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 82,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": false,
+              "seconds": 891.58
+            }
+          }
+        },
+        "20150710": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 94,
+            "degraded": 31,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 94,
+            "degraded": 42,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          }
+        },
+        "20150713": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 91,
+            "degraded": 18,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 91,
+            "degraded": 20,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20150714": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 69,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 180.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 83,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": false,
+              "seconds": 893.16
+            }
+          }
+        },
+        "20150715": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 84,
+            "degraded": 19,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 84,
+            "degraded": 28,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20150716": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 81,
+            "degraded": 15,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 81,
+            "degraded": 25,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20151103": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 120,
+            "degraded": 90,
+            "corrected_normal": 48,
+            "missed": 32,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 200.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 120,
+            "degraded": 107,
+            "corrected_normal": 48,
+            "missed": 42,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 860.0
+            }
+          }
+        },
+        "20151104": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 164,
+            "degraded": 66,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 164,
+            "degraded": 82,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20151106": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 129,
+            "degraded": 66,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 129,
+            "degraded": 76,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20151109": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 64,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 140.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 77,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 190.0
+            }
+          }
+        },
+        "20151110": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 87,
+            "degraded": 73,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 87,
+            "degraded": 80,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20151112": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 81,
+            "degraded": 18,
+            "corrected_normal": 2,
+            "missed": 1,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 81,
+            "degraded": 26,
+            "corrected_normal": 2,
+            "missed": 2,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20151113": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 79,
+            "degraded": 21,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 79,
+            "degraded": 32,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20151116": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 79,
+            "degraded": 57,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 79,
+            "degraded": 66,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 350.0
+            }
+          }
+        },
+        "20151117": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 84,
+            "degraded": 12,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 84,
+            "degraded": 25,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20151119": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 27,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 29,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20151120": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 80,
+            "degraded": 30,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 80,
+            "degraded": 45,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          }
+        },
+        "20151201": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 86,
+            "degraded": 17,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 86,
+            "degraded": 23,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20160909": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 105,
+            "degraded": 27,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 105,
+            "degraded": 32,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20160912": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 113,
+            "degraded": 69,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 113,
+            "degraded": 74,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 180.0
+            }
+          }
+        },
+        "20160914": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 107,
+            "degraded": 39,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 107,
+            "degraded": 46,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20160915": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 96,
+            "degraded": 55,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 220.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 96,
+            "degraded": 62,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 220.0
+            }
+          }
+        },
+        "20160919": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 96,
+            "degraded": 23,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 96,
+            "degraded": 28,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 100.0
+            }
+          }
+        },
+        "20160921": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 74,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 300.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 80,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 300.0
+            }
+          }
+        },
+        "20160923": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 38,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 47,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 110.0
+            }
+          }
+        },
+        "20160929": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 55,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 140.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 76,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 150.0
+            }
+          }
+        },
+        "20161005": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 89,
+            "degraded": 36,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 90.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 89,
+            "degraded": 39,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 120.0
+            }
+          }
+        },
+        "20161006": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 74,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 120.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 84,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": false,
+              "seconds": 892.74
+            }
+          }
+        },
+        "20161007": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 78,
+            "degraded": 25,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 78,
+            "degraded": 30,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          }
+        },
+        "20161011": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 90,
+            "degraded": 11,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 16,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20161013": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 103,
+            "degraded": 9,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 103,
+            "degraded": 14,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20161021": {
+          "original": {
+            "floor": -0.040749,
+            "scored": 122,
+            "degraded": 31,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 122,
+            "degraded": 46,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 51,
+        "affected": 51,
+        "recovered": 50,
+        "censored": 1,
+        "median_recovered_s": 70.0,
+        "follow_up_s": 5617.9400000000005,
+        "scored": 6145,
+        "degraded": 2151,
+        "corrected_normal": 557,
+        "missed": 118
+      },
+      "nonnegative": {
+        "files": 51,
+        "affected": 51,
+        "recovered": 46,
+        "censored": 5,
+        "median_recovered_s": 70.0,
+        "follow_up_s": 10292.74,
+        "scored": 6145,
+        "degraded": 2657,
+        "corrected_normal": 557,
+        "missed": 140
+      }
+    },
+    "C-RT": {
+      "files": {
+        "20131011": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 100,
+            "degraded": 5,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 21000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 100,
+            "degraded": 15,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          }
+        },
+        "20131028": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 75,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 75,
+            "degraded": 4,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 2000,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          }
+        },
+        "20131029": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 83,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 83,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 27500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131209": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 95,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 95,
+            "degraded": 5,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 4000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131210": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 85,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 85,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 2500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131212": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 86,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 86,
+            "degraded": 4,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 7000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20131213": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 91,
+            "degraded": 1,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 36500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 91,
+            "degraded": 6,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 12000,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          }
+        },
+        "20131217": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 101,
+            "degraded": 1,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 42000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 101,
+            "degraded": 12,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          }
+        },
+        "20131218": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 81,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 81,
+            "degraded": 5,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150316": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 353,
+            "degraded": 19,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 63500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 353,
+            "degraded": 154,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20150317": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 356,
+            "degraded": 12,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 45000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 356,
+            "degraded": 143,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150318": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 381,
+            "degraded": 1,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 13500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 381,
+            "degraded": 73,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150320": {
+          "original": {
+            "floor": -24417416145.15309,
+            "scored": 351,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 351,
+            "degraded": 71,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 13,
+        "affected": 6,
+        "recovered": 6,
+        "censored": 0,
+        "median_recovered_s": 20.0,
+        "follow_up_s": 170.0,
+        "scored": 2238,
+        "degraded": 39,
+        "corrected_normal": 0,
+        "missed": 0
+      },
+      "nonnegative": {
+        "files": 13,
+        "affected": 13,
+        "recovered": 13,
+        "censored": 0,
+        "median_recovered_s": 20.0,
+        "follow_up_s": 370.0,
+        "scored": 2238,
+        "degraded": 498,
+        "corrected_normal": 0,
+        "missed": 0
+      }
+    },
+    "J-CO": {
+      "files": {
+        "20160407": {
+          "original": {
+            "floor": 0.105721,
+            "scored": 107,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.105721,
+            "scored": 107,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 1,
+        "affected": 1,
+        "recovered": 1,
+        "censored": 0,
+        "median_recovered_s": 20.0,
+        "follow_up_s": 20.0,
+        "scored": 107,
+        "degraded": 3,
+        "corrected_normal": 0,
+        "missed": 0
+      },
+      "nonnegative": {
+        "files": 1,
+        "affected": 1,
+        "recovered": 1,
+        "censored": 0,
+        "median_recovered_s": 20.0,
+        "follow_up_s": 20.0,
+        "scored": 107,
+        "degraded": 3,
+        "corrected_normal": 0,
+        "missed": 0
+      }
+    },
+    "M-CO": {
+      "files": {
+        "20140218": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 122,
+            "degraded": 5,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 12500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 122,
+            "degraded": 6,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 2000,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          }
+        },
+        "20140303": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 104,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 104,
+            "degraded": 4,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          }
+        },
+        "20140304": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 131,
+            "degraded": 9,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 131,
+            "degraded": 13,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20140306": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 123,
+            "degraded": 6,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 3000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 123,
+            "degraded": 8,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 3000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20140307": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 119,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 4000,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 119,
+            "degraded": 10,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 90.0
+            }
+          }
+        },
+        "20140626": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 502,
+            "degraded": 7,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 3500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 502,
+            "degraded": 24,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 70.0
+            }
+          }
+        },
+        "20140627": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 518,
+            "degraded": 37,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 7000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 518,
+            "degraded": 96,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20140929": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 437,
+            "degraded": 64,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 18000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 437,
+            "degraded": 97,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20141203": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 148,
+            "degraded": 27,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 32000,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 148,
+            "degraded": 47,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 2500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150511": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 432,
+            "degraded": 123,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 432,
+            "degraded": 167,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          }
+        },
+        "20150512": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 627,
+            "degraded": 326,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 8500,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 627,
+            "degraded": 397,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          }
+        },
+        "20150610": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 94,
+            "degraded": 1,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 35500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 94,
+            "degraded": 7,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 2500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150611": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 108,
+            "degraded": 10,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 15000,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 108,
+            "degraded": 19,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 6000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150612": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 116,
+            "degraded": 18,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 7000,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 116,
+            "degraded": 59,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 3000,
+              "recovered": true,
+              "seconds": 30.0
+            }
+          }
+        },
+        "20150615": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 116,
+            "degraded": 19,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 116,
+            "degraded": 32,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 80.0
+            }
+          }
+        },
+        "20150616": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 107,
+            "degraded": 11,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 107,
+            "degraded": 21,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 130.0
+            }
+          }
+        },
+        "20150617": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 120,
+            "degraded": 22,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 2500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 120,
+            "degraded": 43,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150623": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 93,
+            "degraded": 3,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 93,
+            "degraded": 10,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        },
+        "20150625": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 103,
+            "degraded": 14,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 103,
+            "degraded": 16,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20150626": {
+          "original": {
+            "floor": -2.846572,
+            "scored": 90,
+            "degraded": 5,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 90,
+            "degraded": 18,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 20,
+        "affected": 20,
+        "recovered": 20,
+        "censored": 0,
+        "median_recovered_s": 20.0,
+        "follow_up_s": 620.0,
+        "scored": 4210,
+        "degraded": 713,
+        "corrected_normal": 0,
+        "missed": 0
+      },
+      "nonnegative": {
+        "files": 20,
+        "affected": 20,
+        "recovered": 20,
+        "censored": 0,
+        "median_recovered_s": 30.0,
+        "follow_up_s": 870.0,
+        "scored": 4210,
+        "degraded": 1094,
+        "corrected_normal": 0,
+        "missed": 0
+      }
+    },
+    "M-RT": {
+      "files": {
+        "20140116": {
+          "original": {
+            "floor": 0.47275,
+            "scored": 101,
+            "degraded": 12,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.47275,
+            "scored": 101,
+            "degraded": 12,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1500,
+              "recovered": true,
+              "seconds": 40.0
+            }
+          }
+        },
+        "20140214": {
+          "original": {
+            "floor": 0.47275,
+            "scored": 112,
+            "degraded": 100,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 500.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.47275,
+            "scored": 112,
+            "degraded": 100,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 500.0
+            }
+          }
+        },
+        "20140221": {
+          "original": {
+            "floor": 0.47275,
+            "scored": 95,
+            "degraded": 89,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 220.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.47275,
+            "scored": 95,
+            "degraded": 89,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 220.0
+            }
+          }
+        },
+        "20140224": {
+          "original": {
+            "floor": 0.47275,
+            "scored": 81,
+            "degraded": 37,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 130.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.47275,
+            "scored": 81,
+            "degraded": 37,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 130.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 4,
+        "affected": 4,
+        "recovered": 4,
+        "censored": 0,
+        "median_recovered_s": 175.0,
+        "follow_up_s": 890.0,
+        "scored": 389,
+        "degraded": 238,
+        "corrected_normal": 0,
+        "missed": 0
+      },
+      "nonnegative": {
+        "files": 4,
+        "affected": 4,
+        "recovered": 4,
+        "censored": 0,
+        "median_recovered_s": 175.0,
+        "follow_up_s": 890.0,
+        "scored": 389,
+        "degraded": 238,
+        "corrected_normal": 0,
+        "missed": 0
+      }
+    },
+    "T-CO": {
+      "files": {
+        "20130823": {
+          "original": {
+            "floor": -62.553896,
+            "scored": 109,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 109,
+            "degraded": 20,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20130903": {
+          "original": {
+            "floor": -62.553896,
+            "scored": 94,
+            "degraded": 0,
+            "corrected_normal": 5,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 94,
+            "degraded": 24,
+            "corrected_normal": 5,
+            "missed": 1,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          }
+        },
+        "20130905": {
+          "original": {
+            "floor": -62.553896,
+            "scored": 91,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 91,
+            "degraded": 19,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 20.0
+            }
+          }
+        },
+        "20130909": {
+          "original": {
+            "floor": -62.553896,
+            "scored": 123,
+            "degraded": 0,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": null
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 123,
+            "degraded": 91,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 100.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 4,
+        "affected": 0,
+        "recovered": 0,
+        "censored": 0,
+        "median_recovered_s": null,
+        "follow_up_s": 0,
+        "scored": 417,
+        "degraded": 0,
+        "corrected_normal": 5,
+        "missed": 0
+      },
+      "nonnegative": {
+        "files": 4,
+        "affected": 4,
+        "recovered": 4,
+        "censored": 0,
+        "median_recovered_s": 35.0,
+        "follow_up_s": 190.0,
+        "scored": 417,
+        "degraded": 154,
+        "corrected_normal": 5,
+        "missed": 1
+      }
+    },
+    "T-RT": {
+      "files": {
+        "20130830": {
+          "original": {
+            "floor": -0.00564,
+            "scored": 91,
+            "degraded": 49,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 91,
+            "degraded": 58,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 110.0
+            }
+          }
+        },
+        "20130904": {
+          "original": {
+            "floor": -0.00564,
+            "scored": 79,
+            "degraded": 52,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 160.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 79,
+            "degraded": 75,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": false,
+              "seconds": 783.7
+            }
+          }
+        },
+        "20130906": {
+          "original": {
+            "floor": -0.00564,
+            "scored": 106,
+            "degraded": 17,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 106,
+            "degraded": 19,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 1000,
+              "recovered": true,
+              "seconds": 50.0
+            }
+          }
+        },
+        "20130910": {
+          "original": {
+            "floor": -0.00564,
+            "scored": 100,
+            "degraded": 24,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          },
+          "nonnegative": {
+            "floor": 0.0,
+            "scored": 100,
+            "degraded": 30,
+            "corrected_normal": 0,
+            "missed": 0,
+            "first_loss": {
+              "loss_at": 500,
+              "recovered": true,
+              "seconds": 60.0
+            }
+          }
+        }
+      },
+      "original": {
+        "files": 4,
+        "affected": 4,
+        "recovered": 4,
+        "censored": 0,
+        "median_recovered_s": 60.0,
+        "follow_up_s": 330.0,
+        "scored": 376,
+        "degraded": 142,
+        "corrected_normal": 0,
+        "missed": 0
+      },
+      "nonnegative": {
+        "files": 4,
+        "affected": 4,
+        "recovered": 3,
+        "censored": 1,
+        "median_recovered_s": 60.0,
+        "follow_up_s": 1003.7,
+        "scored": 376,
+        "degraded": 182,
+        "corrected_normal": 0,
+        "missed": 0
+      }
+    }
+  },
+  "original": {
+    "files": 97,
+    "affected": 86,
+    "recovered": 85,
+    "censored": 1,
+    "median_recovered_s": 60.0,
+    "follow_up_s": 7647.9400000000005,
+    "scored": 13882,
+    "degraded": 3286,
+    "corrected_normal": 562,
+    "missed": 118
+  },
+  "nonnegative": {
+    "files": 97,
+    "affected": 97,
+    "recovered": 91,
+    "censored": 6,
+    "median_recovered_s": 60.0,
+    "follow_up_s": 13636.44,
+    "scored": 13882,
+    "degraded": 4826,
+    "corrected_normal": 562,
+    "missed": 141
+  }
+}

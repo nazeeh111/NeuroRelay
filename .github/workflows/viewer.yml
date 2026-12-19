@@ -32,7 +32,12 @@ jobs:
       - name: Exercise the standalone viewer on an isolated test site
         run: |
           set -o pipefail
-          python checks/viewer.py replay.html 2>&1 | tee "$RUNNER_TEMP/viewer.log" || {
+          pages=(replay.html)
+          if [ "${{ inputs.rehearsal }}" = "false" ]; then
+            pages+=(startup.html reaching.html packets.html)
+            if test -f transfer.html; then pages+=(transfer.html); fi
+          fi
+          python checks/viewer.py "${pages[@]}" 2>&1 | tee "$RUNNER_TEMP/viewer.log" || {
             echo "::error::$(tail -c 1150 "$RUNNER_TEMP/viewer.log" | tr '\n' ' ')"
             exit 1
           }
@@ -69,7 +74,7 @@ jobs:
           git fetch --depth 1 origin refs/heads/evidence
           git merge --ff-only FETCH_HEAD
           mkdir "$GITHUB_RUN_ID"
-          for f in view-1440.png view-768.png view-390.png compare.png ledger.png; do
+          for f in view-1440.png view-768.png view-390.png compare.png ledger.png startup-1440.png startup-390.png reaching-1440.png reaching-390.png transfer-1440.png transfer-390.png packets-1440.png packets-390.png; do
             if test -f "../screens/$f" && test ! -L "../screens/$f"; then
               cp "../screens/$f" "$GITHUB_RUN_ID/$f"
             fi
