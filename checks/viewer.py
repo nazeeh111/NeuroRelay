@@ -152,8 +152,14 @@ def additional(browser, url, folder, kind):
     files = 0
     for button in buttons:
         button.click()
-        for i in range(page.locator("#recording option").count()):
-            page.locator("#recording").select_option(index=i)
+        options = page.locator("#recording option").count()
+        assert options > 0
+        for i in range(options):
+            if options == 1:
+                expect(page.locator("#recording")).to_be_disabled()
+                assert page.locator("#recording").input_value() in page.url
+            else:
+                page.locator("#recording").select_option(index=i)
             expect(page.locator("#policy")).to_have_value(arm)
             expect(page.locator("#decision h3")).to_be_visible()
             page.locator("#cursor").press("End")
