@@ -13,7 +13,7 @@ def notice(title, text):
 
 if __name__ == "__main__":
     stage = os.environ["STAGE"]
-    if stage in ("native", "pilot", "within", "tune", "audit"):
+    if stage in ("native", "pilot", "within", "tune", "audit", "smoke"):
         payload = Path(f"runs/{stage}.json").read_bytes()
         doc = json.loads(payload)
         notice(f"{stage} sha256", hashlib.sha256(payload).hexdigest())

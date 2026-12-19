@@ -6,7 +6,7 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, tune, audit]
+        options: [pilot, native, within, tune, audit, smoke]
         required: true
 permissions:
   contents: read
