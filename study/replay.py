@@ -67,12 +67,15 @@ def sse_ratio(y, p, mask):
 class PaidLabels:
     """The only route for online feedback. An unpaid query fails closed."""
 
-    def __init__(self, run, occupancy, present, enabled):
+    def __init__(self, run, occupancy, present, enabled, quota=None):
         self.run = run
         self.occupancy = occupancy
         self.present = present
         self.eligible = np.ones(len(present), bool)
         self.enabled = enabled
+        if quota is not None and quota != (50, 25):
+            raise ValueError("unrecognized release quota")
+        self.quota = quota
         self.now = 0
         self.last = 0
         self.count = 0
@@ -98,6 +101,13 @@ class PaidLabels:
             )
         else:
             rows = np.array([], dtype=int)
+        if self.quota is not None:
+            if len(self.calls) >= len(self.quota):
+                raise ValueError("the capped experiment has one reservation")
+            count = self.quota[len(self.calls)]
+            if len(rows) > count:
+                # Determine positions at the end of the paid half. No y access yet.
+                rows = rows[np.linspace(0, len(rows) - 1, count, dtype=int)]
         self.count += len(rows)
         self.calls.append(
             dict(start=start, stop=stop, released=self.now, count=len(rows))
@@ -154,6 +164,7 @@ def play(
     name=None,
     timer=perf_counter_ns,
     packet_guard=None,
+    quota=None,
 ):
     x, present, origin = deliver(r, fault)
     n = len(x)
@@ -168,7 +179,7 @@ def play(
     arrival = np.rint((r.clock - r.clock[0]) * 1e9).astype(np.int64).tolist()
     completion = 0
     ready = 0
-    gate = PaidLabels(r, paid, present, labels)
+    gate = PaidLabels(r, paid, present, labels, quota=quota)
     boundaries = set(r.breaks())
     events = []
     candidate = None

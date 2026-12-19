@@ -60,3 +60,53 @@ def test_m2_bin_end_alignment():
     audit_row(out.stats)
     with pytest.raises(ValueError):
         deliver(replace(r, dataset="m1a"), "endpoint")
+
+
+def test_prospective_label_quota_and_scheduled_delay():
+    model, r = simulation()
+    n = 3200
+    r = replace(
+        r,
+        x=np.resize(r.x, (n, 8)),
+        y=np.resize(r.y, (n, 2)),
+        mask=np.ones(n, bool),
+        clock=np.arange(n) * 0.02,
+        starts=np.zeros(n, bool),
+    )
+    out = play(r, Controller(model, "delayed"), quota=(50, 25))
+    stat = out.stats
+    audit_row(stat)
+    assert stat["releases"] == [
+        {"start": 1500, "stop": 1950, "released": 2000, "count": 50},
+        {"start": 2000, "stop": 2450, "released": 2500, "count": 25},
+    ]
+    assert stat["labels"] == 75 and stat["calibration_s"] == stat["occupied_s"] == 20
+    assert stat["ledger"][0]["start"] == 1500
+    sparse = replace(r, mask=np.arange(n) % 120 == 0)
+    failed = play(sparse, Controller(model, "delayed"), quota=(50, 25))
+    assert failed.stats["ledger"][0]["status"] == "insufficient_fit"
+    assert failed.stats["calibration_s"] == 20
+    assert 0 < failed.stats["labels"] < 25
+
+
+def test_quota_does_not_inspect_unselected_target_values():
+    from study.replay import PaidLabels
+
+    _, r = simulation()
+
+    class IndexAudit:
+        def __getitem__(self, rows):
+            self.looked_up = rows.tolist()
+            return np.ones((len(rows), 2))
+
+    target = IndexAudit()
+    available = np.ones(len(r.mask), bool)
+    provider = PaidLabels(
+        replace(r, y=target, mask=available), available, available, True, quota=(50, 25)
+    )
+    provider.now = 500
+    ids, _ = provider(0, 450)
+    assert len(target.looked_up) == 50 and target.looked_up == ids.tolist()
+    assert target.looked_up[0] == 0 and target.looked_up[-1] == 449
+    with pytest.raises(RuntimeError):
+        provider(0, 450)

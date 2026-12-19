@@ -22,6 +22,7 @@ if __name__ == "__main__":
         "audit",
         "smoke",
         "recheck",
+        "change",
         "probe",
         "inventory",
         "clocks",

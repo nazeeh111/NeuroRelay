@@ -44,7 +44,7 @@ def training_rows(runs):
     return [r.rows(a, b) for r in runs for a, b in r.segments()]
 
 
-def limits(first):
+def limits(first, *, audit=None):
     if first.dataset == "m1a":
         return Limits()
     if len(first.breaks()):
@@ -57,6 +57,7 @@ def limits(first):
     c = model.channels
     diagnostics = []
     scores = []
+    variances = []
     w = 500
     for i in range(0, len(x) - w + 1, w):
         u = z[i : i + w, :c]
@@ -72,9 +73,28 @@ def limits(first):
         if v.sum() >= 50:
             sst = np.square(t - t.mean(0)).sum()
             if sst > 0:
+                variances.append(float(sst / t.size))
                 scores.append(1 - np.square(p[i : i + w][v] - t).sum() / sst)
     if len(scores) < 5:
         raise ValueError("insufficient first-date pilot exposure")
+    if audit is not None:
+        audit.update(
+            windows=len(diagnostics),
+            scored=len(scores),
+            near_constant=sum(v < 1e-6 for v in variances),
+            variance_percentiles=[
+                float(q) for q in np.percentile(variances, [0, 10, 50, 90, 100])
+            ],
+            r2_percentiles=[
+                float(q) for q in np.percentile(scores, [0, 10, 50, 90, 100])
+            ],
+            stable_windows=sum(v >= 1e-6 for v in variances),
+            floor_excluding_near_constant=float(
+                np.percentile([s for s, v in zip(scores, variances) if v >= 1e-6], 10)
+            )
+            if any(v >= 1e-6 for v in variances)
+            else None,
+        )
     return Limits(
         *[round(float(v), 6) for v in np.percentile(diagnostics, 95, axis=0)],
         round(float(np.percentile(scores, 10)), 6),

@@ -1,19 +1,20 @@
-"""Replay real consecutive recording changes from the distributed checkpoints.
+"""Verify recorded session transitions in an independent, fresh checkout.
 
-Use only tiny late M1 files and the last three M2 runs. Never refit. Report
-the observed task ledger and check quality against the benchmark receipts.
+Use --change for the three late M2 runs and --all for every checkpoint
+family including the seven cursor series. No refitting or test-time search.
 """
 
+import argparse
+import gzip
 import json
 from pathlib import Path
 
 import numpy as np
-import torch
 
 from neurorelay import open_session
 
-from .analyze import SOURCES
-from .evidence import verify
+from .analyze import SOURCES, audit_row, require
+from .evidence import digest, read, verify
 from .partition import prepare, split
 from .recordings import check_runs
 from .replay import play
@@ -26,28 +27,99 @@ CHECKS = (
     ("mlp", "relay", "mlp_relay"),
     ("kalman", None, "kalman"),
     ("spint", None, "spint"),
+    ("startup", "running", "startup_running"),
+    ("startup", "no_request", "startup_no_request"),
+    ("startup", "relay", "startup_relay"),
 )
 
 
-def replay_cohort(dataset, folder):
-    report = verify(folder)["report"]
-    m = report["model"]
-    _, test = split(dataset)
-    n = 3 if dataset == "m2" else 2
-    keys = [(i + 1, asset) for i, asset in enumerate(test)][-n:]
+def comparison(root):
+    receipt = read(root / "receipt.json")
+    data = gzip.decompress((root / "report.json.gz").read_bytes())
+    require(digest(data) == receipt["files"]["report.json"], "mismatched follow-up")
+    return json.loads(data)
+
+
+def ledger(items):
+    return [
+        {
+            name: row[name]
+            for name in (
+                "status",
+                "start",
+                "stop",
+                "observed",
+                "fit_labels",
+                "audit_labels",
+            )
+        }
+        for row in items
+    ]
+
+
+def verify_record(stats, baseline):
+    audit_row(stats)
+    np.testing.assert_allclose(
+        stats["offline_r2"], baseline["offline_r2"], atol=2e-5, rtol=0
+    )
+    for key in (
+        "run",
+        "policy",
+        "requests",
+        "calibration_s",
+        "occupied_s",
+        "unfilled_s",
+        "labels",
+        "abstentions",
+        "releases",
+    ):
+        require(
+            stats[key] == baseline[key],
+            f"{stats['cohort']}/{stats['policy']} {key} did not reproduce",
+        )
+    require(
+        ledger(stats["ledger"]) == ledger(baseline["ledger"]),
+        "calibration decision changed",
+    )
+    observed_charge = sum(a["charged_s"] for a in stats["ledger"])
+    require(
+        np.isclose(observed_charge, stats["occupied_s"] + stats["unfilled_s"]),
+        "unpriced replay time",
+    )
+
+
+def replay_cohort(dataset, folder, secondary, *, external=False, quick=False):
+    report = verify(folder, stage="reaching" if external else "study")["report"]
+    if external:
+        from .reaching import groups, load_reaching
+
+        test = groups()[dataset][2:]
+        n = 1
+    else:
+        _, test = split(dataset)
+        n = 3 if dataset == "m2" else 2
+    keys = list(enumerate(test, 1))[-n:]
     metadata = {r["run"]: r for r in report["test"]}
     expected = {
-        (r["run"], r["policy"]): r for r in report["results"] if r["fault"] == "natural"
+        (r["run"], r["policy"]): r
+        for r in report["results"] + secondary[dataset]
+        if r["fault"] == "natural"
     }
     observed = []
     records = []
     for i, asset in keys:
-        run = prepare(dataset, asset)
-        assert run.audit() == metadata[run.key]
+        if external:
+            run, source = load_reaching(asset)
+            require(source == report["source_audit"][run.key], "electrode map changed")
+        else:
+            run = prepare(dataset, asset)
+        require(run.audit() == metadata[run.key], "changed recording")
         observed.append(run)
         check_runs(observed)
-        assert m["dates"][-1][:8] < run.key[:8]
+        require(report["model"]["dates"][-1][:8] < run.key[:8], "training overlap")
         for decoder, policy, tag in CHECKS:
+            if quick and tag not in ("relay", "fixed", "startup_no_request"):
+                continue
             engine = open_session(
                 folder,
                 decoder=decoder,
@@ -56,46 +128,9 @@ def replay_cohort(dataset, folder):
                 cohort=dataset,
                 channel_key=run.channel_key,
             )
-            if engine.t != 0:
-                raise ValueError("carried temporal state into new recording")
+            require(engine.t == 0, "carried state into a new file")
             stats = play(run, engine, name=tag).stats
-            baseline = expected[(run.key, tag)]
-            # Online latency is remeasured. Compare pre-deadline numerical outputs.
-            np.testing.assert_allclose(
-                stats["offline_r2"], baseline["offline_r2"], atol=2e-5, rtol=0
-            )
-            for key in (
-                "requests",
-                "calibration_s",
-                "occupied_s",
-                "unfilled_s",
-                "labels",
-                "abstentions",
-            ):
-                if stats[key] != baseline[key]:
-                    raise AssertionError(f"{dataset}/{tag} {key} did not reproduce")
-
-            def log(rows):
-                return [
-                    {
-                        k: a[k]
-                        for k in (
-                            "status",
-                            "start",
-                            "stop",
-                            "observed",
-                            "fit_labels",
-                            "audit_labels",
-                        )
-                    }
-                    for a in rows
-                ]
-
-            assert log(stats["ledger"]) == log(baseline["ledger"])
-            observed_charge = sum(a["charged_s"] for a in stats["ledger"])
-            assert np.isclose(
-                observed_charge, stats["occupied_s"] + stats["unfilled_s"]
-            )
+            verify_record(stats, expected[run.key, tag])
             records.append(
                 {
                     k: stats[k]
@@ -112,25 +147,84 @@ def replay_cohort(dataset, folder):
                         "deadline_misses",
                     )
                 }
-                | {"ledger": log(stats["ledger"])}
+                | {"ledger": ledger(stats["ledger"])}
             )
     return dict(cohort=dataset, dates=[r.key for r in observed], results=records)
 
 
-def main():
-    torch.set_num_threads(1)
-    with torch.inference_mode():
-        checks = [replay_cohort(name, Path("results") / name) for name in SOURCES]
-    result = {"checks": checks, "tolerance": 0.00002}
-    Path("runs").mkdir(exist_ok=True)
-    Path("runs/recheck.json").write_text(
-        json.dumps(result, indent=2, allow_nan=False) + "\n"
+def run_checks(root, quick, extended):
+    primary = comparison(root / "paired")
+    checks = [
+        replay_cohort(name, root / name, primary, quick=quick)
+        for name in (("m2",) if quick else SOURCES)
+    ]
+    rows = [
+        r
+        for c in checks
+        if c["cohort"] == "m2"
+        for r in c["results"]
+        if r["policy"] == "relay"
+    ]
+    require(
+        [r["run"] for r in rows] == ["20201119Run1", "20201124Run1", "20201124Run2"],
+        "unexpected transition",
     )
-    for cohort in checks:
+    fields = ("calibration_s", "occupied_s", "unfilled_s", "labels", "requests")
+    brief = {k: round(sum(r[k] for r in rows), 6) for k in fields}
+    require(list(brief.values()) == [60.0, 51.28, 8.72, 1800, 3], "incorrect M2 bill")
+    result = dict(checks=checks, tolerance=0.00002, m2_controller=brief)
+    if extended:
+        from .probe import groups
+
+        tests = comparison(root / "transfer")
+        cursor = {}
+        for name in sorted(groups()):
+            verified = replay_cohort(
+                name, root / "reaching" / name, tests, external=True
+            )
+            cursor[name] = dict(
+                date=verified["dates"][0],
+                compared=len(verified["results"]),
+                controller=next(
+                    r for r in verified["results"] if r["policy"] == "relay"
+                ),
+            )
+        result["cursor"] = cursor
+    result["verified"] = sum(len(x["results"]) for x in checks) + sum(
+        v["compared"] for v in result.get("cursor", {}).values()
+    )
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser()
+    flags = p.add_mutually_exclusive_group()
+    flags.add_argument(
+        "--change", action="store_true", help="fast M2 cross-date test, no SPINT needed"
+    )
+    flags.add_argument(
+        "--all", action="store_true", help="include all cursor checkpoint families"
+    )
+    args = p.parse_args()
+    root = Path("results")
+    if args.change:
+        result = run_checks(root, True, False)
+    else:
+        import torch
+
+        torch.set_num_threads(1)
+        with torch.inference_mode():
+            result = run_checks(root, False, args.all)
+    target = Path("runs") / ("change.json" if args.change else "recheck.json")
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    for cohort in result["checks"]:
         print(cohort["cohort"], cohort["dates"])
         for row in cohort["results"]:
             if row["policy"] == "relay":
                 print(row)
+    print("M2 reservation accounting", result["m2_controller"])
+    print(result["verified"], "checkpoint replays verified")
 
 
 if __name__ == "__main__":

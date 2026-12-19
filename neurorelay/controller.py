@@ -52,7 +52,7 @@ class Controller:
     """
 
     def __init__(self, model, policy="relay", *, limits=Limits(), ordinal=1):
-        if policy not in POLICIES or ordinal < 1:
+        if policy not in (*POLICIES, "delayed") or ordinal < 1:
             raise ValueError("unknown policy or invalid recording ordinal")
         self.model = model
         self.fallback = model.intercept
@@ -120,6 +120,8 @@ class Controller:
         if self.policy == "periodic" and self.t >= self.next_due:
             self.next_due = (self.t // 15000 + 1) * 15000
             return "five minute schedule"
+        if self.policy == "delayed" and not self.requests and self.t >= 1500:
+            return "30 second schedule"
         if self.requests or not ok:
             return None
         if self.policy == "threshold" and _peak(raw) > 1:
