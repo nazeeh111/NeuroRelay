@@ -1,0 +1,20 @@
+"""Make small aggregate summaries readable from the GitHub check itself."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+
+
+def notice(title, text):
+    safe = str(text).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print(f"::notice title={title}::{safe}", flush=True)
+
+
+if __name__ == "__main__":
+    stage = os.environ["STAGE"]
+    if stage in ("native", "pilot"):
+        payload = Path(f"runs/{stage}.json").read_bytes()
+        doc = json.loads(payload)
+        notice(f"{stage} sha256", hashlib.sha256(payload).hexdigest())
+        notice(f"{stage} summary", json.dumps(doc, separators=(",", ":")))
