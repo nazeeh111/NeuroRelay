@@ -122,6 +122,7 @@ class Outcome:
     pred: np.ndarray
     service: np.ndarray
     valid: np.ndarray
+    offline: np.ndarray | None = None
 
 
 def recovery(rows, start, floor, n):
@@ -165,6 +166,7 @@ def play(
     timer=perf_counter_ns,
     packet_guard=None,
     quota=None,
+    keep_offline=False,
 ):
     x, present, origin = deliver(r, fault)
     n = len(x)
@@ -223,6 +225,8 @@ def play(
                     commits.append((result.event, engine.mapping, engine.active))
             if result.event["action"] == "accept" and candidate is not None:
                 commits.append((result.event, candidate, engine.active))
+            if result.event.get("startup_boundary"):
+                previous = engine.startup_rule
             events.append((result.event, previous, engine.active))
             previous = engine.active
     engine.close()
@@ -452,7 +456,9 @@ def play(
         )
         if sum(a["repaired_values"] for a in rows) != packet_guard.channels:
             raise ValueError("packet counters crossed a recording boundary")
-    return Outcome(stats, rows, scored, service, valid)
+    return Outcome(
+        stats, rows, scored, service, valid, predictions if keep_offline else None
+    )
 
 
 def common(run, outcomes):

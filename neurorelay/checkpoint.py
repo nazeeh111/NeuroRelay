@@ -25,6 +25,7 @@ def open_session(
     *,
     decoder="ridge",
     policy=None,
+    handoff=None,
     ordinal=1,
     cohort=None,
     channel_key=None,
@@ -35,6 +36,10 @@ def open_session(
     Use a trusted copy of the repository or its evidence branch. Compare the
     cohort and ordered-channel digest with the source when they are known.
     """
+    if handoff is not None and (
+        decoder != "startup" or policy not in (None, "no_request")
+    ):
+        raise ValueError("handoff requires startup without requests")
     root = Path(directory)
     receipt = json.loads((root / "receipt.json").read_text())
     meta = json.loads(_member(root, receipt, "decoder.json").read_text())
@@ -49,6 +54,10 @@ def open_session(
     if decoder in ("mlp", "startup"):
         with np.load(_member(root, receipt, "mlp.npz"), allow_pickle=False) as arrays:
             head = Nonlinear(**dict(arrays))
+        if handoff is not None:
+            from .handoff import HandoffMLP
+
+            return HandoffMLP(model, head, handoff, limits=limits)
         if decoder == "startup":
             return StartupMLP(
                 model, head, policy or "running", limits=limits, ordinal=ordinal
