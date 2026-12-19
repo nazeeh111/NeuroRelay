@@ -16,9 +16,9 @@ EPOCHS = 2
 BATCH = 64
 
 
-def seed():
-    random.seed(SEED)
-    torch.manual_seed(SEED)
+def seed(value=SEED):
+    random.seed(value)
+    torch.manual_seed(value)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
 
@@ -30,8 +30,8 @@ def contexts(x):
     return np.concatenate((np.zeros((1, 5, 100, nc), np.float32), blocks))
 
 
-def train(runs, base, kind):
-    seed()
+def train(runs, base, kind, *, seed_value=SEED):
+    seed(seed_value)
     assert kind in ("spint", "mlp")
     out = base.intercept.size
     y_train = np.concatenate([y[mask] for _, y, mask in runs])
@@ -57,7 +57,7 @@ def train(runs, base, kind):
     optimizer = torch.optim.AdamW(
         net.parameters(), lr=0.002 if kind == "mlp" else 0.0006, weight_decay=0.001
     )
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed_value)
     prepared = []
     for x, y, mask in runs:
         ids = np.flatnonzero(mask)
