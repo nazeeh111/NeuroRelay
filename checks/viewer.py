@@ -90,6 +90,8 @@ def additional(browser, url, folder, kind):
     reaching = kind in ("reaching", "transfer")
     arm = {
         "timing": "startup_delayed",
+        "handoff": "hold",
+        "feedback": "cap_relay",
         "reaching": "mlp_startup",
         "transfer": "startup_no_request",
         "startup": "startup_running",
@@ -107,7 +109,7 @@ def additional(browser, url, folder, kind):
     page.goto(url)
     expect(page.get_by_role("heading", name="Window log")).to_be_visible(timeout=30000)
     context.set_offline(True)
-    if reaching or kind == "timing":
+    if reaching or kind in ("timing", "feedback"):
         expect(page.locator("#fault")).to_be_hidden()
     else:
         for fault in ("timing", "burst", "loss", "swap", "natural"):
@@ -125,9 +127,15 @@ def additional(browser, url, folder, kind):
     page.get_by_role("button", name="Compare policies").click()
     assert (
         page.locator("#compare tbody tr").count()
-        == {"packets": 2, "startup": 8, "transfer": 11, "reaching": 26, "timing": 8}[
-            kind
-        ]
+        == {
+            "packets": 2,
+            "startup": 8,
+            "transfer": 11,
+            "reaching": 26,
+            "timing": 8,
+            "handoff": 3,
+            "feedback": 7,
+        }[kind]
     )
     page.locator(f"#compare [data-open={arm}]").click()
     page.get_by_role("button", name="Sources and method").click()
@@ -148,7 +156,28 @@ def additional(browser, url, folder, kind):
         page.locator("#toggleFloor").click()
         page.set_viewport_size({"width": 1440, "height": 900})
         page.locator('[data-cohort="C-CO"]').click()
-    if kind == "packets":
+    if kind == "feedback":
+        assert "clipped transformation" in method
+        assert "50 fit" in page.locator("#finding").inner_text()
+        page.locator("#policy").select_option("cap_fixed")
+        page.get_by_role("button", name="Calibration ledger").click()
+        assert page.locator("#ledger tbody tr").count() == 1
+        page.get_by_role("button", name="Session replay").click()
+        page.locator("#policy").select_option("no_request")
+        page.get_by_role("button", name="Calibration ledger").click()
+        assert "No paid interval" in page.locator("#ledger").inner_text()
+        page.get_by_role("button", name="Session replay").click()
+    elif kind == "handoff":
+        assert "last startup" in method
+        page.locator("#cursor").press("Home")
+        assert "Hold" in page.locator("#decision").inner_text()
+        page.locator('[data-cohort="m2"]').click()
+        page.locator("#fault").select_option("endpoint")
+        for mode in ("switch", "continue", "hold"):
+            page.locator("#policy").select_option(mode)
+            assert "Ridge" not in page.locator("#policy").inner_text()
+            assert "undefined" not in page.locator("#trace").inner_text()
+    elif kind == "packets":
         page.locator('[data-cohort="m2"]').click()
         page.locator("#fault").select_option("endpoint")
         page.locator("#policy").select_option("startup_fixed")
@@ -164,11 +193,13 @@ def additional(browser, url, folder, kind):
     page.get_by_role("button", name="Calibration ledger").click()
     assert "20 s" in page.locator("#ledger").inner_text()
     page.get_by_role("button", name="Session replay").click()
-    if kind == "packets":
+    if kind in ("packets", "handoff"):
         page.locator("#fault").select_option("natural")
     page.locator("#policy").select_option(arm)
     buttons = page.locator("#animals button").all()
-    assert len(buttons) == (7 if reaching else 10 if kind == "timing" else 3)
+    assert len(buttons) == (
+        7 if reaching else 10 if kind in ("timing", "handoff", "feedback") else 3
+    )
     files = 0
     for button in buttons:
         button.click()
@@ -188,7 +219,9 @@ def additional(browser, url, folder, kind):
             )
             assert "undefined" not in page.locator("#trace").inner_text()
             files += 1
-    assert files == (97 if reaching else 117 if kind == "timing" else 20)
+    assert files == (
+        97 if reaching else 117 if kind in ("timing", "handoff", "feedback") else 20
+    )
     with page.expect_download() as download:
         page.get_by_role("button", name="Export trace").click()
     trace = json.loads(Path(download.value.path()).read_text())

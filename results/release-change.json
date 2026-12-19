@@ -1,0 +1,309 @@
+{
+  "checks": [
+    {
+      "cohort": "m2",
+      "dates": [
+        "20201119Run1",
+        "20201124Run1",
+        "20201124Run2"
+      ],
+      "results": [
+        {
+          "run": "20201119Run1",
+          "policy": "relay",
+          "offline_r2": 0.17859697783888273,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 20.0,
+          "unfilled_s": 0.0,
+          "labels": 900,
+          "downtime_s": 20.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "reverted",
+              "start": 1500,
+              "stop": 2500,
+              "observed": 1000,
+              "fit_labels": 450,
+              "audit_labels": 450
+            }
+          ]
+        },
+        {
+          "run": "20201119Run1",
+          "policy": "fixed",
+          "offline_r2": 0.19536513391614707,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 20.0,
+          "unfilled_s": 0.0,
+          "labels": 900,
+          "downtime_s": 20.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "accepted",
+              "start": 0,
+              "stop": 1000,
+              "observed": 1000,
+              "fit_labels": 450,
+              "audit_labels": 450
+            }
+          ]
+        },
+        {
+          "run": "20201119Run1",
+          "policy": "startup_no_request",
+          "offline_r2": 0.23246728013915396,
+          "requests": 0,
+          "calibration_s": 0.0,
+          "occupied_s": 0.0,
+          "unfilled_s": 0.0,
+          "labels": 0,
+          "downtime_s": 0.0,
+          "deadline_misses": 0,
+          "ledger": []
+        },
+        {
+          "run": "20201119Run1",
+          "policy": "clipped_no_request",
+          "offline_r2": 0.2390438248491249,
+          "requests": 0,
+          "calibration_s": 0.0,
+          "occupied_s": 0.0,
+          "unfilled_s": 0.0,
+          "labels": 0,
+          "downtime_s": 0.0,
+          "deadline_misses": 0,
+          "ledger": []
+        },
+        {
+          "run": "20201119Run1",
+          "policy": "clipped_relay",
+          "offline_r2": 0.2438638937596047,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 20.0,
+          "unfilled_s": 0.0,
+          "labels": 900,
+          "downtime_s": 20.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "accepted",
+              "start": 1500,
+              "stop": 2500,
+              "observed": 1000,
+              "fit_labels": 450,
+              "audit_labels": 450
+            }
+          ]
+        },
+        {
+          "run": "20201124Run1",
+          "policy": "relay",
+          "offline_r2": 0.17951582360597684,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 14.280000000000001,
+          "unfilled_s": 5.72,
+          "labels": 450,
+          "downtime_s": 14.280000000000001,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "truncated",
+              "start": 1500,
+              "stop": 2500,
+              "observed": 714,
+              "fit_labels": 450,
+              "audit_labels": 0
+            }
+          ]
+        },
+        {
+          "run": "20201124Run1",
+          "policy": "fixed",
+          "offline_r2": 0.16402352308121648,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 20.0,
+          "unfilled_s": 0.0,
+          "labels": 900,
+          "downtime_s": 20.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "reverted",
+              "start": 0,
+              "stop": 1000,
+              "observed": 1000,
+              "fit_labels": 450,
+              "audit_labels": 450
+            }
+          ]
+        },
+        {
+          "run": "20201124Run1",
+          "policy": "startup_no_request",
+          "offline_r2": 0.19410781843340497,
+          "requests": 0,
+          "calibration_s": 0.0,
+          "occupied_s": 0.0,
+          "unfilled_s": 0.0,
+          "labels": 0,
+          "downtime_s": 0.0,
+          "deadline_misses": 0,
+          "ledger": []
+        },
+        {
+          "run": "20201124Run1",
+          "policy": "clipped_no_request",
+          "offline_r2": 0.200527427604263,
+          "requests": 0,
+          "calibration_s": 0.0,
+          "occupied_s": 0.0,
+          "unfilled_s": 0.0,
+          "labels": 0,
+          "downtime_s": 0.0,
+          "deadline_misses": 0,
+          "ledger": []
+        },
+        {
+          "run": "20201124Run1",
+          "policy": "clipped_relay",
+          "offline_r2": 0.20331971194904164,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 14.280000000000001,
+          "unfilled_s": 5.72,
+          "labels": 450,
+          "downtime_s": 14.280000000000001,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "truncated",
+              "start": 1500,
+              "stop": 2500,
+              "observed": 714,
+              "fit_labels": 450,
+              "audit_labels": 0
+            }
+          ]
+        },
+        {
+          "run": "20201124Run2",
+          "policy": "relay",
+          "offline_r2": 0.09341022938111998,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 17.0,
+          "unfilled_s": 3.0,
+          "labels": 450,
+          "downtime_s": 17.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "truncated",
+              "start": 1500,
+              "stop": 2500,
+              "observed": 850,
+              "fit_labels": 450,
+              "audit_labels": 0
+            }
+          ]
+        },
+        {
+          "run": "20201124Run2",
+          "policy": "fixed",
+          "offline_r2": 0.12302247926240661,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 20.0,
+          "unfilled_s": 0.0,
+          "labels": 900,
+          "downtime_s": 20.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "accepted",
+              "start": 0,
+              "stop": 1000,
+              "observed": 1000,
+              "fit_labels": 450,
+              "audit_labels": 450
+            }
+          ]
+        },
+        {
+          "run": "20201124Run2",
+          "policy": "startup_no_request",
+          "offline_r2": 0.09543689369092068,
+          "requests": 0,
+          "calibration_s": 0.0,
+          "occupied_s": 0.0,
+          "unfilled_s": 0.0,
+          "labels": 0,
+          "downtime_s": 0.0,
+          "deadline_misses": 0,
+          "ledger": []
+        },
+        {
+          "run": "20201124Run2",
+          "policy": "clipped_no_request",
+          "offline_r2": 0.09441961198263549,
+          "requests": 0,
+          "calibration_s": 0.0,
+          "occupied_s": 0.0,
+          "unfilled_s": 0.0,
+          "labels": 0,
+          "downtime_s": 0.0,
+          "deadline_misses": 0,
+          "ledger": []
+        },
+        {
+          "run": "20201124Run2",
+          "policy": "clipped_relay",
+          "offline_r2": 0.09524606921770629,
+          "requests": 1,
+          "calibration_s": 20.0,
+          "occupied_s": 17.0,
+          "unfilled_s": 3.0,
+          "labels": 450,
+          "downtime_s": 17.0,
+          "deadline_misses": 0,
+          "ledger": [
+            {
+              "status": "truncated",
+              "start": 1500,
+              "stop": 2500,
+              "observed": 850,
+              "fit_labels": 450,
+              "audit_labels": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tolerance": 2e-05,
+  "m2_controller": {
+    "calibration_s": 60.0,
+    "occupied_s": 51.28,
+    "unfilled_s": 8.72,
+    "labels": 1800,
+    "requests": 3
+  },
+  "verified": 15,
+  "inventory": {
+    "comparisons": 15,
+    "calibration_s": 180.0,
+    "occupied_s": 162.56,
+    "unfilled_s": 17.44,
+    "labels": 6300,
+    "requests": 9,
+    "downtime_s": 162.56,
+    "deadline_misses": 0
+  }
+}

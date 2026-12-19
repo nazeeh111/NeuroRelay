@@ -68,7 +68,15 @@ def timing(root):
 
 
 def build(dirs, output, stage="study"):
-    if stage == "dose":
+    if stage == "feedback":
+        from .feedback_analysis import bundles
+
+        records = bundles(dirs[0])
+    elif stage == "handoff":
+        from .handoff_analysis import bundles
+
+        records = bundles(dirs[0])
+    elif stage == "dose":
         records = timing(dirs[0])
     elif stage == "paired":
         from .followup import bundles
@@ -143,6 +151,8 @@ if __name__ == "__main__":
     choice.add_argument("--transfer", action="store_true")
     choice.add_argument("--guard", action="store_true")
     choice.add_argument("--dose", action="store_true")
+    choice.add_argument("--handoff", action="store_true")
+    choice.add_argument("--feedback", action="store_true")
     args = parser.parse_args()
     if args.reaching:
         from .probe import groups
@@ -152,6 +162,10 @@ if __name__ == "__main__":
             args.output or Path("reaching.html"),
             "reaching",
         )
+    elif args.feedback:
+        build([args.input], args.output or Path("feedback.html"), "feedback")
+    elif args.handoff:
+        build([args.input], args.output or Path("handoff.html"), "handoff")
     elif args.dose:
         build([args.input], args.output or Path("timing.html"), "dose")
     elif args.transfer:

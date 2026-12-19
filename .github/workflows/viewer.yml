@@ -35,7 +35,7 @@ jobs:
           pages=(replay.html)
           if [ "${{ inputs.rehearsal }}" = "false" ]; then
             pages+=(startup.html reaching.html packets.html timing.html)
-            pages+=(transfer.html)
+            pages+=(transfer.html handoff.html feedback.html)
           fi
           python checks/viewer.py "${pages[@]}" 2>&1 | tee "$RUNNER_TEMP/viewer.log" || {
             echo "::error::$(tail -c 1150 "$RUNNER_TEMP/viewer.log" | tr '\n' ' ')"

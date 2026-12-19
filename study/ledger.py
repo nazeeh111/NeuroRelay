@@ -26,6 +26,8 @@ COUNT = dict(
     transfer=1067,
     dose=936,
     refit=120,
+    handoff=618,
+    feedback=819,
 )
 SUM_FIELDS = (
     "requests",
@@ -96,7 +98,15 @@ def inputs(root):
                 "startup" if row["family"] == "mlp" else "spint",
                 row,
             )
-    for stage in ("paired", "stress", "guard", "transfer", "dose"):
+    for stage in (
+        "paired",
+        "stress",
+        "guard",
+        "transfer",
+        "dose",
+        "handoff",
+        "feedback",
+    ):
         run, reports = records(root / stage)
         for name, table in reports.items():
             if stage == "dose":
@@ -109,9 +119,24 @@ def inputs(root):
                         stage,
                         run,
                         name,
-                        "startup" if row["family"] == "mlp" else row["family"],
+                        "clipped"
+                        if stage == "feedback"
+                        else "startup"
+                        if row["family"] == "mlp"
+                        else row["family"],
                         row,
                     )
+
+
+def harm_basis(stage, family, policy):
+    """These counterfactuals do not define one common pooled rate."""
+    if stage in ("handoff", "feedback"):
+        return "effective_startup"
+    if family == "startup" or policy == "mlp_startup":
+        return "static_startup_head"
+    if family == "spint":
+        return "previous_context"
+    return "previous_mapping"
 
 
 def flatten(stage, run, key, family, v):
@@ -126,6 +151,7 @@ def flatten(stage, run, key, family, v):
         date=v["run"][:8],
         model=family,
         policy=v["policy"],
+        harm_basis=harm_basis(stage, family, v["policy"]),
         condition=v["fault"],
     )
     z.update({k: v[k] for k in SUM_FIELDS})
@@ -282,6 +308,10 @@ def main(root):
     out = {
         "total": totals(all_rows),
         "stages": {stage: totals(rows) for stage, rows in stages.items()},
+        "by_harm_basis": {
+            basis: totals([v for v in all_rows if v["harm_basis"] == basis])
+            for basis in sorted({v["harm_basis"] for v in all_rows})
+        },
         "series": {},
     }
     require(out["total"]["recordings"] == 117, "missing recording")

@@ -66,7 +66,8 @@ def check(root, out):
             f = src / name
             if f.is_file():
                 shutil.copyfile(f, dst / name)
-    shutil.copyfile(root / "startup.json", out / "startup.json")
+    for name in ("startup.json", "transition.json", "identity.json"):
+        shutil.copyfile(root / name, out / name)
     (out / "coverage.json").write_text(json.dumps(inspect(out), indent=2) + "\n")
     command("evidence", "--results", out)
     command("analyze", "--input", out, "--output", out / "summary.json")
@@ -78,12 +79,16 @@ def check(root, out):
     command("guard_analysis", "--results", out)
     command("dose_analysis", "--results", out)
     command("refit_analysis", "--results", out)
+    command("handoff_analysis", "--results", out)
+    command("feedback_analysis", "--results", out)
+    command("replication", "--results", out)
     command("ledger", "--results", out)
     files = [
         "coverage.json",
         "summary.json",
         "reaching/sensitivity.json",
         "accounting.json",
+        "replication.json",
     ] + [f"{k}/summary.json" for k in COUNT if k != "study"]
     stable = {name: same(read(root / name), read(out / name), name) for name in files}
 

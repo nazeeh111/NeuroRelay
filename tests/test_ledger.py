@@ -82,3 +82,18 @@ def test_date_change_statement_totals_and_failure_statuses():
     result["checks"][0]["results"][0]["unfilled_s"] = 20
     with pytest.raises(ValueError, match="unreconciled"):
         statement(result)
+
+
+def test_distinct_first_boundary_comparators_are_tagged():
+    from study.ledger import harm_basis
+
+    assert harm_basis("handoff", "startup", "switch") == "effective_startup"
+    assert harm_basis("feedback", "clipped", "relay") == "effective_startup"
+    assert harm_basis("reaching", "mlp", "mlp_startup") == "static_startup_head"
+    assert harm_basis("refit", "startup", "mlp") == "static_startup_head"
+    assert harm_basis("guard", "startup", "no_guard") == "static_startup_head"
+    assert (
+        harm_basis("paired", "startup", "startup_no_request") == "static_startup_head"
+    )
+    assert harm_basis("study", "ridge", "relay") == "previous_mapping"
+    assert harm_basis("refit", "spint", "spint") == "previous_context"

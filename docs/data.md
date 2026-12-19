@@ -108,6 +108,13 @@ experiments quantify dependence on a label service.
 | Public Sans | [SIL Open Font License 1.1](../viewer/OFL.txt). Unmodified font in the viewer, with the notice embedded. Font digest `d75a7dc1a27eb9e336d5b33f55489d2ecb5621bf694d5c43b2415bce2ca830a8`. |
 | Scientific libraries and development dependencies | The [environment audit](../results/licenses.json) captures 14 direct distributions, versions, declarations and available license hashes. BSD-family declarations cover NumPy, SciPy, pandas, scikit-learn, h5py, PyNWB, HDMF, PyTorch and threadpoolctl. Hydra and pytest declare MIT. edit-distance declares Apache and tqdm lists MPL-2.0 and MIT. |
 
+The [transition audit](../results/transition.json) and
+[extended check](handoff-plan.md) use the same 117 later recordings and
+unchanged MLP weights. The scorer accesses recorded, permitted targets
+after prediction only. The alternative mappings run without feedback.
+For the transition audit, three cursor windows had zero permitted rows
+and one had 40. All four remain unscored under the 50-row rule.
+
 The [direct dependency audit](https://github.com/nazeeh111/NeuroRelay/actions/runs/50530005807)
 does not resolve all transitive, system or optional component terms. No
 third-party dependency binary is relicensed here. Keep downloaded records

@@ -35,10 +35,11 @@ alone cannot prove neuron identity.
 | Parameter | Meaning |
 | --- | --- |
 | `directory` | Folder containing the trusted receipt and model parameters |
-| `decoder` | `ridge` (default), `mlp`, `startup`, `kalman` or `spint` |
-| `policy` | Defaults to `relay` for ridge and `running` for the networks. Kalman and SPINT have no separate policy. |
+| `decoder` | `ridge` (default), `mlp`, `startup`, `clipped`, `kalman` or `spint` |
+| `policy` | Defaults to `relay` for ridge, `no_request` for `clipped`, and `running` for the other networks. Kalman and SPINT have no separate policy. |
 | `cohort` | Source key. Use `m1a`, `m1b`, `m2` or an archive key such as `C-CO`. Reject a mismatch. |
 | `channel_key` | SHA-256 of the input order as computed by the corresponding reader |
+| `handoff` | Optional `switch`, `hold` or `continue` for the startup MLP without requests. The default keeps the original event definitions. |
 | `ordinal` | One-based test file number for alternate-file schedules |
 | `spint_source` | Local checksum-pinned upstream Python source, obtained with `sh study/spint.sh` |
 
@@ -81,6 +82,44 @@ provider. The test labels belong to the scorer. The only route to an online
 decoder is the optional feedback callback. For the no-request candidate
 use `decoder="startup", policy="no_request"` explicitly. There is no
 automatic switching to a different model after seeing a session's score.
+
+### The end of startup
+
+Set `handoff="switch"` with `decoder="startup", policy="no_request"` to
+reproduce its predictions and count exiting the last scaling and clipping
+rule in a boundary audit. The original event log compared network objects
+at that boundary. A change in the effective rule could go unrecorded.
+The [counterfactual check](../results/transition.json) reproduces both.
+
+`handoff="hold"` freezes the last effective transformation for ten more
+seconds, then resumes the normal controller. `handoff="continue"` carries
+the startup moments into subsequent block normalization, clips each
+feature and omits covariance alignment. The [comparison](handoff-plan.md)
+fixes these rules in advance of the extended replay. The three modes
+reject any request policy. To reproduce the original paid comparisons
+leave `handoff` unset.
+
+### Matched feedback with the clipped model
+
+```python
+from neurorelay import open_session
+
+baseline = open_session("results/m2", decoder="clipped", policy="no_request")
+paid = open_session("results/m2", decoder="clipped", policy="relay")
+assert not baseline.calibrating and not paid.calibrating
+baseline.close()
+paid.close()
+```
+
+The clipped model supports `no_request`, `fixed`, `delayed` and `relay`.
+Its no-request predictions match the `continue` variant. The other
+three schedules use identical normalization with an optional additive
+correction. A completed audit also refreshes the underlying mapping,
+whether or not the correction passes. The event field `audit_refresh`
+identifies that step. The [matched study](feedback-plan.md) also repeats
+the paid policies with capped releases from the label provider. Capping
+is a restriction on the provider, outside the decoder. No test label is
+needed by the no-request path.
 
 ## Feedback contract
 

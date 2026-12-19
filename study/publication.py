@@ -18,6 +18,8 @@ PAGES = {
     "timing": ("dose", 468),
     "reaching": ("reaching", 679),
     "transfer": ("transfer", 388),
+    "handoff": ("handoff", 618),
+    "feedback": ("feedback", 819),
 }
 FORBIDDEN = {
     ".h5",

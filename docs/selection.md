@@ -39,6 +39,39 @@ subsequent analyses.
 - [Cursor validation](../results/reaching/summary.json)
 - [Cursor startup comparisons](../results/transfer/summary.json)
 
+### Failure at the first change
+
+When both arms served ordinary output, the M1-A startup advantage over
+entry calibration was 0.0013 R² with a 95% date interval of −0.0089 to
+0.0129. The all-bin difference was 0.0310. On the subset excluding two
+dates used for the native control the service difference was −0.0049.
+
+The original startup log measured harm against the underlying unscaled
+head at the first boundary. [Reconstructing the last effective mapping](../results/transition.json)
+found 52 losses greater than 0.02 R² on 113 evaluable second windows.
+Four had insufficient labels. The [first-transition experiment](handoff-plan.md) specified what would
+justify changing that procedure before testing the whole-file alternatives.
+
+### Best exploratory results without feedback
+
+[Continued clipping](../results/handoff/summary.json) obtained R² of 0.533,
+0.574 and 0.298 on the three natural FALCON series (0.293 for M2 with the
+preceding bin). Equal-animal cursor R² was 0.238. The largest observed
+p99 call time on any natural file was 0.039 ms. There were no missed
+outputs or reservations on natural inputs. At the first boundary, known
+harm fell to 1 of 113 against the final startup scale. On the second
+boundary, a ten-second hold had 38 harmful changes in 115 evaluable cases,
+compared with 18 in 113 for the original policy.
+
+Use `decoder="clipped", policy="no_request"` to run this alternative.
+It improved the paired FALCON mean by 0.0210, 0.0071 and 0.0075, respectively.
+The M1-A interval includes zero. The animal-weighted cursor difference
+was +0.0030 (95% interval −0.0102 to +0.0169). Both series for animal M
+declined. The rule for replacing the earlier baseline was not met.
+This policy combines a new prior weight, persistent clipping and removal
+of covariance alignment. The study cannot attribute its effect to one
+component.
+
 ## What would change the recommendation
 
 The request-disabled model passed the relative criteria on the three

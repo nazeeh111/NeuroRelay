@@ -3,6 +3,8 @@ const $ = id => document.getElementById(id);
 const repo = "https://github.com/nazeeh111/NeuroRelay";
 const animalNames = {m1a:"M1-A",m1b:"M1-B",m2:"M2","C-CO":"C-CO","C-RT":"C-RT","J-CO":"J-CO","M-CO":"M-CO","M-RT":"M-RT","T-CO":"T-CO","T-RT":"T-RT"};
 const policies = {
+  cap_fixed:"Entry · capped", cap_delayed:"30 s · capped", cap_relay:"Controller · capped",
+  switch:"Original switch", hold:"Hold for 10 s", continue:"Continue clipping",
   delayed:"Scheduled at 30 s", startup_delayed:"Scheduled at 30 s",
   input_guard:"Simultaneous outlier check", no_guard:"Unfiltered packet",
   startup_full_fit:"Fixed · all labels", startup_align:"Always align", startup_no_align:"No alignment",
@@ -19,15 +21,15 @@ const policies = {
 };
 const faults = {natural:"Recorded only",loss:"Channel loss",swap:"Channel permutation",burst:"Count corruption", timing:"Late packets",sparse:"Sparse corruption",mild:"Mild corruption",endpoint:"M2 · Target clock"};
 const viewTitle={trace:"Session replay",compare:"Policy comparison",ledger:"Calibration ledger",source:"Sources and method"};
-const actionNames={retain:"Retain",align:"Align",normalize:"Normalize",recalibrate:"Recalibrate",accept:"Accept correction",rollback:"Roll back",incomplete:"Partial window",context:"Update context"};
+const actionNames={hold:"Hold startup scale",resume:"Resume",end_startup:"End startup",retain:"Retain",align:"Align",normalize:"Normalize",recalibrate:"Recalibrate",accept:"Accept correction",rollback:"Roll back",incomplete:"Partial window",context:"Update context"};
 const statuses={accepted:"Accepted", accepted_all:"Full fit", insufficient_fit:"Too few fit labels", insufficient_audit:"Audit unavailable",reverted:"Rolled back",interrupted:"Interrupted",truncated:"Truncated"};
-const notes={retain:"Kept the current mapping for the next window.",align:"Adjusted the scale and aligned channel covariance.",normalize:"Updated the running mean and scale with observations through this window.",recalibrate:"Fitted a correction using only the paid interval. The change applies to later bins.",accept:"Kept the provisional correction after the paid audit.",rollback:"Restored the mapping in use immediately before the correction.",incomplete:"The recording ended or broke before a complete decision window.",context:"Encoded the preceding 10 s for the next SPINT context."};
+const notes={hold:"Kept the last scale and clipping for the next ten seconds.",resume:"Resumed the mapping updated in the background.",end_startup:"Stopped startup scaling and kept the unscaled head.",retain:"Kept the current mapping for the next window.",align:"Adjusted the scale and aligned channel covariance.",normalize:"Updated the running mean and scale with observations through this window.",recalibrate:"Fitted a correction using only the paid interval. The change applies to later bins.",accept:"Kept the provisional correction after the paid audit.",rollback:"Restored the mapping in use immediately before the correction.",incomplete:"The recording ended or broke before a complete decision window.",context:"Encoded the preceding 10 s for the next SPINT context."};
 let data,pack,report,cohort,run,fault,policy,stats,blocks,index=0,active="trace",filter="all",timer=null,zoom=false;
 const keys=Object.keys;
 const receiptForSelection=()=>fault!=="natural"&&pack.injections?pack.injections:pack.receipt;
 const isCursor=()=>pack.source==="000688";
 const isInjected=()=>!["natural","endpoint"].includes(fault);
-const policyTitle=k=>fault==="endpoint"||report.stage==="dose"?(k.startsWith("startup_")?"Startup · ":"Ridge · ")+policies[k]:policies[k];
+const policyTitle=k=>report.stage!=="handoff"&&(fault==="endpoint"||report.stage==="dose")?(k.startsWith("startup_")?"Startup · ":"Ridge · ")+policies[k]:policies[k];
 const number=(v,n=3)=>v==null?"—":(Math.abs(v)>=10000?Number(v).toExponential(n===0?1:2).replace("e+","e"):Number(v).toFixed(n)).replace("-","−");
 const count=v=>v==null?"—":Number(v).toLocaleString("en-US");
 const signed=(v,n=3)=>v==null?"—":(v>0?"+":"")+number(v,n);
@@ -91,7 +93,7 @@ function choose(next={}) {
   const drops=blocks.filter(missed);
   if((!floorCheck&&relevant.degraded!==drops.length)||stats.bins!==blocks.reduce((n,b)=>n+b.end-b.start,0))throw Error("inconsistent totals");
   const first=blocks.findIndex((b,i)=>missed(b)&&i>0&&blocks[i-1].quality!=null&&blocks[i-1].quality>=qualityFloor());
-  let preferred=first>=0?first:blocks.findIndex(missed);
+  let preferred=report.stage==="handoff"?0:first>=0?first:blocks.findIndex(missed);
   if(stats.requests&&policy!=="relay")preferred=blocks.findIndex(b=>b.action==="rollback"||b.action==="accept"||b.action==="recalibrate");
   index=Number.isInteger(next.index)?Math.max(0,Math.min(next.index,blocks.length-1)):Math.max(0,preferred);
   zoom=blocks.length>80;
@@ -101,7 +103,7 @@ function choose(next={}) {
     `${count(drops.length)} of ${count(relevant.scorable)} scored windows with normal corrected drift fell below the quality floor.`:
     "No scorable window met all three corrected drift limits.";
   const condition=isInjected()?"Injected 00:10–00:30. ":fault==="endpoint"?"Prior completed bin. ":"";
-  const repair=report.stage==="dose"?"50 fit and 25 audit labels at most. ":stats.repaired_bins!=null?`Replaced counts in ${count(stats.repaired_bins)} bins. `:"";
+  const repair=(report.stage==="dose"||policy.startsWith("cap_"))?"50 fit and 25 audit labels at most. ":stats.repaired_bins!=null?`Replaced counts in ${count(stats.repaired_bins)} bins. `:"";
   $("finding").textContent=condition+repair+finding;
   $("totals").innerHTML=[
     row("Recording R²",number(stats.r2)),row("Time charged",sec(stats.calibration_s)),
@@ -131,6 +133,7 @@ function focusWindow(i) {
   let desc=b.request?`${actionNames[b.neural_action]}. Request triggered by ${b.request}.`:notes[b.action];
   if (b.action==="accept" && policy.endsWith("unguarded"))desc="Kept the provisional correction without an audit veto.";
   if (b.action==="rollback" && req?.audit_ratio!=null)desc=`Audit error was ${ratio(req.audit_ratio)} the prior mapping’s error. Restored that mapping.`;
+  if(b.audit_refresh)desc=b.action==="rollback"?"Discarded the correction and refreshed the shared base normalization.":"Kept the correction on the refreshed neural mapping.";
   if(b.repaired_bins)desc+=` Replaced ${count(b.repaired_values)} counts in ${count(b.repaired_bins)} bins.`;
   const drift=policy==="spint"?message("The reduced SPINT model uses prior snippets as channel context. It has no explicit drift alarm."):
     `<table aria-label="Drift relative to pilot limits"><thead><tr><th>Drift / limit</th><th>Raw</th><th>Corrected</th><th>Limit</th></tr></thead><tbody>${["Mean","Spread","Covariance"].map((s,i)=>`<tr><td>${s}</td><td>${ratio(b.raw?.[i])}</td><td>${ratio(b.corrected?.[i])}</td><td>1.00×</td></tr>`).join("")}</tbody></table>`;
@@ -151,6 +154,11 @@ function focusWindow(i) {
   renderLog();
   pushHash();
 }
+function harmScope(){
+  if(["handoff","feedback"].includes(report.stage))return " The first comparison freezes the last startup scale and clipping.";
+  if (["paired","transfer","guard","dose","reaching"].includes(report.stage))return " Earlier startup results use the unscaled network at the first boundary. The first-transition replay uses the actual final scale.";
+  return "";
+}
 function renderLog() {
   const list=blocks.map((b,i)=>[i,b]).filter(([,b])=>filter==="all"||(filter==="missed"?missed(b):b.occupied||b.request));
   const start=Math.max(0,Math.min(list.length-7,list.filter(([i])=>i<index).length-3));
@@ -158,7 +166,7 @@ function renderLog() {
   const lines=shown.map(([i,b])=>`<tr data-i="${i}" class="${i===index?"sel":""}"><td><button class="link" aria-label="Inspect ${when(b.start)}">${when(b.start)}–${when(b.end)}</button></td><td>${b.request?"Request":actionNames[b.action]}</td><td>${ratio(peak(b.corrected))}</td><td class="${low(b)?"loss":""}">${number(b.quality)}</td><td>${count(b.permitted)}</td><td>${sec(b.occupied/50)}</td><td>${count(b.abstained)} / ${count(b.late)}</td><td>${signed(b.harm_delta)}</td></tr>`);
   $("log").innerHTML=lines.length?table(["Elapsed","Decision","Peak drift","R²","Scored bins","Calibration","Lost / late","Next ΔR²"],lines,"Inspected windows")+
   `<div class="row pages"><button id="backPage" ${!start?"disabled":""}>Earlier</button><small>${start+1}–${start+shown.length} of ${count(list.length)} windows</small><button id="nextPage" ${start+shown.length===list.length?"disabled":""}>Later</button></div>`+
-  '<p class="desc">Peak drift uses corrected signals. Next ΔR² compares the changed mapping with keeping the previous one. A dash means the comparison was unavailable.</p>':
+  '<p class="desc">Peak drift uses corrected signals. Next ΔR² compares the changed mapping with keeping the previous one. A dash means no change or insufficient support.'+harmScope()+'</p>':
     message(filter==="paid"?"No calibration intervals in this replay.":"No missed drops in this replay.");
   if(lines.length) {
     $("backPage").onclick=()=>move(list[Math.max(0,start-4)][0]);
@@ -262,7 +270,7 @@ function compare(){
   });
   $("compare").innerHTML=`<div class="lead"><h2>${rows.length} policies on ${calDate(run)} · ${faults[fault]}</h2></div>`+
     table(["Policy","R²","95% block range","Charged","Downtime","Service","p99 ms","Harm / known","Cost, s"],items,"Comparison of the selected run")+
-    '<div class="prose"><p>Rows use all permitted bins, including calibration. Missing outputs receive the training intercept. An arrow opens a window timeline. A dash denotes insufficient support for an interval.</p><p>Harm counts a decline greater than 0.02 R² on the following full window. Unknown comparisons stay outside the denominator. Cost adds charged seconds, unavailable seconds, CPU seconds and recording duration times normalized squared error.</p></div>';
+    '<div class="prose"><p>Rows use all permitted bins, including calibration. Missing outputs receive the training intercept. An arrow opens a window timeline. A dash denotes insufficient support for an interval.</p><p>Harm counts a decline greater than 0.02 R² on the following full window. Unknown comparisons stay outside the denominator.'+harmScope()+' Cost adds charged seconds, unavailable seconds, CPU seconds and recording duration times normalized squared error.</p></div>';
 }
 function ledger(){
   const items=stats.ledger.map((s,i)=>{
@@ -283,8 +291,8 @@ function source(){
   const modelLinks=names.map(n=>`${n} · SHA-256<br><code>${cp.files[n]}</code>`).join("<br>");
   const external=isCursor();
   const credits=external?"M. G. Perich, L. E. Miller, M. Azabou and E. L. Dyer":cohort==="m2"?"S. R. Nason-Tomaszewski, M. J. Mender and C. Chestek":"A. G. Rouse and M. H. Schieber";
-  const protocol=report.stage==="dose"?"dose-plan":report.stage==="guard"?"packet-plan":report.stage==="transfer"?"transfer-plan":external?"external-plan":report.stage==="paired"?"startup-plan":"lock";
-  const detail=report.stage==="dose"?"<p>Each paid request reserves 20 s. Feedback is capped at 50 fit and 25 audit labels. Compare a drift trigger with the earliest allowed scheduled start. Only these two policies have window traces.</p>":report.stage==="guard"?"<p>The input check is exploratory. When 5% or more channels exceed a conservative training range together, replace those counts by their rounded training means. The M2 target-clock check uses the preceding packet and counts a first-bin abstention.</p>":external?`<p>${count(report.source_audit[run].active_electrodes)} electrodes carried spikes. CO is center-out and RT is random target. Only unique recorded velocity samples at the ends of 20 ms bins inside trials were scored.</p>`:
+  const protocol=report.stage==="feedback"?"feedback-plan":report.stage==="handoff"?"handoff-plan":report.stage==="dose"?"dose-plan":report.stage==="guard"?"packet-plan":report.stage==="transfer"?"transfer-plan":external?"external-plan":report.stage==="paired"?"startup-plan":"lock";
+  const detail=report.stage==="feedback"?"<p>These seven policies share the same clipped transformation. Each capped request has room for 50 fit and 25 audit vectors. The base mapping refreshes on the same clock even after a rollback.</p>":report.stage==="handoff"?"<p>Three label-free policies share the same network. First-boundary harm uses the last startup scale and clipping. Hold freezes that rule for ten seconds. Continue keeps clipping with running moments and no alignment.</p>":report.stage==="dose"?"<p>Each paid request reserves 20 s. Feedback is capped at 50 fit and 25 audit labels. Compare a drift trigger with the earliest allowed scheduled start. Only these two policies have window traces.</p>":report.stage==="guard"?"<p>The input check is exploratory. When 5% or more channels exceed a conservative training range together, replace those counts by their rounded training means. The M2 target-clock check uses the preceding packet and counts a first-bin abstention.</p>":external?`<p>${count(report.source_audit[run].active_electrodes)} electrodes carried spikes. CO is center-out and RT is random target. Only unique recorded velocity samples at the ends of 20 ms bins inside trials were scored.</p>`:
     report.stage==="paired"?"<p>Every arm uses the same startup MLP. During the first ten seconds it uses only preceding observations to adjust the next input.</p>":"";
   $("source").innerHTML=`<div class="lead"><h2>${calDate(run)} · ${animalNames[cohort]}</h2></div>
   <div class="panes"><article class="prose"><h3>Recorded inputs</h3>
@@ -358,7 +366,7 @@ async function start(){
   attach();
   choose({cohort:c,run:r,fault:f,policy:p,index:parseInt(i,10),view:v,floorCheck:mode==="zero"});
   $("status").hidden=true;
-  const label={dose:"Calibration timing · Capped labels",transfer:"Cursor velocity · Startup comparison",guard:"Packet and timing checks",trial:"Development rehearsal",paired:"Startup MLP · Exploratory",reaching:"Cursor velocity · External validation"}[report.stage];
+  const label={feedback:"Clipped MLP · Feedback schedules",handoff:"Startup · First transition",dose:"Calibration timing · Capped labels",transfer:"Cursor velocity · Startup comparison",guard:"Packet and timing checks",trial:"Development rehearsal",paired:"Startup MLP · Exploratory",reaching:"Cursor velocity · External validation"}[report.stage];
   if(label){
     document.querySelector(".crumb").textContent="NeuroRelay / "+label;
     document.title="NeuroRelay · "+label;
