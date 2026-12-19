@@ -1,0 +1,28 @@
+{
+  "limits": {
+    "mean": 0.117051,
+    "spread": 0.295245,
+    "covariance": 0.879923,
+    "floor": 0.204853
+  },
+  "cohort": "m2",
+  "dates": [
+    "20201019Run1",
+    "20201019Run2",
+    "20201020Run1",
+    "20201020Run2"
+  ],
+  "parameters_sha256": "194cba85df622182c50e7a19d3598ae4b4baea2ebb55ecc998bbe4cba4eb76f5",
+  "sha256": "0b31b3027bc0065f2cc05d9a2f5854ec474a7df6c123ddecdaaa0ef3288ece43",
+  "order": "73e26993a55121dededc9dcbb852b0d8fda9df54319622e1971b6998c8c5abe6",
+  "targets": "5ae095df4bfd7039a4fd04de7d629ab2e885536d2e8e47f9ecfd0d0ab8245472",
+  "lags": [
+    0,
+    3,
+    8,
+    16,
+    30,
+    50
+  ],
+  "penalty": 1.0
+}
