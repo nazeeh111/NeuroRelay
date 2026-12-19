@@ -60,6 +60,15 @@ def installed(root):
             assert len(step.prediction) == (16 if c == 64 else 2)
             stream.close()
             visited += 1
+        for mode in ("switch", "hold", "continue"):
+            stream = neurorelay.open_session(folder, decoder="startup", handoff=mode)
+            for _ in range(500):
+                step = stream.push(np.zeros(c, dtype=np.uint8))
+            assert step.event["startup_boundary"] and not stream.requests
+            assert step.event["changed"] == (mode != "hold")
+            assert np.isfinite(stream.push(np.ones(c, dtype=np.uint8)).prediction).all()
+            stream.close()
+            visited += 1
     print(visited, "load checks from an installed package")
 
 
