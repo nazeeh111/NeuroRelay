@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>NeuroRelay · Session replay</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<nav aria-label="Views">
+  <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M2 24H9L16 8V28L23 12H34M3 16H8M27 20H33" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.3"/><circle cx="33" cy="12" r="2.5"/></svg></div>
+  <button data-view="trace" title="Session replay" aria-label="Session replay" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 12H6L9 4L14 20L17 12H22"/></svg><span>Replay</span></button>
+  <button data-view="compare" title="Compare policies" aria-label="Compare policies"><svg viewBox="0 0 24 24"><path d="M4 4V20H21M8 16V10M13 16V5M18 16V8"/></svg><span>Compare</span></button>
+  <button data-view="ledger" title="Calibration ledger" aria-label="Calibration ledger"><svg viewBox="0 0 24 24"><path d="M9 5H6Q4 5 4 7V19Q4 21 6 21H18Q20 21 20 19V7Q20 5 18 5H15M9 3H15V7H9ZM8 12H16M8 16H13"/></svg><span>Ledger</span></button>
+  <button data-view="source" title="Sources and method" aria-label="Sources and method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16V11M12 7.5V8"/></svg><span>Sources</span></button>
+</nav>
+<main>
+  <header><div><div class="crumb">NeuroRelay <span>/</span> Recorded replay</div><h1 id="title">Session replay</h1></div>
+    <div class="tools"><button id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3V16M6 10L12 16L18 10M4 15V20H20V15"/></svg>Export trace</button></div></header>
+  <div id="filters">
+    <div class="tabs" aria-label="Dataset" id="animals"></div>
+    <div class="selects">
+      <label>Recording<select id="recording" disabled></select></label>
+      <label>Condition<select id="fault" disabled></select></label>
+      <label>Policy<select id="policy" disabled></select></label>
+    </div>
+  </div>
+  <div id="status" role="status">Reading the bundled results…</div>
+  <section id="trace" hidden>
+    <div class="lead"><h2 id="finding"></h2><button id="nextMiss">Next missed drop <span aria-hidden="true">→</span></button></div>
+    <div class="panes">
+      <article id="decision"></article>
+      <article class="timeline">
+        <div class="row"><h3>Drift and decoding</h3><div class="tabs"><button id="wide" aria-pressed="true">Full run</button><button id="detail">2 min</button></div></div>
+        <div id="chart"></div>
+        <div class="transport">
+          <button class="icon" id="prev" title="Previous window" aria-label="Previous window"><svg viewBox="0 0 24 24"><path d="M6 5V19M19 5L9 12L19 19Z"/></svg></button>
+          <button class="icon" id="play" title="Play at ten seconds per step" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg></button>
+          <button class="icon" id="next" title="Next window" aria-label="Next window"><svg viewBox="0 0 24 24"><path d="M18 5V19M5 5L15 12L5 19Z"/></svg></button>
+          <input type="range" min="0" max="1" value="0" id="cursor" aria-label="Time window">
+          <output for="cursor" id="time"></output>
+        </div>
+      </article>
+    </div>
+    <section class="totals" id="totals" aria-label="Recording totals"></section>
+    <div class="row loghead"><h2>Window log</h2><div class="tabs" id="logFilters"><button data-filter="all" aria-pressed="true">All</button><button data-filter="missed">Missed drops</button><button data-filter="paid">Calibration</button></div></div>
+    <div id="log"></div>
+  </section>
+  <section id="compare" hidden></section>
+  <section id="ledger" hidden></section>
+  <section id="source" hidden></section>
+  <footer><p id="origin"></p><p>Retrospective analysis · No live control</p></footer>
+</main>
+<noscript>This offline viewer needs JavaScript. The study tables are also available in the source bundle.</noscript>
+<script id="payload" type="application/octet-stream">__BUNDLE__</script>
+<script>__SCRIPT__</script>
+<!-- Public Sans font license
+__OFL__
+-->
+</body>
+</html>
