@@ -21,8 +21,15 @@ def deliver(r, fault):
     present = np.ones(n, bool)
     if fault == "natural":
         return r.x, present, 0
-    if fault not in FAULTS:
+    if fault not in (*FAULTS, "endpoint", "sparse", "mild"):
         raise ValueError("unknown injection")
+    if fault == "endpoint":
+        if r.dataset != "m2" or len(r.breaks()) or not n:
+            raise ValueError("endpoint check requires continuous M2")
+        aligned = np.zeros_like(r.x)
+        aligned[1:] = r.x[:-1]
+        present[0] = False
+        return aligned, present, 0
     a, b = min(WINDOW, n), min(3 * WINDOW, n)
     x = r.x.copy()
     rng = np.random.default_rng(882)
@@ -33,6 +40,10 @@ def deliver(r, fault):
         x[a:b] = x[a:b, permutation]
     elif fault == "burst":
         x[a:b:5, permutation[: c // 8]] = 12
+    elif fault == "sparse":
+        x[a:b:7, permutation[: c // 16]] = 8
+    elif fault == "mild":
+        x[a:b:5, permutation[: c // 8]] = 4
     elif fault == "timing":
         # Six packets per two seconds arrive 120 ms late, past playout.
         present[a:b] = np.arange(b - a) % 100 >= 6
@@ -134,9 +145,21 @@ def after_loss(rows, floor, n):
     return dict(loss_at=first["end"], **recovery(rows, first["end"], floor, n))
 
 
-def play(r, engine, *, fault="natural", labels=True, name=None, timer=perf_counter_ns):
+def play(
+    r,
+    engine,
+    *,
+    fault="natural",
+    labels=True,
+    name=None,
+    timer=perf_counter_ns,
+    packet_guard=None,
+):
     x, present, origin = deliver(r, fault)
     n = len(x)
+    if packet_guard is not None:
+        x = x.copy()
+        repaired = np.zeros(n, np.int32)
     paid = np.zeros(n, bool)
     output = np.zeros(n, bool)
     predictions = np.empty_like(r.y, dtype=np.float64)
@@ -163,6 +186,11 @@ def play(r, engine, *, fault="natural", labels=True, name=None, timer=perf_count
         paid[i] = engine.calibrating
         if paid[i] and arrival[i] < ready:
             gate.eligible[i] = False
+        if packet_guard is not None and present[i]:
+            before = packet_guard.channels
+            x[i] = packet_guard(counts)
+            repaired[i] = packet_guard.channels - before
+            counts = x[i]
         result = engine.push(counts if present[i] else None, feedback=gate)
         elapsed = timer() - start
         latency[i] = elapsed
@@ -401,6 +429,18 @@ def play(r, engine, *, fault="natural", labels=True, name=None, timer=perf_count
         ledger=engine.requests,
         releases=gate.calls,
     )
+    if packet_guard is not None:
+        for row in rows:
+            patch = repaired[row["start"] : row["end"]]
+            row.update(
+                repaired_bins=int(np.count_nonzero(patch)),
+                repaired_values=int(patch.sum()),
+            )
+        stats.update(
+            repaired_bins=packet_guard.packets, repaired_values=packet_guard.channels
+        )
+        if sum(a["repaired_values"] for a in rows) != packet_guard.channels:
+            raise ValueError("packet counters crossed a recording boundary")
     return Outcome(stats, rows, scored, service, valid)
 
 

@@ -206,7 +206,7 @@ def audit_row(r):
         == (
             sum(1 for j in range(500, min(1500, r["bins"])) if (j - 500) % 100 < 6)
             if r["fault"] == "timing"
-            else 0
+            else int(r["fault"] == "endpoint")
         ),
         "unexplained abstention",
     )
