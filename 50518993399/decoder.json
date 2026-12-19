@@ -1,0 +1,26 @@
+{
+  "limits": {
+    "mean": 0.2143,
+    "spread": 0.188133,
+    "covariance": 0.744697,
+    "floor": 0.47275
+  },
+  "cohort": "M-RT",
+  "dates": [
+    "20140114",
+    "20140115"
+  ],
+  "parameters_sha256": "b760050ec9e73482ad04dce5d26e9b53bf5efa3ed9a350f7dbbdad4689b45e1b",
+  "sha256": "2c661642a55de66e7e2e7cf4640586f239553c59de07ac256f9d7be0a62b94d4",
+  "order": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+  "targets": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+  "lags": [
+    0,
+    3,
+    8,
+    16,
+    30,
+    50
+  ],
+  "penalty": 1.0
+}
