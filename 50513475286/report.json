@@ -1,0 +1,5312 @@
+{
+  "cohort": "m1a",
+  "stage": "trial",
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.11.18",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": "2.6.0+cpu",
+      "pynwb": "2.8.3",
+      "h5py": "3.12.1",
+      "scikit-learn": "1.5.2",
+      "falcon-challenge": "1.0.2",
+      "scipy": "1.13.1",
+      "hdmf": "3.14.6"
+    },
+    "libraries": [
+      {
+        "prefix": "libgomp",
+        "num_threads": 1,
+        "version": null
+      },
+      {
+        "prefix": "libopenblas",
+        "num_threads": 1,
+        "version": "0.3.23.dev"
+      },
+      {
+        "prefix": "libopenblas",
+        "num_threads": 1,
+        "version": "0.3.27"
+      }
+    ]
+  },
+  "learning": {
+    "ridge": {
+      "cpu_s": 0.09746970199999971,
+      "wall_s": 0.0974721460000012,
+      "bytes": 79024,
+      "within": true
+    },
+    "single": {
+      "cpu_s": 0.025871300000000375,
+      "wall_s": 0.025871617999996488,
+      "bytes": 42128,
+      "within": true
+    },
+    "ols": {
+      "cpu_s": 0.09916139099999999,
+      "wall_s": 0.09915522699999713,
+      "bytes": 79024,
+      "within": true
+    },
+    "kalman": {
+      "cpu_s": 0.02426780699999931,
+      "wall_s": 0.024267713999989837,
+      "bytes": 10880,
+      "within": true
+    },
+    "mlp": {
+      "cpu_s": 0.7620592970000004,
+      "wall_s": 0.852662259000013,
+      "steps": 110,
+      "seed": 2803,
+      "epochs": 2,
+      "bytes": 424240,
+      "within": true
+    },
+    "spint": {
+      "cpu_s": 5.631793073,
+      "wall_s": 5.631957817999989,
+      "steps": 110,
+      "seed": 2803,
+      "epochs": 2,
+      "bytes": 1242896,
+      "within": true
+    }
+  },
+  "model": {
+    "limits": {
+      "mean": 0.290968,
+      "spread": 0.569064,
+      "covariance": 1.933727,
+      "floor": 0.37347
+    },
+    "cohort": "m1a",
+    "dates": [
+      "20120924"
+    ],
+    "parameters_sha256": "da2013c053c6d2b25a6c292307cf217f3dd5cd54ced1a56f9a314351aae7a6f3",
+    "sha256": "b3f8f0fcd892369694848335db7439cd3295b15fb7a8dea88a4a148bac336b7d",
+    "order": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+    "targets": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba",
+    "lags": [
+      0,
+      3,
+      8,
+      16,
+      30,
+      50
+    ],
+    "penalty": 1.0
+  },
+  "thresholds": {
+    "mean": 0.290968,
+    "spread": 0.569064,
+    "covariance": 1.933727,
+    "floor": 0.37347
+  },
+  "train": [
+    {
+      "run": "20120924",
+      "subject": "MonkeyL",
+      "channel_order_sha256": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+      "prefix_bins": 906,
+      "bins": 12000,
+      "permitted": 3493,
+      "trials": 27,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    }
+  ],
+  "pilot_source": "20120924",
+  "pilot_cut": 8388,
+  "input_digest": {
+    "sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb": "63ee25782c62ff2275dcfbdcaa56552ec4c26fcde00f5a74e5be54785b5c25eb",
+    "sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb": "9c72512308194b93cc19b51733514eb9721152ffe4dd357ee93aabd4be5caa91"
+  },
+  "test": [
+    {
+      "run": "20120926",
+      "subject": "MonkeyL",
+      "channel_order_sha256": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+      "prefix_bins": 752,
+      "bins": 12000,
+      "permitted": 4831,
+      "trials": 37,
+      "channels": 64,
+      "dimensions": 16,
+      "interval_irregular": 0,
+      "gap_seconds": 0.0,
+      "target_order_sha256": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba"
+    }
+  ],
+  "results": [
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.006002510000000011,
+      "queued_max_ms": 0.035508,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.1976090246851705,
+      "post_exposure_r2": -0.1849005633507217,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "kalman",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": -0.1794031630402324,
+      "offline_r2": -0.1794031630402324,
+      "service_r2": -0.1794031630402324,
+      "cpu_s": 0.078565403,
+      "cpu_ms": 0.006547116916666667,
+      "cost_s": 283.13532453265583,
+      "latency_ms": {
+        "p50": 0.0047095,
+        "p95": 0.004971,
+        "p99": 0.006002510000000011,
+        "p999": 0.014251208000000421,
+        "max": 0.035508
+      },
+      "update_max_ms": null,
+      "updates": 0,
+      "harmful": 0,
+      "unknown": 0,
+      "by_action": {},
+      "harm_fraction_bounds": null,
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 3.357499999978586e-05,
+      "family": "kalman",
+      "compute_ok": true,
+      "common_r2": -0.1849005633507217,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": -0.1794031630402324,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.24525513515339378,
+          -0.12133742297866319
+        ],
+        "relay_difference": [
+          0.23792791700458235,
+          0.6412281171582824
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.020164630000000013,
+      "queued_max_ms": 6.775915,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.2500463112267325,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.2803725816444974,
+      "offline_r2": 0.2803725816444974,
+      "service_r2": 0.42320827964329555,
+      "cpu_s": 0.203048112,
+      "cpu_ms": 0.016920676,
+      "cost_s": 212.91362851732063,
+      "latency_ms": {
+        "p50": 0.010446,
+        "p95": 0.011182049999999999,
+        "p99": 0.020164630000000017,
+        "p999": 2.055406116000002,
+        "max": 6.775915
+      },
+      "update_max_ms": 6.775915,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.021453806578127788,
+          "worst_start": 500
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.450518893722114,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0009437129999998461,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4311,
+      "paired_r2": 0.42320827964329555,
+      "paired_relay": 0.4226691704064156,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.006850420388022322,
+          0.44259104157658724
+        ],
+        "relay_difference": [
+          -0.0012315163374258585,
+          0.03742904851103249
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.020224530000000015,
+      "queued_max_ms": 2.368501,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.2928483559488495,
+      "cpu_s": 0.19660570700000002,
+      "cpu_ms": 0.01638380891666667,
+      "cost_s": 169.91300027927613,
+      "latency_ms": {
+        "p50": 0.010362,
+        "p95": 0.011145,
+        "p99": 0.02022453000000001,
+        "p999": 2.00674897400001,
+        "max": 2.368501
+      },
+      "update_max_ms": 2.368501,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009309899999987437,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2928483559488495,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01968504,
+      "queued_max_ms": 2.415999,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "align",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.2928483559488495,
+      "cpu_s": 0.196089803,
+      "cpu_ms": 0.016340816916666667,
+      "cost_s": 169.91248437527614,
+      "latency_ms": {
+        "p50": 0.010341,
+        "p95": 0.010987,
+        "p99": 0.01968504,
+        "p999": 2.0149000910000043,
+        "max": 2.415999
+      },
+      "update_max_ms": 2.415999,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009677329999995266,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2928483559488495,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.029397660000000058,
+      "queued_max_ms": 1.764826,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.14617155205092414,
+      "post_exposure_r2": -0.30340160098740565,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "mlp",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": -0.24375990689711502,
+      "offline_r2": -0.24375990689711502,
+      "service_r2": -0.24375990689711502,
+      "cpu_s": 0.27918153300000004,
+      "cpu_ms": 0.023265127750000007,
+      "cost_s": 298.7815591883076,
+      "latency_ms": {
+        "p50": 0.01812,
+        "p95": 0.020402049999999998,
+        "p99": 0.029397660000000058,
+        "p999": 1.3983901730000043,
+        "max": 1.764826
+      },
+      "update_max_ms": null,
+      "updates": 0,
+      "harmful": 0,
+      "unknown": 0,
+      "by_action": {},
+      "harm_fraction_bounds": null,
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 22,
+          "negative": 22,
+          "worst": -2.4255324995827254,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009471750000002999,
+      "family": "mlp",
+      "compute_ok": true,
+      "common_r2": -0.30340160098740565,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": -0.24375990689711502,
+      "paired_relay": 0.2928483559488495,
+      "mlp_paired_bins": 4831,
+      "mlp_paired_r2": -0.24375990689711502,
+      "mlp_paired_relay": 0.4121878589109331,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.36483016799293355,
+          -0.1383715691448083
+        ],
+        "relay_difference": [
+          0.20974297157834987,
+          0.7769754587174781
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01973404,
+      "queued_max_ms": 2.10139,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "blind_relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.2928483559488495,
+      "cpu_s": 0.196471154,
+      "cpu_ms": 0.016372596166666666,
+      "cost_s": 169.91286572627612,
+      "latency_ms": {
+        "p50": 0.010392,
+        "p95": 0.011223,
+        "p99": 0.01973404,
+        "p999": 2.015432789000002,
+        "max": 2.10139
+      },
+      "update_max_ms": 2.10139,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009772819999991356,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2928483559488495,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.03062801,
+      "queued_max_ms": 2.86057,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.4160524331238852,
+      "post_exposure_r2": 0.43830852602984804,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "mlp_relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.4121878589109331,
+      "offline_r2": 0.4121878589109331,
+      "service_r2": 0.4121878589109331,
+      "cpu_s": 0.310061837,
+      "cpu_ms": 0.025838486416666667,
+      "cost_s": 141.38497569837605,
+      "latency_ms": {
+        "p50": 0.018583,
+        "p95": 0.0204731,
+        "p99": 0.03062801,
+        "p999": 2.4722894940000053,
+        "max": 2.86057
+      },
+      "update_max_ms": 2.86057,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 3000,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 8,
+          "negative": 0,
+          "worst": 0.09186224025740675,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0010174790000014866,
+      "family": "mlp",
+      "compute_ok": true,
+      "common_r2": 0.43830852602984804,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.4121878589109331,
+      "paired_relay": 0.2928483559488495,
+      "mlp_paired_bins": 4831,
+      "mlp_paired_r2": 0.4121878589109331,
+      "mlp_paired_relay": 0.4121878589109331,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.3546620483649567,
+          0.4644905865484514
+        ],
+        "relay_difference": [
+          -0.3173636936759487,
+          -0.004157920423707344
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02398215,
+      "queued_max_ms": 8.487747,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.35036204592177,
+      "post_exposure_r2": 0.42734410517709087,
+      "committed": 1,
+      "commit_harm": 1,
+      "commit_unknown": 0,
+      "policy": "full_fit",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.2945697356387055,
+      "offline_r2": 0.2945697356387055,
+      "service_r2": 0.42465566195198545,
+      "cpu_s": 0.209699033,
+      "cpu_ms": 0.01747491941666667,
+      "cost_s": 209.51296247971067,
+      "latency_ms": {
+        "p50": 0.010509,
+        "p95": 0.0115211,
+        "p99": 0.023982150000000004,
+        "p999": 2.085995379000005,
+        "max": 8.487747
+      },
+      "update_max_ms": 8.487747,
+      "updates": 24,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 23,
+          "unknown": 2,
+          "harmful": 0
+        },
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.041666666666666664,
+        0.125
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 50.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 8,
+          "first_crossing": 3000,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 11,
+          "negative": 1,
+          "worst": -0.09444215795789757,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "accepted_all",
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0009494180000011454,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42734410517709087,
+      "common_bins": 4061,
+      "paired_bins": 4311,
+      "paired_r2": 0.42465566195198545,
+      "paired_relay": 0.4226691704064156,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.03678437791096608,
+          0.4393044880439129
+        ],
+        "relay_difference": [
+          -0.029390000589738407,
+          0.038520434806903946
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.023298050000000025,
+      "queued_max_ms": 1.771225,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3911980626684173,
+      "post_exposure_r2": 0.4177509978083882,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "no_align",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2904603087634511,
+      "offline_r2": 0.2904603087634511,
+      "service_r2": 0.2904603087634511,
+      "cpu_s": 0.186094998,
+      "cpu_ms": 0.0155079165,
+      "cost_s": 170.47562089477174,
+      "latency_ms": {
+        "p50": 0.010399,
+        "p95": 0.011486449999999994,
+        "p99": 0.02329805000000002,
+        "p999": 1.4290731090000082,
+        "max": 1.771225
+      },
+      "update_max_ms": 1.771225,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.11690215291543182,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009587100000008064,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4177509978083882,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2904603087634511,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.042372656044335225,
+          0.43885958079971127
+        ],
+        "relay_difference": [
+          0.0002497333673055173,
+          0.005502648408447169
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.03835736000000001,
+      "queued_max_ms": 8.181101,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.22525266567609348,
+      "post_exposure_r2": 0.43830852602984804,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "mlp_fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.39483836659046745,
+      "offline_r2": 0.39483836659046745,
+      "service_r2": 0.43901649671213216,
+      "cpu_s": 0.32435842200000004,
+      "cpu_ms": 0.027029868500000002,
+      "cost_s": 185.5631504402878,
+      "latency_ms": {
+        "p50": 0.01865,
+        "p95": 0.022669499999999995,
+        "p99": 0.03835736000000001,
+        "p999": 2.4842699220000077,
+        "max": 8.181101
+      },
+      "update_max_ms": 8.181101,
+      "updates": 24,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.041666666666666664,
+        0.125
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 3000,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 9,
+          "negative": 1,
+          "worst": -0.025427431446683135,
+          "worst_start": 500
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.6089677989829916,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.000995375999998771,
+      "family": "mlp",
+      "compute_ok": true,
+      "common_r2": 0.43830852602984804,
+      "common_bins": 4061,
+      "paired_bins": 4311,
+      "paired_r2": 0.43901649671213216,
+      "paired_relay": 0.4226691704064156,
+      "mlp_paired_bins": 4311,
+      "mlp_paired_r2": 0.43901649671213216,
+      "mlp_paired_relay": 0.43927787527532813,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.3079093789904298,
+          0.4639913392792098
+        ],
+        "relay_difference": [
+          -0.26742896349174294,
+          -0.0037779335902248965
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02033229000000001,
+      "queued_max_ms": 2.41929,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "no_request",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.2928483559488495,
+      "cpu_s": 0.20221617600000003,
+      "cpu_ms": 0.016851348000000002,
+      "cost_s": 169.91861074827614,
+      "latency_ms": {
+        "p50": 0.01046,
+        "p95": 0.013108399999999994,
+        "p99": 0.020332290000000006,
+        "p999": 2.054616521000007,
+        "max": 2.41929
+      },
+      "update_max_ms": 2.41929,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009598519999993727,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2928483559488495,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02064837000000001,
+      "queued_max_ms": 1.756725,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -32.09929655816896,
+      "post_exposure_r2": -36.81267296166806,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "ols",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": -35.05134693223694,
+      "offline_r2": -35.05134693223694,
+      "service_r2": -35.05134693223694,
+      "cpu_s": 0.183956417,
+      "cpu_ms": 0.015329701416666668,
+      "cost_s": 8652.507220153866,
+      "latency_ms": {
+        "p50": 0.010437,
+        "p95": 0.01163705,
+        "p99": 0.020648370000000006,
+        "p999": 1.3540761080000083,
+        "max": 1.756725
+      },
+      "update_max_ms": null,
+      "updates": 0,
+      "harmful": 0,
+      "unknown": 0,
+      "by_action": {},
+      "harm_fraction_bounds": null,
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 22,
+          "negative": 22,
+          "worst": -68.01331170058059,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0014333559999997192,
+      "family": "ols",
+      "compute_ok": true,
+      "common_r2": -36.81267296166806,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": -35.05134693223694,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -40.296022376085695,
+          -30.53287149851192
+        ],
+        "relay_difference": [
+          30.697721054416387,
+          40.68009411562162
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02006915,
+      "queued_max_ms": 6.314086,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.2500463112267325,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "odd",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.2803725816444974,
+      "offline_r2": 0.2803725816444974,
+      "service_r2": 0.42320827964329555,
+      "cpu_s": 0.20189537100000002,
+      "cpu_ms": 0.01682461425,
+      "cost_s": 212.91247577632063,
+      "latency_ms": {
+        "p50": 0.0103595,
+        "p95": 0.011144,
+        "p99": 0.020069150000000004,
+        "p999": 2.0375997770000036,
+        "max": 6.314086
+      },
+      "update_max_ms": 6.314086,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.021453806578127788,
+          "worst_start": 500
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.450518893722114,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0008949329999978772,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4311,
+      "paired_r2": 0.42320827964329555,
+      "paired_relay": 0.4226691704064156,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.006850420388022322,
+          0.44259104157658724
+        ],
+        "relay_difference": [
+          -0.0012315163374258585,
+          0.03742904851103249
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.032133400000000006,
+      "queued_max_ms": 3.380422,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.4160524331238852,
+      "post_exposure_r2": 0.43830852602984804,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "mlp_no_request",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.4121878589109331,
+      "offline_r2": 0.4121878589109331,
+      "service_r2": 0.4121878589109331,
+      "cpu_s": 0.31198164500000003,
+      "cpu_ms": 0.02599847041666667,
+      "cost_s": 141.38689550637605,
+      "latency_ms": {
+        "p50": 0.018556,
+        "p95": 0.020623149999999996,
+        "p99": 0.03213340000000001,
+        "p999": 2.439448420000001,
+        "max": 3.380422
+      },
+      "update_max_ms": 3.380422,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 3000,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 8,
+          "negative": 0,
+          "worst": 0.09186224025740675,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009887960000014573,
+      "family": "mlp",
+      "compute_ok": true,
+      "common_r2": 0.43830852602984804,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.4121878589109331,
+      "paired_relay": 0.2928483559488495,
+      "mlp_paired_bins": 4831,
+      "mlp_paired_r2": 0.4121878589109331,
+      "mlp_paired_relay": 0.4121878589109331,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.3546620483649567,
+          0.4644905865484514
+        ],
+        "relay_difference": [
+          -0.3173636936759487,
+          -0.004157920423707344
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.0201051,
+      "queued_max_ms": 1.762994,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -1.3609905483835076,
+      "post_exposure_r2": -2.047509214665795,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "retain",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": -1.8791533453621607,
+      "offline_r2": -1.8791533453621607,
+      "service_r2": -1.8791533453621607,
+      "cpu_s": 0.182315153,
+      "cpu_ms": 0.015192929416666667,
+      "cost_s": 691.1791180399185,
+      "latency_ms": {
+        "p50": 0.010419,
+        "p95": 0.011267049999999999,
+        "p99": 0.020105100000000004,
+        "p999": 1.3319514420000171,
+        "max": 1.762994
+      },
+      "update_max_ms": null,
+      "updates": 0,
+      "harmful": 0,
+      "unknown": 0,
+      "by_action": {},
+      "harm_fraction_bounds": null,
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 22,
+          "negative": 22,
+          "worst": -5.581875781150142,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009738579999982733,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": -2.047509214665795,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": -1.8791533453621607,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -2.1538297946049503,
+          -1.6350336088706694
+        ],
+        "relay_difference": [
+          1.7199196094343485,
+          2.5627883231586837
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02006814,
+      "queued_max_ms": 2.41561,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "blind_fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.4226691704064156,
+      "cpu_s": 0.19849355000000002,
+      "cpu_ms": 0.016541129166666668,
+      "cost_s": 209.91488812227612,
+      "latency_ms": {
+        "p50": 0.010371,
+        "p95": 0.011221149999999997,
+        "p99": 0.02006814,
+        "p999": 2.0321833330000065,
+        "max": 2.41561
+      },
+      "update_max_ms": 2.41561,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 0,
+          "audit_labels": 0,
+          "status": "insufficient_fit",
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 0
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 0
+        }
+      ],
+      "setup_cpu_s": 0.0008969850000006829,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4311,
+      "paired_r2": 0.4226691704064156,
+      "paired_relay": 0.4226691704064156,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.028770270000000004,
+      "queued_max_ms": 1.809865,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.4255160521847098,
+      "post_exposure_r2": 0.42918205716854807,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "mlp_running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.40560624698244163,
+      "offline_r2": 0.40560624698244163,
+      "service_r2": 0.40560624698244163,
+      "cpu_s": 0.278026627,
+      "cpu_ms": 0.023168885583333333,
+      "cost_s": 142.93252735121402,
+      "latency_ms": {
+        "p50": 0.017941,
+        "p95": 0.020148249999999996,
+        "p99": 0.028770270000000008,
+        "p999": 1.5128826670000135,
+        "max": 1.809865
+      },
+      "update_max_ms": 1.809865,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 4,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 10,
+          "negative": 0,
+          "worst": 0.06501293873338532,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0010154980000010028,
+      "family": "mlp",
+      "compute_ok": true,
+      "common_r2": 0.42918205716854807,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.40560624698244163,
+      "paired_relay": 0.2928483559488495,
+      "mlp_paired_bins": 4831,
+      "mlp_paired_r2": 0.40560624698244163,
+      "mlp_paired_relay": 0.4121878589109331,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.35053333337965464,
+          0.45662948025698363
+        ],
+        "relay_difference": [
+          -0.3134121262774474,
+          0.004376878993067926
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02057899000000002,
+      "queued_max_ms": 6.263261,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.4084739201616091,
+      "post_exposure_r2": 0.1924561525448898,
+      "committed": 1,
+      "commit_harm": 1,
+      "commit_unknown": 0,
+      "policy": "cusum",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 415,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.10831543509552,
+      "offline_r2": 0.10831543509552,
+      "service_r2": 0.07131459300493603,
+      "cpu_s": 0.204174665,
+      "cpu_ms": 0.017014555416666667,
+      "cost_s": 254.20847024207518,
+      "latency_ms": {
+        "p50": 0.010499,
+        "p95": 0.0114291,
+        "p99": 0.02057899000000002,
+        "p999": 2.014149422000017,
+        "max": 6.263261
+      },
+      "update_max_ms": 6.263261,
+      "updates": 23,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        },
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.043478260869565216,
+        0.13043478260869565
+      ],
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 1,
+          "first_crossing": 1500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 21,
+          "negative": 4,
+          "worst": -0.19597632972154755,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 500,
+          "stop": 1500,
+          "reason": "cumulative excess above 0.65",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 215,
+          "audit_labels": 200,
+          "status": "accepted",
+          "response_ms": 2.484076,
+          "audit_ratio": 0.8785497568411277,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        },
+        {
+          "start": 1000,
+          "stop": 1450,
+          "released": 1500,
+          "count": 200
+        }
+      ],
+      "setup_cpu_s": 0.0009474370000006616,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.1924561525448898,
+      "common_bins": 4061,
+      "paired_bins": 4324,
+      "paired_r2": 0.07131459300493603,
+      "paired_relay": 0.2779814219928728,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.09291798388638366,
+          0.24063929970856848
+        ],
+        "relay_difference": [
+          0.12610747932855043,
+          0.24220410570610718
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019539200000000003,
+      "queued_max_ms": 1.759393,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3911980626684173,
+      "post_exposure_r2": 0.4177509978083882,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2904603087634511,
+      "offline_r2": 0.2904603087634511,
+      "service_r2": 0.2904603087634511,
+      "cpu_s": 0.182336557,
+      "cpu_ms": 0.015194713083333334,
+      "cost_s": 170.47186245377176,
+      "latency_ms": {
+        "p50": 0.010345,
+        "p95": 0.01122,
+        "p99": 0.019539200000000007,
+        "p999": 1.382732099000002,
+        "max": 1.759393
+      },
+      "update_max_ms": 1.759393,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.11690215291543182,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009689890000004198,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4177509978083882,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2904603087634511,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.042372656044335225,
+          0.43885958079971127
+        ],
+        "relay_difference": [
+          0.0002497333673055173,
+          0.005502648408447169
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.017029170000000007,
+      "queued_max_ms": 1.084244,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -2.4711944549809135,
+      "post_exposure_r2": -2.8603667815492844,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "single",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": -2.7546979717242337,
+      "offline_r2": -2.7546979717242337,
+      "service_r2": -2.7546979717242337,
+      "cpu_s": 0.15174259,
+      "cpu_ms": 0.012645215833333334,
+      "cost_s": 901.2792558038161,
+      "latency_ms": {
+        "p50": 0.008788,
+        "p95": 0.00944005,
+        "p99": 0.017029170000000003,
+        "p999": 0.9854676430000053,
+        "max": 1.084244
+      },
+      "update_max_ms": null,
+      "updates": 0,
+      "harmful": 0,
+      "unknown": 0,
+      "by_action": {},
+      "harm_fraction_bounds": null,
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 22,
+          "scorable": 21,
+          "degraded": 21,
+          "negative": 21,
+          "worst": -5.550920582680897,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0007491019999967818,
+      "family": "single",
+      "compute_ok": true,
+      "common_r2": -2.8603667815492844,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": -2.7546979717242337,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -3.0815092586935378,
+          -2.500819474178044
+        ],
+        "relay_difference": [
+          2.6416561375796164,
+          3.47278442734917
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.8515775900000002,
+      "queued_max_ms": 1.501454,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 180.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.23983350702984507,
+      "post_exposure_r2": 0.3515720811298736,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "spint",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.3419682689129142,
+      "offline_r2": 0.3419682689129142,
+      "service_r2": 0.3419682689129142,
+      "cpu_s": 8.651567801,
+      "cpu_ms": 0.7209639834166668,
+      "cost_s": 166.5791832619006,
+      "latency_ms": {
+        "p50": 0.7068019999999999,
+        "p95": 0.7686824499999999,
+        "p99": 0.8515775900000002,
+        "p999": 1.0744986510000256,
+        "max": 1.501454
+      },
+      "update_max_ms": 0.89609,
+      "updates": 24,
+      "harmful": 3,
+      "unknown": 2,
+      "by_action": {
+        "context": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 3
+        }
+      },
+      "harm_fraction_bounds": [
+        0.125,
+        0.20833333333333334
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 190.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.00010886600000148405,
+      "family": "spint",
+      "compute_ok": true,
+      "common_r2": 0.3515720811298736,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.3419682689129142,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.31850843694126435,
+          0.363745737086564
+        ],
+        "relay_difference": [
+          -0.28076023102359843,
+          0.09205488672997557
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02033460000000001,
+      "queued_max_ms": 2.280939,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "unguarded",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.2928483559488495,
+      "cpu_s": 0.19806036500000002,
+      "cpu_ms": 0.016505030416666667,
+      "cost_s": 169.91445493727613,
+      "latency_ms": {
+        "p50": 0.010344,
+        "p95": 0.011175049999999999,
+        "p99": 0.020334600000000015,
+        "p999": 2.036194874000034,
+        "max": 2.280939
+      },
+      "update_max_ms": 2.280939,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0013980339999974944,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2928483559488495,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.04401133000000001,
+      "queued_max_ms": 6.606818,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.2500463112267325,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "periodic",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.2803725816444974,
+      "offline_r2": 0.2803725816444974,
+      "service_r2": 0.42320827964329555,
+      "cpu_s": 0.22132084100000002,
+      "cpu_ms": 0.01844340341666667,
+      "cost_s": 212.93190124632062,
+      "latency_ms": {
+        "p50": 0.010805,
+        "p95": 0.014263349999999937,
+        "p99": 0.04401133000000001,
+        "p999": 2.077080836000026,
+        "max": 6.606818
+      },
+      "update_max_ms": 6.606818,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.021453806578127788,
+          "worst_start": 500
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.450518893722114,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0010067839999976513,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4311,
+      "paired_r2": 0.42320827964329555,
+      "paired_relay": 0.4226691704064156,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.006850420388022322,
+          0.44259104157658724
+        ],
+        "relay_difference": [
+          -0.0012315163374258585,
+          0.03742904851103249
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02001912,
+      "queued_max_ms": 2.391083,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3872477227742974,
+      "post_exposure_r2": 0.42112001688576317,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "half",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2928483559488495,
+      "offline_r2": 0.2928483559488495,
+      "service_r2": 0.2928483559488495,
+      "cpu_s": 0.198472213,
+      "cpu_ms": 0.016539351083333334,
+      "cost_s": 169.91486678527613,
+      "latency_ms": {
+        "p50": 0.010453,
+        "p95": 0.011168,
+        "p99": 0.02001912,
+        "p999": 2.01238521900001,
+        "max": 2.391083
+      },
+      "update_max_ms": 2.391083,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.1227157630296919,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0010325330000000577,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.42112001688576317,
+      "common_bins": 4061,
+      "paired_bins": 4831,
+      "paired_r2": 0.2928483559488495,
+      "paired_relay": 0.2928483559488495,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.044108759427304446,
+          0.44141203910600857
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019819060000000003,
+      "queued_max_ms": 6.098881,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.4084739201616091,
+      "post_exposure_r2": 0.1924561525448898,
+      "committed": 1,
+      "commit_harm": 1,
+      "commit_unknown": 0,
+      "policy": "threshold",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 415,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.10831543509552,
+      "offline_r2": 0.10831543509552,
+      "service_r2": 0.07131459300493603,
+      "cpu_s": 0.19995224,
+      "cpu_ms": 0.01666268666666667,
+      "cost_s": 254.2042478170752,
+      "latency_ms": {
+        "p50": 0.010358,
+        "p95": 0.01106105,
+        "p99": 0.01981906,
+        "p999": 1.965014928000008,
+        "max": 6.098881
+      },
+      "update_max_ms": 6.098881,
+      "updates": 23,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        },
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.043478260869565216,
+        0.13043478260869565
+      ],
+      "recovery": {
+        "recovered": false,
+        "seconds": 240.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 1,
+          "first_crossing": 1500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 21,
+          "negative": 4,
+          "worst": -0.19597632972154755,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 500,
+          "stop": 1500,
+          "reason": "raw limit crossed",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 215,
+          "audit_labels": 200,
+          "status": "accepted",
+          "response_ms": 2.4467,
+          "audit_ratio": 0.8785497568411277,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        },
+        {
+          "start": 1000,
+          "stop": 1450,
+          "released": 1500,
+          "count": 200
+        }
+      ],
+      "setup_cpu_s": 0.0010518299999979774,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.1924561525448898,
+      "common_bins": 4061,
+      "paired_bins": 4324,
+      "paired_r2": 0.07131459300493603,
+      "paired_relay": 0.2779814219928728,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.09291798388638366,
+          0.24063929970856848
+        ],
+        "relay_difference": [
+          0.12610747932855043,
+          0.24220410570610718
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019293150000000002,
+      "queued_max_ms": 1.803907,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.19402036753110363,
+      "post_exposure_r2": 0.43346238169635176,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "loss",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.28534265383398805,
+      "offline_r2": 0.28534265383398805,
+      "service_r2": 0.28534265383398805,
+      "cpu_s": 0.17995075200000002,
+      "cpu_ms": 0.014995896000000002,
+      "cost_s": 171.69771383184286,
+      "latency_ms": {
+        "p50": 0.010266,
+        "p95": 0.010884,
+        "p99": 0.019293150000000005,
+        "p999": 1.3634197240000074,
+        "max": 1.803907
+      },
+      "update_max_ms": 1.803907,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 6,
+          "first_crossing": 3000,
+          "normal": 21,
+          "scorable": 20,
+          "degraded": 10,
+          "negative": 0,
+          "worst": 0.08604577044130779,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0010469909999990534,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4265308432275279,
+      "common_bins": 4311,
+      "paired_bins": 4831,
+      "paired_r2": 0.28534265383398805,
+      "paired_relay": 0.2877011938816635,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.018318397170277445,
+          0.442229870543442
+        ],
+        "relay_difference": [
+          -0.0036445389753004837,
+          0.007401455150175717
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01945906,
+      "queued_max_ms": 2.481846,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.16784438263716184,
+      "post_exposure_r2": 0.4392735967337036,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "loss",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2877011938816635,
+      "offline_r2": 0.2877011938816635,
+      "service_r2": 0.2877011938816635,
+      "cpu_s": 0.19546406800000002,
+      "cpu_ms": 0.016288672333333337,
+      "cost_s": 171.14717753640076,
+      "latency_ms": {
+        "p50": 0.010302,
+        "p95": 0.010931,
+        "p99": 0.01945906,
+        "p999": 1.9938207960000058,
+        "max": 2.481846
+      },
+      "update_max_ms": 2.481846,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 3000,
+          "normal": 21,
+          "scorable": 20,
+          "degraded": 9,
+          "negative": 0,
+          "worst": 0.09493196054576203,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009406150000010882,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4318706413935539,
+      "common_bins": 4311,
+      "paired_bins": 4831,
+      "paired_r2": 0.2877011938816635,
+      "paired_relay": 0.2877011938816635,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.014750101510530455,
+          0.44786847721211126
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019523020000000023,
+      "queued_max_ms": 2.393236,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.16784438263716184,
+      "post_exposure_r2": 0.4392735967337036,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "no_request",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "loss",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.2877011938816635,
+      "offline_r2": 0.2877011938816635,
+      "service_r2": 0.2877011938816635,
+      "cpu_s": 0.194888171,
+      "cpu_ms": 0.016240680916666667,
+      "cost_s": 171.14660163940076,
+      "latency_ms": {
+        "p50": 0.010275,
+        "p95": 0.010913099999999998,
+        "p99": 0.019523020000000023,
+        "p999": 1.9977817200000014,
+        "max": 2.393236
+      },
+      "update_max_ms": 2.393236,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 3000,
+          "normal": 21,
+          "scorable": 20,
+          "degraded": 9,
+          "negative": 0,
+          "worst": 0.09493196054576203,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009259559999996725,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4318706413935539,
+      "common_bins": 4311,
+      "paired_bins": 4831,
+      "paired_r2": 0.2877011938816635,
+      "paired_relay": 0.2877011938816635,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.014750101510530455,
+          0.44786847721211126
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019854090000000005,
+      "queued_max_ms": 6.502728,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": false,
+        "seconds": 230.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.223965265445642,
+      "post_exposure_r2": 0.2069718233872826,
+      "committed": 1,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "loss",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.10337474123957802,
+      "offline_r2": 0.10337474123957802,
+      "service_r2": 0.20866183609814992,
+      "cpu_s": 0.20258045900000002,
+      "cpu_ms": 0.016881704916666667,
+      "cost_s": 255.3926425615013,
+      "latency_ms": {
+        "p50": 0.01034,
+        "p95": 0.013889249999999997,
+        "p99": 0.01985409,
+        "p999": 2.002480499000033,
+        "max": 6.502728
+      },
+      "update_max_ms": 6.502728,
+      "updates": 23,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.043478260869565216,
+        0.13043478260869565
+      ],
+      "recovery": {
+        "recovered": false,
+        "seconds": 210.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 3,
+          "first_crossing": 4000,
+          "normal": 21,
+          "scorable": 20,
+          "degraded": 17,
+          "negative": 4,
+          "worst": -0.9657677216836029,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "accepted",
+          "audit_ratio": 0.8366775795591984,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0009455519999974626,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.20866183609814992,
+      "common_bins": 4311,
+      "paired_bins": 4311,
+      "paired_r2": 0.20866183609814992,
+      "paired_relay": 0.4318706413935539,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.11495396487341063,
+          0.24343617193036926
+        ],
+        "relay_difference": [
+          0.0984745721647716,
+          0.2812919580781316
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.020457240000000005,
+      "queued_max_ms": 1.767437,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 130.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.4673342656015229,
+      "post_exposure_r2": 0.39714049713453836,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "swap",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.19558690186061567,
+      "offline_r2": 0.19558690186061567,
+      "service_r2": 0.19558690186061567,
+      "cpu_s": 0.181922104,
+      "cpu_ms": 0.015160175333333333,
+      "cost_s": 193.24106565745222,
+      "latency_ms": {
+        "p50": 0.010312,
+        "p95": 0.0111001,
+        "p99": 0.020457240000000005,
+        "p999": 1.3715271290000144,
+        "max": 1.767437
+      },
+      "update_max_ms": 1.767437,
+      "updates": 24,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.041666666666666664,
+        0.125
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 110.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 3,
+          "first_crossing": 7000,
+          "normal": 15,
+          "scorable": 14,
+          "degraded": 7,
+          "negative": 0,
+          "worst": 0.22132007346755123,
+          "worst_start": 7000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009400699999986273,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.3808909322991304,
+      "common_bins": 3871,
+      "paired_bins": 4391,
+      "paired_r2": 0.17653278811087292,
+      "paired_relay": 0.18870609984294506,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.1400544525220819,
+          0.4143468076901075
+        ],
+        "relay_difference": [
+          -0.011378019780259046,
+          0.03160109176953166
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.02196144000000001,
+      "queued_max_ms": 2.380274,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.4184536176834228,
+      "post_exposure_r2": 0.41632389666094183,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "no_request",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "swap",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.21567466281105618,
+      "offline_r2": 0.21567466281105618,
+      "service_r2": 0.21567466281105618,
+      "cpu_s": 0.198381004,
+      "cpu_ms": 0.01653175033333333,
+      "cost_s": 188.4364619293465,
+      "latency_ms": {
+        "p50": 0.010317,
+        "p95": 0.011332,
+        "p99": 0.021961440000000013,
+        "p999": 2.0320977490000014,
+        "max": 2.380274
+      },
+      "update_max_ms": 2.380274,
+      "updates": 24,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.041666666666666664,
+        0.125
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 4,
+          "first_crossing": 5000,
+          "normal": 15,
+          "scorable": 14,
+          "degraded": 6,
+          "negative": 0,
+          "worst": 0.22438294314359253,
+          "worst_start": 7000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009555530000042722,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.3975418371438797,
+      "common_bins": 3871,
+      "paired_bins": 4391,
+      "paired_r2": 0.19022829460836244,
+      "paired_relay": 0.18870609984294506,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.127187455490743,
+          0.4299434330926364
+        ],
+        "relay_difference": [
+          -0.03352647734336732,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019913260000000006,
+      "queued_max_ms": 5.943748,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 130.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.4184536176834228,
+      "post_exposure_r2": 0.4039262902543084,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "swap",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 383,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.20556508462649636,
+      "offline_r2": 0.20556508462649636,
+      "service_r2": 0.18870609984294506,
+      "cpu_s": 0.20062290800000002,
+      "cpu_ms": 0.01671857566666667,
+      "cost_s": 230.86500259764085,
+      "latency_ms": {
+        "p50": 0.010362,
+        "p95": 0.011038049999999999,
+        "p99": 0.019913260000000006,
+        "p999": 2.0269216810000055,
+        "max": 5.943748
+      },
+      "update_max_ms": 5.943748,
+      "updates": 24,
+      "harmful": 3,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        },
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 1
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.125,
+        0.20833333333333334
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 110.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 4,
+          "first_crossing": 5000,
+          "normal": 15,
+          "scorable": 14,
+          "degraded": 6,
+          "negative": 0,
+          "worst": 0.22438294314359253,
+          "worst_start": 7000
+        }
+      },
+      "ledger": [
+        {
+          "start": 1500,
+          "stop": 2500,
+          "reason": "two persistent excesses in first minute",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 198,
+          "audit_labels": 185,
+          "status": "reverted",
+          "response_ms": 2.199845,
+          "audit_ratio": 1.6019752491363337,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 1500,
+          "stop": 1950,
+          "released": 2000,
+          "count": 198
+        },
+        {
+          "start": 2000,
+          "stop": 2450,
+          "released": 2500,
+          "count": 185
+        }
+      ],
+      "setup_cpu_s": 0.0009266539999970291,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.3957518712190784,
+      "common_bins": 3871,
+      "paired_bins": 4391,
+      "paired_r2": 0.18870609984294506,
+      "paired_relay": 0.18870609984294506,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.1363744586254516,
+          0.42262653487336194
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01969850000000001,
+      "queued_max_ms": 6.832077,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -1.4130314778441737,
+      "post_exposure_r2": 0.41632389666094183,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "swap",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.1252373358804264,
+      "offline_r2": 0.1252373358804264,
+      "service_r2": 0.3610156200631164,
+      "cpu_s": 0.201937732,
+      "cpu_ms": 0.016828144333333333,
+      "cost_s": 250.14497712069766,
+      "latency_ms": {
+        "p50": 0.010453,
+        "p95": 0.01121305,
+        "p99": 0.01969850000000001,
+        "p999": 1.9983481750000003,
+        "max": 6.832077
+      },
+      "update_max_ms": 6.832077,
+      "updates": 24,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.041666666666666664,
+        0.125
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 4,
+          "first_crossing": 5000,
+          "normal": 15,
+          "scorable": 14,
+          "degraded": 6,
+          "negative": 0,
+          "worst": 0.22438294314359253,
+          "worst_start": 7000
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.6564268352366454,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0009362469999985024,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.35100938968894024,
+      "common_bins": 3871,
+      "paired_bins": 3871,
+      "paired_r2": 0.35100938968894024,
+      "paired_relay": 0.3957518712190784,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.30823797434028993,
+          0.4260111766788272
+        ],
+        "relay_difference": [
+          -0.023162168278761962,
+          0.1887484613411372
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019180720000000016,
+      "queued_max_ms": 2.399197,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 180.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.10038005858333965,
+      "post_exposure_r2": 0.3963700442823411,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "no_request",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "burst",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.22832591883201703,
+      "offline_r2": 0.22832591883201703,
+      "service_r2": 0.22832591883201703,
+      "cpu_s": 0.196419284,
+      "cpu_ms": 0.016368273666666665,
+      "cost_s": 185.3981987643159,
+      "latency_ms": {
+        "p50": 0.010309,
+        "p95": 0.01104605,
+        "p99": 0.019180720000000016,
+        "p999": 2.032462626000007,
+        "max": 2.399197
+      },
+      "update_max_ms": 2.399197,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 160.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 3,
+          "first_crossing": 7000,
+          "normal": 17,
+          "scorable": 16,
+          "degraded": 10,
+          "negative": 0,
+          "worst": 0.05892223804753771,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009783169999977304,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.3924408526253781,
+      "common_bins": 3871,
+      "paired_bins": 4391,
+      "paired_r2": 0.20370502399537593,
+      "paired_relay": 0.20320805315328094,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.09462681826652664,
+          0.4182226050942318
+        ],
+        "relay_difference": [
+          -0.03945606257974947,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01988729000000001,
+      "queued_max_ms": 6.486804,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 180.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -1.1656969433265294,
+      "post_exposure_r2": 0.3963700442823411,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "burst",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.13145626664141996,
+      "offline_r2": 0.13145626664141996,
+      "service_r2": 0.34500907774391365,
+      "cpu_s": 0.202431466,
+      "cpu_ms": 0.016869288833333333,
+      "cost_s": 248.65292747205922,
+      "latency_ms": {
+        "p50": 0.010441,
+        "p95": 0.01116905,
+        "p99": 0.019887290000000005,
+        "p999": 2.0154505470000093,
+        "max": 6.486804
+      },
+      "update_max_ms": 6.486804,
+      "updates": 24,
+      "harmful": 1,
+      "unknown": 2,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.041666666666666664,
+        0.125
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 160.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 3,
+          "first_crossing": 7000,
+          "normal": 17,
+          "scorable": 16,
+          "degraded": 10,
+          "negative": 0,
+          "worst": 0.05892223804753771,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.6843819435658012,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "setup_cpu_s": 0.0009287950000000933,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.33198479682693405,
+      "common_bins": 3871,
+      "paired_bins": 3871,
+      "paired_r2": 0.33198479682693405,
+      "paired_relay": 0.39185645902925004,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.2624986644049374,
+          0.40567059368291664
+        ],
+        "relay_difference": [
+          -0.02725869323310569,
+          0.1950484743726883
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.020813320000000007,
+      "queued_max_ms": 5.651766,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 180.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.10038005858333965,
+      "post_exposure_r2": 0.38177976301868777,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "burst",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 11000,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 383,
+      "availability": 1.0,
+      "service": 0.9166666666666666,
+      "r2": 0.21642833277131568,
+      "offline_r2": 0.21642833277131568,
+      "service_r2": 0.20320805315328094,
+      "cpu_s": 0.201495835,
+      "cpu_ms": 0.016791319583333332,
+      "cost_s": 228.25869596988423,
+      "latency_ms": {
+        "p50": 0.010275,
+        "p95": 0.011788,
+        "p99": 0.02081332000000001,
+        "p999": 2.0148181820000066,
+        "max": 5.651766
+      },
+      "update_max_ms": 5.651766,
+      "updates": 24,
+      "harmful": 2,
+      "unknown": 2,
+      "by_action": {
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 0
+        },
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 1
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.08333333333333333,
+        0.16666666666666666
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 160.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 3,
+          "first_crossing": 7000,
+          "normal": 17,
+          "scorable": 16,
+          "degraded": 10,
+          "negative": 0,
+          "worst": 0.05892223804753771,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [
+        {
+          "start": 1500,
+          "stop": 2500,
+          "reason": "two persistent excesses in first minute",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 198,
+          "audit_labels": 185,
+          "status": "reverted",
+          "response_ms": 2.054696,
+          "audit_ratio": 1.8746073232130818,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 1500,
+          "stop": 1950,
+          "released": 2000,
+          "count": 198
+        },
+        {
+          "start": 2000,
+          "stop": 2450,
+          "released": 2500,
+          "count": 185
+        }
+      ],
+      "setup_cpu_s": 0.0009273329999999191,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.39185645902925004,
+      "common_bins": 3871,
+      "paired_bins": 4391,
+      "paired_r2": 0.20320805315328094,
+      "paired_relay": 0.20320805315328094,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.10202073481281722,
+          0.4084741816084999
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01944349000000001,
+      "queued_max_ms": 1.770927,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 180.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": -0.07059608851367272,
+      "post_exposure_r2": 0.38756760611768926,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "burst",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 12000,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.22385627334480585,
+      "offline_r2": 0.22385627334480585,
+      "service_r2": 0.22385627334480585,
+      "cpu_s": 0.178970385,
+      "cpu_ms": 0.014914198750000001,
+      "cost_s": 186.4534647822466,
+      "latency_ms": {
+        "p50": 0.010305,
+        "p95": 0.01097505,
+        "p99": 0.019443490000000008,
+        "p999": 1.352291364000005,
+        "max": 1.770927
+      },
+      "update_max_ms": 1.770927,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 2,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.08333333333333333
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 160.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 3,
+          "first_crossing": 7000,
+          "normal": 17,
+          "scorable": 16,
+          "degraded": 10,
+          "negative": 0,
+          "worst": 0.0402492100763725,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009324870000000374,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.385083029168345,
+      "common_bins": 3871,
+      "paired_bins": 4391,
+      "paired_r2": 0.20049323435068622,
+      "paired_relay": 0.20320805315328094,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          -0.09132759260500091,
+          0.4094197878308351
+        ],
+        "relay_difference": [
+          -0.03373608374668508,
+          0.009155137704365688
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.020349100000000002,
+      "queued_max_ms": 2.445737,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3545111969049386,
+      "post_exposure_r2": 0.42174413620301354,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "timing",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 30,
+      "abstentions": 60,
+      "deadline_misses": 0,
+      "missing": 60,
+      "service_bins": 11940,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 1.2,
+      "labels": 0,
+      "availability": 0.995,
+      "service": 0.995,
+      "r2": 0.2903805473150074,
+      "offline_r2": 0.2903805473150074,
+      "service_r2": 0.2912893019171382,
+      "cpu_s": 0.197438146,
+      "cpu_ms": 0.016453178833333335,
+      "cost_s": 171.70610679039822,
+      "latency_ms": {
+        "p50": 0.010346,
+        "p95": 0.011071049999999999,
+        "p99": 0.020349100000000002,
+        "p999": 2.004897481000015,
+        "max": 2.445737
+      },
+      "update_max_ms": 2.445737,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 4,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 4,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.16666666666666666
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.12486271743089095,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009728920000000585,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4221994114062254,
+      "common_bins": 4299,
+      "paired_bins": 4801,
+      "paired_r2": 0.2912893019171382,
+      "paired_relay": 0.2912893019171382,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.040880611932657344,
+          0.44024071668613507
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.01944102,
+      "queued_max_ms": 1.770509,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.35743424930001566,
+      "post_exposure_r2": 0.41836635818933243,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "timing",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 30,
+      "abstentions": 60,
+      "deadline_misses": 0,
+      "missing": 60,
+      "service_bins": 11940,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 1.2,
+      "labels": 0,
+      "availability": 0.995,
+      "service": 0.995,
+      "r2": 0.2878919460639918,
+      "offline_r2": 0.2878919460639918,
+      "service_r2": 0.2887908649580663,
+      "cpu_s": 0.180738697,
+      "cpu_ms": 0.015061558083333334,
+      "cost_s": 172.28667164164196,
+      "latency_ms": {
+        "p50": 0.010336,
+        "p95": 0.011205,
+        "p99": 0.01944102,
+        "p999": 1.35982785900002,
+        "max": 1.770509
+      },
+      "update_max_ms": 1.770509,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 4,
+      "by_action": {
+        "normalize": {
+          "total": 24,
+          "unknown": 4,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.16666666666666666
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.11928545626302256,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009530110000000036,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.41940221345929973,
+      "common_bins": 4299,
+      "paired_bins": 4801,
+      "paired_r2": 0.2887908649580663,
+      "paired_relay": 0.2912893019171382,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.0380300948581535,
+          0.4365663306795884
+        ],
+        "relay_difference": [
+          0.00036540934849411575,
+          0.00550319442768982
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.019876800000000017,
+      "queued_max_ms": 6.686312,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.25140281368757744,
+      "post_exposure_r2": 0.42174413620301354,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "timing",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 30,
+      "abstentions": 60,
+      "deadline_misses": 0,
+      "missing": 60,
+      "service_bins": 10970,
+      "duration_s": 240.0,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.6,
+      "labels": 439,
+      "availability": 0.995,
+      "service": 0.9141666666666667,
+      "r2": 0.28100486448932094,
+      "offline_r2": 0.28100486448932094,
+      "service_r2": 0.4227472968315178,
+      "cpu_s": 0.19979116100000002,
+      "cpu_ms": 0.016649263416666667,
+      "cost_s": 213.35862368356297,
+      "latency_ms": {
+        "p50": 0.0103105,
+        "p95": 0.011186149999999997,
+        "p99": 0.019876800000000017,
+        "p999": 2.0111873320000067,
+        "max": 6.686312
+      },
+      "update_max_ms": 6.686312,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 4,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 1,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 1,
+          "harmful": 0
+        },
+        "align": {
+          "total": 22,
+          "unknown": 2,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.16666666666666666
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.06546226098953856,
+          "worst_start": 500
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 197,
+          "status": "reverted",
+          "audit_ratio": 1.3394558279860804,
+          "ineligible_bins": 0
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 197
+        }
+      ],
+      "setup_cpu_s": 0.0012696759999997198,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4227472968315178,
+      "common_bins": 4299,
+      "paired_bins": 4299,
+      "paired_r2": 0.4227472968315178,
+      "paired_relay": 0.4221994114062254,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.012050927123762108,
+          0.44076591368968876
+        ],
+        "relay_difference": [
+          -0.0012490431339323583,
+          0.02848327075104481
+        ]
+      }
+    },
+    {
+      "request_late_bins": 0,
+      "queued_p99_ms": 0.020022160000000004,
+      "queued_max_ms": 2.367667,
+      "after_loss": {
+        "loss_at": 500,
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "exposure_bins": 1000,
+      "exposure_r2": 0.3545111969049386,
+      "post_exposure_r2": 0.42174413620301354,
+      "committed": 0,
+      "commit_harm": 0,
+      "commit_unknown": 0,
+      "policy": "no_request",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "timing",
+      "bins": 12000,
+      "permitted": 4831,
+      "scored_abstentions": 30,
+      "abstentions": 60,
+      "deadline_misses": 0,
+      "missing": 60,
+      "service_bins": 11940,
+      "duration_s": 240.0,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 1.2,
+      "labels": 0,
+      "availability": 0.995,
+      "service": 0.995,
+      "r2": 0.2903805473150074,
+      "offline_r2": 0.2903805473150074,
+      "service_r2": 0.2912893019171382,
+      "cpu_s": 0.19637891200000002,
+      "cpu_ms": 0.016364909333333334,
+      "cost_s": 171.7050475563982,
+      "latency_ms": {
+        "p50": 0.0104275,
+        "p95": 0.01112905,
+        "p99": 0.020022160000000004,
+        "p999": 1.996052423000013,
+        "max": 2.367667
+      },
+      "update_max_ms": 2.367667,
+      "updates": 24,
+      "harmful": 0,
+      "unknown": 4,
+      "by_action": {
+        "align": {
+          "total": 24,
+          "unknown": 4,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0,
+        0.16666666666666666
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 20.0
+      },
+      "windows": 24,
+      "scored_windows": 23,
+      "blind": {
+        "raw": {
+          "crossings": 0,
+          "first_crossing": null,
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "crossings": 5,
+          "first_crossing": 2500,
+          "normal": 23,
+          "scorable": 22,
+          "degraded": 12,
+          "negative": 0,
+          "worst": 0.12486271743089095,
+          "worst_start": 4000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "setup_cpu_s": 0.0009541539999986526,
+      "family": "ridge",
+      "compute_ok": true,
+      "common_r2": 0.4221994114062254,
+      "common_bins": 4299,
+      "paired_bins": 4801,
+      "paired_r2": 0.2912893019171382,
+      "paired_relay": 0.2912893019171382,
+      "interval": {
+        "tail_bins": 0,
+        "blocks": 12,
+        "scored": 12,
+        "r2": [
+          0.040880611932657344,
+          0.44024071668613507
+        ],
+        "relay_difference": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

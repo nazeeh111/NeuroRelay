@@ -1,0 +1,25 @@
+{
+  "limits": {
+    "mean": 0.290968,
+    "spread": 0.569064,
+    "covariance": 1.933727,
+    "floor": 0.37347
+  },
+  "cohort": "m1a",
+  "dates": [
+    "20120924"
+  ],
+  "parameters_sha256": "da2013c053c6d2b25a6c292307cf217f3dd5cd54ced1a56f9a314351aae7a6f3",
+  "sha256": "b3f8f0fcd892369694848335db7439cd3295b15fb7a8dea88a4a148bac336b7d",
+  "order": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+  "targets": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba",
+  "lags": [
+    0,
+    3,
+    8,
+    16,
+    30,
+    50
+  ],
+  "penalty": 1.0
+}
