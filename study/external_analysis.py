@@ -151,7 +151,7 @@ def summary(by_series, contrasts=None):
     return result
 
 
-def run(root):
+def run(root, *, replication=False):
     merged = {}
     reports = {}
     total_frames = 0
@@ -159,7 +159,8 @@ def run(root):
         pack = verify(root / key, stage="reaching")
         d = pack["report"]
         require(
-            d["cohort"] == key and pack["receipt"]["run"] == EXECUTIONS[key],
+            d["cohort"] == key
+            and (replication or pack["receipt"]["run"] == EXECUTIONS[key]),
             "wrong series",
         )
         rows = defaultdict(list)
@@ -235,6 +236,11 @@ def main():
     p.add_argument("--results", type=Path, default=Path("results/reaching"))
     p.add_argument("--evidence", type=Path)
     p.add_argument("--import-only", action="store_true")
+    p.add_argument(
+        "--replication",
+        action="store_true",
+        help="permit new run IDs only for an independent replica",
+    )
     args = p.parse_args()
     if args.evidence:
         for key, id_ in EXECUTIONS.items():
@@ -245,7 +251,12 @@ def main():
                 print(key, len(bundle["report"]["results"]), flush=True)
                 del bundle
     if not args.import_only:
-        run(args.results)
+        if (
+            args.replication
+            and args.results.resolve() == Path("results/reaching").resolve()
+        ):
+            p.error("select a separate output root for a replication")
+        run(args.results, replication=args.replication)
 
 
 if __name__ == "__main__":

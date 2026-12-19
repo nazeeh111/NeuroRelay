@@ -63,6 +63,25 @@ def compare(x, y):
             ),
         )
     )
+    out["max_same_time_offline_gap"] = max(
+        (
+            abs(i["offline_r2"] - j["offline_r2"])
+            for i, j in zip(x, y)
+            if start(i) == start(j) and start(i) is not None
+        ),
+        default=None,
+    )
+    out["skipped_offline"] = summarize_days(
+        date_means(
+            [
+                dict(run=i["run"], delta=i["offline_r2"] - j["offline_r2"])
+                for i, j in zip(x, y)
+                if not i["requests"] and j["requests"]
+            ],
+            "delta",
+        )
+        or None
+    )
     out["files"] = len(x)
     return out
 
