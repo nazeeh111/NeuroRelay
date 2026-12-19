@@ -99,7 +99,13 @@ def fit(runs, *, penalty=0.08, lags=LAGS):
     y0 = y.mean(axis=0)
     z -= z0
     g = z.T @ z + np.eye(z.shape[1]) * (penalty * len(z))
-    w = np.linalg.solve(g, z.T @ (y - y0))
+    if penalty < 0:
+        raise ValueError("negative ridge penalty")
+    w = (
+        np.linalg.solve(g, z.T @ (y - y0))
+        if penalty
+        else np.linalg.lstsq(g, z.T @ (y - y0), rcond=1e-10)[0]
+    )
     return Model(mu, sd, w, y0 - z0 @ w, cov, np.asarray(lags))
 
 

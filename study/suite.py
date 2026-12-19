@@ -1,0 +1,223 @@
+"""Execute the fixed protocol. Only aggregate reports and model parameters persist."""
+
+import os
+import platform
+import random
+from dataclasses import asdict
+from importlib.metadata import version
+from pathlib import Path
+from time import perf_counter, process_time
+
+import torch
+from threadpoolctl import threadpool_info
+
+from neurorelay import Controller, fit
+from neurorelay.alternatives import MLP, Kalman, fit_kalman
+from neurorelay.controller import POLICIES, TUNED_LAGS, TUNED_PENALTY
+
+from .export import receipt, reload, save_heads, write_json
+from .learned import EPOCHS, SEED, Spint, train
+from .partition import checkpoint, prepare, setup, training_rows
+from .recordings import check_runs
+from .replay import FAULTS, common, play, r2
+
+EXTRA = (
+    "single",
+    "ols",
+    "kalman",
+    "mlp",
+    "mlp_running",
+    "spint",
+    "blind_fixed",
+    "blind_relay",
+)
+STRESS = ("running", "fixed", "relay", "no_request")
+TRACED = {
+    "relay",
+    "fixed",
+    "running",
+    "no_request",
+    "threshold",
+    "cusum",
+    "blind_relay",
+    "full_fit",
+    "unguarded",
+    "mlp_running",
+}
+
+
+def model_bytes(model):
+    return sum(v.nbytes for v in vars(model).values())
+
+
+def build(train_runs, thresholds, folder):
+    rows = training_rows(train_runs)
+    costs = {}
+
+    def timed(name, fn):
+        wall = perf_counter()
+        t = process_time()
+        value = fn()
+        costs[name] = dict(cpu_s=process_time() - t, wall_s=perf_counter() - wall)
+        return value
+
+    base = timed("ridge", lambda: fit(rows, penalty=TUNED_PENALTY, lags=TUNED_LAGS))
+    single = timed("single", lambda: fit(rows, penalty=0.08, lags=(0, 12)))
+    ols = timed("ols", lambda: fit(rows, penalty=0, lags=TUNED_LAGS))
+    heads = {"kalman": timed("kalman", lambda: fit_kalman(rows))}
+    for k in ("mlp", "spint"):
+        heads[k], steps = timed(k, lambda: train(rows, base, k))
+        costs[k].update(steps=steps, seed=SEED, epochs=EPOCHS)
+    meta = checkpoint(base, thresholds, train_runs, folder)
+    save_heads(folder, heads)
+    base, heads = reload(folder, heads, meta)
+    for k, v in (("ridge", base), ("ols", ols), ("single", single)):
+        costs[k]["bytes"] = model_bytes(v)
+    costs["kalman"]["bytes"] = sum(x.nbytes for x in heads["kalman"])
+    costs["mlp"]["bytes"] = model_bytes(base) + model_bytes(heads["mlp"])
+    costs["spint"]["bytes"] = sum(
+        p.numel() * p.element_size() for p in heads["spint"][0].parameters()
+    ) + sum(x.nbytes for x in heads["spint"][1:])
+    for k, v in costs.items():
+        v["within"] = v["bytes"] <= 32 * 1024**2 and v["cpu_s"] <= 900
+    return dict(base=base, single=single, ols=ols, **heads), meta, costs
+
+
+def create(name, m, limits, idx):
+    if name == "spint":
+        return Spint(m["spint"], limits, m["base"].channels)
+    if name == "kalman":
+        return Kalman(m["kalman"], limits)
+    if name.startswith("mlp"):
+        return MLP(m["base"], m["mlp"], limits=limits, running=name == "mlp_running")
+    if name in ("ols", "single"):
+        return Controller(m[name], "retain", limits=limits, ordinal=idx)
+    return Controller(
+        m["base"], name.removeprefix("blind_"), limits=limits, ordinal=idx
+    )
+
+
+def trim_trial(run):
+    from dataclasses import replace
+
+    n = min(12000, len(run.x))
+    return replace(
+        run,
+        x=run.x[:n],
+        y=run.y[:n],
+        mask=run.mask[:n],
+        clock=run.clock[:n],
+        starts=run.starts[:n],
+    )
+
+
+def info():
+    return dict(
+        machine=platform.machine(),
+        python=platform.python_version(),
+        platform=platform.system(),
+        packages={
+            k: version(k)
+            for k in (
+                "numpy",
+                "torch",
+                "pynwb",
+                "h5py",
+                "scikit-learn",
+                "falcon-challenge",
+                "scipy",
+                "hdmf",
+            )
+        },
+        libraries=[
+            {k: lib[k] for k in ("prefix", "num_threads", "version")}
+            for lib in threadpool_info()
+        ],
+    )
+
+
+def main():
+    cohort = os.environ.get("COHORT", "m1a")
+    trial = os.environ.get("STAGE", "study") == "trial"
+    if trial and cohort != "m1a":
+        raise ValueError("the rehearsal uses development data only")
+    torch.set_num_threads(1)
+    train_runs, assets, thresholds = setup(cohort, rehearsal=trial)
+    if trial:
+        train_runs = [trim_trial(r) for r in train_runs]
+    folder = Path("runs") / ("trial" if trial else "study") / cohort
+    folder.mkdir(parents=True, exist_ok=True)
+    models, meta, costs = build(train_runs, thresholds, folder)
+    print("Fit complete", costs, flush=True)
+    system = info()
+    if any(lib["num_threads"] != 1 for lib in system["libraries"]):
+        raise RuntimeError("study requires one thread per library")
+    report = dict(
+        cohort=cohort,
+        stage="trial" if trial else "study",
+        environment=system,
+        learning=costs,
+        model=meta,
+        thresholds=asdict(thresholds),
+        train=[r.audit() for r in train_runs],
+        test=[],
+        results=[],
+    )
+    trace = {}
+    rng = random.Random(4207)
+    with torch.inference_mode():
+        for idx, asset in enumerate(assets, 1):
+            run = prepare(cohort, asset)
+            if trial:
+                run = trim_trial(run)
+            check_runs(train_runs + [run])
+            report["test"].append(run.audit())
+            print("Testing", run.key, len(run.x), flush=True)
+            for fault in ("natural", *FAULTS):
+                names = list(POLICIES + EXTRA if fault == "natural" else STRESS)
+                rng.shuffle(names)
+                results = {}
+                for name in names:
+                    engine = create(name, models, thresholds, idx)
+                    o = play(
+                        run,
+                        engine,
+                        name=name,
+                        labels=not name.startswith("blind_"),
+                        fault=fault,
+                    )
+                    results[name] = o
+                    stats = o.stats
+                    family = (
+                        "mlp"
+                        if name == "mlp_running"
+                        else name
+                        if name in costs
+                        else "ridge"
+                    )
+                    stats["family"] = family
+                    stats["compute_ok"] = bool(
+                        stats["latency_ms"]["p99"] <= 2
+                        and stats["cpu_ms"] <= 1
+                        and costs[family]["within"]
+                    )
+                    if name in TRACED:
+                        trace[f"{run.key}/{fault}/{name}"] = o.windows
+                common(run, results.values())
+                for name, o in results.items():
+                    pair = run.mask & o.service & results["relay"].service
+                    o.stats.update(
+                        paired_bins=int(pair.sum()),
+                        paired_r2=r2(run.y, o.pred, pair),
+                        paired_relay=r2(run.y, results["relay"].pred, pair),
+                    )
+                    report["results"].append(o.stats)
+                print("Finished", run.key, fault, len(results), flush=True)
+    write_json(folder / "report.json", report)
+    write_json(folder / "windows.json", trace, compact=True)
+    receipt(folder)
+    print("Recorded", len(report["results"]), "outcomes", flush=True)
+
+
+if __name__ == "__main__":
+    main()

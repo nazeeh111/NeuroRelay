@@ -1,0 +1,312 @@
+{
+  "transition": [
+    "20120924",
+    "20120926"
+  ],
+  "model": {
+    "limits": {
+      "mean": 0.290968,
+      "spread": 0.569064,
+      "covariance": 1.933727,
+      "floor": 0.37347
+    },
+    "cohort": "m1a",
+    "dates": [
+      "20120924"
+    ],
+    "parameters_sha256": "bc62f2bcae190e071cc05ff2a3c0bd9d85cba9342d5d7a750c4a705436e09210",
+    "sha256": "22ef3a6e6e6b742092af210eb1956be49a10bdda34ba8f85b9d7d0f52650553c",
+    "order": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+    "targets": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba",
+    "lags": [
+      0,
+      3,
+      8,
+      16,
+      30,
+      50
+    ],
+    "penalty": 1.0
+  },
+  "tests": [
+    {
+      "policy": "running",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 171573,
+      "permitted": 54219,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 171573,
+      "duration_s": 3431.46,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.4800256506522198,
+      "offline_r2": 0.4800256506522198,
+      "service_r2": 0.4800256506522198,
+      "cpu_s": 3.17888347,
+      "cpu_ms": 0.01852787717181608,
+      "cost_s": 1787.450064282934,
+      "latency_ms": {
+        "p50": 0.013335,
+        "p95": 0.014287,
+        "p99": 0.02666,
+        "p999": 1.2645360120000033,
+        "max": 1.797431
+      },
+      "update_max_ms": 1.797431,
+      "updates": 343,
+      "harmful": 1,
+      "unknown": 50,
+      "by_action": {
+        "normalize": {
+          "total": 343,
+          "unknown": 50,
+          "harmful": 1
+        }
+      },
+      "harm_fraction_bounds": [
+        0.0029154518950437317,
+        0.14868804664723032
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "windows": 344,
+      "scored_windows": 294,
+      "blind": {
+        "raw": {
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "normal": 332,
+          "scorable": 285,
+          "degraded": 87,
+          "negative": 7,
+          "worst": -1.1224775804650164,
+          "worst_start": 76000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "common_r2": 0.4844499077290014,
+      "common_bins": 53699
+    },
+    {
+      "policy": "relay",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 171573,
+      "permitted": 54219,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 171573,
+      "duration_s": 3431.46,
+      "requests": 0,
+      "calibration_s": 0.0,
+      "occupied_s": 0.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 0.0,
+      "labels": 0,
+      "availability": 1.0,
+      "service": 1.0,
+      "r2": 0.4783542620780161,
+      "offline_r2": 0.4783542620780161,
+      "service_r2": 0.4783542620780161,
+      "cpu_s": 3.3671975950000004,
+      "cpu_ms": 0.019625451527921063,
+      "cost_s": 1793.373681444771,
+      "latency_ms": {
+        "p50": 0.013365,
+        "p95": 0.014607399999999994,
+        "p99": 0.02716,
+        "p999": 1.8126283200000064,
+        "max": 2.394955
+      },
+      "update_max_ms": 2.394955,
+      "updates": 343,
+      "harmful": 3,
+      "unknown": 50,
+      "by_action": {
+        "align": {
+          "total": 317,
+          "unknown": 43,
+          "harmful": 3
+        },
+        "normalize": {
+          "total": 26,
+          "unknown": 7,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.008746355685131196,
+        0.15451895043731778
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 30.0
+      },
+      "windows": 344,
+      "scored_windows": 294,
+      "blind": {
+        "raw": {
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "normal": 332,
+          "scorable": 285,
+          "degraded": 87,
+          "negative": 8,
+          "worst": -1.4102090734659014,
+          "worst_start": 76000
+        }
+      },
+      "ledger": [],
+      "releases": [],
+      "common_r2": 0.48275472119219776,
+      "common_bins": 53699
+    },
+    {
+      "policy": "fixed",
+      "run": "20120926",
+      "cohort": "m1a",
+      "fault": "natural",
+      "bins": 171573,
+      "permitted": 54219,
+      "scored_abstentions": 0,
+      "abstentions": 0,
+      "deadline_misses": 0,
+      "missing": 0,
+      "service_bins": 170573,
+      "duration_s": 3431.46,
+      "requests": 1,
+      "calibration_s": 20.0,
+      "occupied_s": 20.0,
+      "unfilled_s": 0.0,
+      "downtime_s": 20.0,
+      "labels": 457,
+      "availability": 1.0,
+      "service": 0.994171577112949,
+      "r2": 0.4772075108033863,
+      "offline_r2": 0.4772075108033863,
+      "service_r2": 0.4827878131622356,
+      "cpu_s": 3.3977298570000003,
+      "cpu_ms": 0.0198034064625553,
+      "cost_s": 1837.3392448356121,
+      "latency_ms": {
+        "p50": 0.013385,
+        "p95": 0.014317,
+        "p99": 0.027121,
+        "p999": 1.8910852160000162,
+        "max": 4.433076
+      },
+      "update_max_ms": 4.433076,
+      "updates": 343,
+      "harmful": 3,
+      "unknown": 50,
+      "by_action": {
+        "recalibrate": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "rollback": {
+          "total": 1,
+          "unknown": 0,
+          "harmful": 0
+        },
+        "align": {
+          "total": 315,
+          "unknown": 43,
+          "harmful": 3
+        },
+        "normalize": {
+          "total": 26,
+          "unknown": 7,
+          "harmful": 0
+        }
+      },
+      "harm_fraction_bounds": [
+        0.008746355685131196,
+        0.15451895043731778
+      ],
+      "recovery": {
+        "recovered": true,
+        "seconds": 40.0
+      },
+      "windows": 344,
+      "scored_windows": 294,
+      "blind": {
+        "raw": {
+          "normal": 0,
+          "scorable": 0,
+          "degraded": 0,
+          "negative": 0,
+          "worst": null,
+          "worst_start": null
+        },
+        "corrected": {
+          "normal": 332,
+          "scorable": 285,
+          "degraded": 88,
+          "negative": 8,
+          "worst": -1.4102090734659014,
+          "worst_start": 76000
+        }
+      },
+      "ledger": [
+        {
+          "start": 0,
+          "stop": 1000,
+          "reason": "scheduled start",
+          "charged_s": 20.0,
+          "observed": 1000,
+          "fit_labels": 242,
+          "audit_labels": 215,
+          "status": "reverted",
+          "audit_ratio": 1.5110503815090288
+        }
+      ],
+      "releases": [
+        {
+          "start": 0,
+          "stop": 450,
+          "released": 500,
+          "count": 242
+        },
+        {
+          "start": 500,
+          "stop": 950,
+          "released": 1000,
+          "count": 215
+        }
+      ],
+      "common_r2": 0.4827878131622356,
+      "common_bins": 53699
+    }
+  ]
+}
