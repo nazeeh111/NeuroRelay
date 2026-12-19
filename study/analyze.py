@@ -54,11 +54,36 @@ def require(ok, why):
 def audit(report):
     animal = report["cohort"]
     rehearsal = report["stage"] == "trial"
-    require(report["stage"] in ("trial", "study"), "unknown report stage")
-    train, test = split(animal, rehearsal=rehearsal)
+    external = report["stage"] == "reaching"
+    require(report["stage"] in ("trial", "study", "reaching"), "unknown report stage")
+    if external:
+        from .probe import groups, parts
+
+        all_files = groups()[animal]
+        train, test = all_files[:2], all_files[2:]
+        require(
+            set(report["source_audit"]) == {parts(a)[1] for a in all_files},
+            "incomplete source audit",
+        )
+        for asset in all_files:
+            key = parts(asset)[1]
+            entry = report["source_audit"][key]
+            require(
+                entry["sha256"] == asset["sha256"]
+                and entry["source_subject"] == animal[0]
+                and entry["task"] == animal[2:],
+                "invalid archive record",
+            )
+        require(
+            all(r["subject"] == animal[0] for r in report["test"] + report["train"]),
+            "subject mismatch",
+        )
+    else:
+        train, test = split(animal, rehearsal=rehearsal)
     for inputs, name in ((train, "train"), (test, "test")):
         require(
-            [session(a["path"]) for a in inputs] == [r["run"] for r in report[name]],
+            [parts(a)[1] if external else session(a["path"]) for a in inputs]
+            == [r["run"] for r in report[name]],
             name + " coverage",
         )
     require(
@@ -78,8 +103,12 @@ def audit(report):
     expected = {
         (r["run"], f, p)
         for r in report["test"]
-        for f in CONDITIONS
-        for p in (NATURAL if f == "natural" else STRESS)
+        for f in (("natural",) if external else CONDITIONS)
+        for p in (
+            (NATURAL | {"mlp_startup"} if external else NATURAL)
+            if f == "natural"
+            else STRESS
+        )
     }
     actual = [(a["run"], a["fault"], a["policy"]) for a in report["results"]]
     require(

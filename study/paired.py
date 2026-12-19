@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from time import process_time
 
 import numpy as np
 
@@ -11,7 +12,7 @@ from neurorelay import open_session
 
 from .analyze import SOURCES
 from .partition import prepare, split
-from .replay import common, play, r2
+from .replay import common, interval, play, r2
 
 ARMS = (
     "running",
@@ -35,6 +36,9 @@ def main():
     windows = {}
     for cohort in SOURCES:
         directory = Path("results") / cohort
+        train_ok = json.loads((directory / "report.json").read_text())["learning"][
+            "mlp"
+        ]["within"]
         trials = []
         for i, asset in enumerate(split(cohort)[1], 1):
             run = prepare(cohort, asset)
@@ -45,6 +49,7 @@ def main():
             )
             arms = {}
             for name in ARMS:
+                start = process_time()
                 engine = open_session(
                     directory,
                     decoder="startup",
@@ -53,16 +58,27 @@ def main():
                     policy=name.removeprefix("blind_"),
                     ordinal=i,
                 )
+                setup = process_time() - start
                 out = play(
                     run, engine, labels=name != "blind_relay", name="startup_" + name
                 )
+                out.stats.update(
+                    setup_cpu_s=setup,
+                    family="mlp",
+                    compute_ok=bool(
+                        train_ok
+                        and out.stats["latency_ms"]["p99"] <= 2
+                        and out.stats["cpu_ms"] <= 1
+                    ),
+                )
                 arms[name] = out
-                if name in ("running", "relay", "fixed", "no_request"):
-                    windows[f"{cohort}/{run.key}/natural/startup_{name}"] = out.windows
+                windows[f"{cohort}/{run.key}/natural/startup_{name}"] = out.windows
             np.testing.assert_allclose(
                 arms["running"].stats["offline_r2"], reference["offline_r2"], atol=1e-7
             )
             common(run, arms.values())
+            for value in arms.values():
+                value.stats["interval"] = interval(run, value.pred, arms["relay"].pred)
             for base in ("running", "relay", "no_request"):
                 for a in arms.values():
                     mask = run.mask & arms[base].service & a.service

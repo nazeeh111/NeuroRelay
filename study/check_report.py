@@ -17,6 +17,7 @@ if __name__ == "__main__":
         "native",
         "pilot",
         "within",
+        "minival",
         "tune",
         "audit",
         "smoke",

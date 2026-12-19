@@ -169,9 +169,9 @@ def verify(directory, *, stage="study"):
     return dict(receipt=ledger, report=report, windows=trace)
 
 
-def collect(source, target):
+def collect(source, target, *, stage="study"):
     """Import a checked bundle once, leaving the study's reports byte-identical."""
-    bundle = verify(source)
+    bundle = verify(source, stage=stage)
     target = target / bundle["report"]["cohort"]
     target.mkdir(exist_ok=True, parents=True)
     if any(target.iterdir()):
@@ -179,13 +179,18 @@ def collect(source, target):
             read(target / "receipt.json") == bundle["receipt"],
             "existing receipt belongs to a different run",
         )
-        return verify(target)
+        return verify(target, stage=stage)
     for name in (*PARAMS, "decoder.json", "report.json", "receipt.json"):
-        shutil.copyfile(source / name, target / name)
+        if stage == "reaching" and name == "report.json":
+            (target / (name + ".gz")).write_bytes(
+                gzip.compress((source / name).read_bytes(), compresslevel=6, mtime=0)
+            )
+        else:
+            shutil.copyfile(source / name, target / name)
     (target / "windows.json.gz").write_bytes(
-        gzip.compress((source / "windows.json").read_bytes(), mtime=0)
+        gzip.compress((source / "windows.json").read_bytes(), compresslevel=6, mtime=0)
     )
-    return verify(target)
+    return verify(target, stage=stage)
 
 
 def main():
