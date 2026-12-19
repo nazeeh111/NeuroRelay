@@ -31,6 +31,10 @@ CHECKS = (
     ("startup", "running", "startup_running"),
     ("startup", "no_request", "startup_no_request"),
     ("startup", "relay", "startup_relay"),
+    *(
+        ("clipped", p, "clipped_" + p)
+        for p in ("no_request", "fixed", "delayed", "relay")
+    ),
 )
 
 
@@ -89,7 +93,7 @@ def verify_record(stats, baseline):
     )
 
 
-def replay_cohort(dataset, folder, secondary, *, external=False, quick=False):
+def replay_cohort(dataset, folder, secondary, clipped, *, external=False, quick=False):
     report = verify(folder, stage="reaching" if external else "study")["report"]
     if external:
         from .reaching import groups, load_reaching
@@ -106,6 +110,12 @@ def replay_cohort(dataset, folder, secondary, *, external=False, quick=False):
         for r in report["results"] + secondary[dataset]
         if r["fault"] == "natural"
     }
+    for source in clipped[dataset]:
+        if source["policy"].startswith("cap_"):
+            continue
+        tag = "clipped_" + source["policy"]
+        require((source["run"], tag) not in expected, "ambiguous checkpoint reference")
+        expected[source["run"], tag] = dict(source, policy=tag)
     observed = []
     records = []
     for i, asset in keys:
@@ -119,7 +129,13 @@ def replay_cohort(dataset, folder, secondary, *, external=False, quick=False):
         check_runs(observed)
         require(report["model"]["dates"][-1][:8] < run.key[:8], "training overlap")
         for decoder, policy, tag in CHECKS:
-            if quick and tag not in ("relay", "fixed", "startup_no_request"):
+            if quick and tag not in (
+                "relay",
+                "fixed",
+                "startup_no_request",
+                "clipped_relay",
+                "clipped_no_request",
+            ):
                 continue
             engine = open_session(
                 folder,
@@ -155,8 +171,9 @@ def replay_cohort(dataset, folder, secondary, *, external=False, quick=False):
 
 def run_checks(root, quick, extended):
     primary = comparison(root / "paired")
+    clipped = comparison(root / "feedback")
     checks = [
-        replay_cohort(name, root / name, primary, quick=quick)
+        replay_cohort(name, root / name, primary, clipped, quick=quick)
         for name in (("m2",) if quick else SOURCES)
     ]
     rows = [
@@ -181,11 +198,12 @@ def run_checks(root, quick, extended):
         cursor = {}
         for name in sorted(groups()):
             verified = replay_cohort(
-                name, root / "reaching" / name, tests, external=True
+                name, root / "reaching" / name, tests, clipped, external=True
             )
             cursor[name] = dict(
                 date=verified["dates"][0],
                 compared=len(verified["results"]),
+                results=verified["results"],
                 controller=next(
                     r for r in verified["results"] if r["policy"] == "relay"
                 ),
@@ -193,6 +211,17 @@ def run_checks(root, quick, extended):
         result["cursor"] = cursor
     result["verified"] = sum(len(x["results"]) for x in checks) + sum(
         v["compared"] for v in result.get("cursor", {}).values()
+    )
+    all_rows = [
+        r for d in [*checks, *result.get("cursor", {}).values()] for r in d["results"]
+    ]
+    require(result["verified"] == len(all_rows), "missing check")
+    result["inventory"] = dict(
+        comparisons=len(all_rows),
+        **{
+            name: round(sum(r[name] for r in all_rows), 6)
+            for name in (*fields, "downtime_s", "deadline_misses")
+        },
     )
     return result
 
@@ -205,7 +234,13 @@ def statement(results):
         "Recording      Policy               Billed  Occupied  Unfilled  Downtime  Labels  Decision",
     ]
     for row in m2["results"]:
-        if row["policy"] not in ("relay", "fixed", "startup_no_request"):
+        if row["policy"] not in (
+            "relay",
+            "fixed",
+            "startup_no_request",
+            "clipped_relay",
+            "clipped_no_request",
+        ):
             continue
         require(
             math.isclose(row["calibration_s"], row["occupied_s"] + row["unfilled_s"]),

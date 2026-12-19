@@ -1,6 +1,7 @@
 """Matched controls must differ only through their paid corrections and service."""
 
 import json
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -64,7 +65,10 @@ def test_refresh_and_correct_residual_baseline(audit_target, status):
             assert fixed.windows[1]["commit_delta"] > 0
 
 
-def test_seven_policies_share_the_released_weights_and_transform():
+def test_seven_policies_share_the_released_weights_and_transform(monkeypatch):
+    # Exact quotas require on-time eligibility. Use a deterministic clock
+    # in this fixture only. The recorded runner always measures wall time.
+    monkeypatch.setattr("study.feedback.play", partial(play, timer=lambda: 0))
     d = Path("results/m1a")
     rng = np.random.default_rng(920)
     n = 2511
@@ -169,3 +173,16 @@ def test_commit_uses_refreshed_nonconstant_base_on_the_same_third_block():
     old = paid.base_history[0](r.x[1000:].astype(float))
     assert abs(expected - (actual - score(old))) > 0.02
     assert paid.windows[1]["commit_delta"] == pytest.approx(expected)
+
+
+def test_late_clipped_request_bills_all_time_and_withholds_already_arrived_row():
+    r = example(2600)
+    elapsed = np.full(len(r.x), 1000, dtype=int)
+    elapsed[1499] = 25_000_000
+    ticks = iter(np.column_stack([np.zeros_like(elapsed), elapsed]).ravel().tolist())
+    v = play(r, model("delayed"), timer=lambda: next(ticks)).stats
+    assert v["requests"] == 1 and v["calibration_s"] == v["occupied_s"] == 20
+    assert v["request_late_bins"] == v["deadline_misses"] == 1
+    assert v["ledger"][0]["fit_labels"] == 449
+    assert v["ledger"][0]["audit_labels"] == 450
+    assert v["labels"] == 899 and v["downtime_s"] == pytest.approx(20.02)

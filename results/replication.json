@@ -1,0 +1,20 @@
+{
+  "prefixes": 117,
+  "comparisons": 468,
+  "reconciliation": {
+    "matching_releases_and_status": 468,
+    "equal_starts": 200,
+    "equal_timed_eligibility": 200,
+    "different_on_time_score": 4
+  },
+  "eligibility_changes": [],
+  "repeat_only": {
+    "predictions_compared": 782806,
+    "requests": 434,
+    "calibration_s": 8680,
+    "occupied_s": 8645.12,
+    "unfilled_s": 34.88,
+    "labels": 186322,
+    "truncated": 8
+  }
+}
