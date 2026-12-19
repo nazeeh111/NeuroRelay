@@ -6,7 +6,7 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer, guard, dose, change, licenses, refit]
+        options: [pilot, native, within, minival, tune, audit, smoke, trial, study, recheck, probe, inventory, clocks, reaching, startup, diagnostic, paired, stress, transfer, guard, dose, change, licenses, refit, verify]
         required: true
       cohort:
         description: Cohort for full study (other stages have fixed inputs)
@@ -38,7 +38,10 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.11'
-      - run: sh study/install.sh
+      - if: inputs.stage != 'verify'
+        run: sh study/install.sh
+      - if: inputs.stage == 'verify'
+        run: python -m pip install numpy==1.26.4 pytest==8.3.5
       - run: python -m pytest -q
       - name: Run selected check
         run: |
@@ -49,7 +52,7 @@ jobs:
               sh study/spint.sh
               module=suite
               ;;
-            guard|dose) module="$STAGE" ;;
+            guard|dose|verify) module="$STAGE" ;;
             change) module=recheck ;;
             paired|stress|transfer) module=paired ;;
             recheck) sh study/spint.sh; module=recheck ;;
@@ -63,6 +66,9 @@ jobs:
             echo "::error::$(tail -n 5 "$RUNNER_TEMP/replay.log" | tr '\n' ' ' | cut -c1-650)"
             exit 1
           }
+          if [ "$STAGE" = verify ]; then
+            python -m study.publication
+          fi
           python -m study.check_report
           git diff --exit-code
       - if: inputs.stage != 'trial' && inputs.stage != 'study' && inputs.stage != 'reaching' && inputs.stage != 'paired' && inputs.stage != 'stress' && inputs.stage != 'transfer' && inputs.stage != 'guard' && inputs.stage != 'dose' && inputs.stage != 'refit'

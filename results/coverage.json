@@ -1,0 +1,430 @@
+{
+  "manifest_objects": 154,
+  "unique_hashes": 154,
+  "subject_ids": 7,
+  "series": {
+    "m1a": {
+      "subject": "MonkeyL",
+      "run": "50513843837",
+      "input_layout": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+      "target_layout": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba",
+      "input_digests": 7,
+      "train": {
+        "recordings": [
+          "20120924",
+          "20120926"
+        ],
+        "dates": 2,
+        "bins": 353165,
+        "labels": 108816,
+        "irregular": 0,
+        "prefix_excluded": 1658,
+        "bytes": 153345709
+      },
+      "test": {
+        "recordings": [
+          "20120927",
+          "20120928",
+          "20121004",
+          "20121017",
+          "20121024"
+        ],
+        "dates": 5,
+        "bins": 349531,
+        "labels": 107375,
+        "irregular": 0,
+        "prefix_excluded": 1966,
+        "bytes": 155912857
+      },
+      "minival_files": 4
+    },
+    "m1b": {
+      "subject": "MonkeyX",
+      "run": "50513847359",
+      "input_layout": "f30316f27bcf1b6e54e5abe280d5a15ee099aa3bf479df8d764cd2c86cf7c26d",
+      "target_layout": "a9d5148a9670d0da7fba4547f5f291a9fcdd49240839e3a177727f5abd21e8ba",
+      "input_digests": 8,
+      "train": {
+        "recordings": [
+          "20121206",
+          "20121207"
+        ],
+        "dates": 2,
+        "bins": 337578,
+        "labels": 113144,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 111822090
+      },
+      "test": {
+        "recordings": [
+          "20121210",
+          "20121212",
+          "20121213",
+          "20121214",
+          "20121218",
+          "20121219"
+        ],
+        "dates": 6,
+        "bins": 344467,
+        "labels": 125124,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 119796473
+      },
+      "minival_files": 4
+    },
+    "m2": {
+      "subject": "MonkeyN",
+      "run": "50513851079",
+      "input_layout": "73e26993a55121dededc9dcbb852b0d8fda9df54319622e1971b6998c8c5abe6",
+      "target_layout": "5ae095df4bfd7039a4fd04de7d629ab2e885536d2e8e47f9ecfd0d0ab8245472",
+      "input_digests": 13,
+      "train": {
+        "recordings": [
+          "20201019Run1",
+          "20201019Run2",
+          "20201020Run1",
+          "20201020Run2"
+        ],
+        "dates": 2,
+        "bins": 71226,
+        "labels": 71172,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 8550930994
+      },
+      "test": {
+        "recordings": [
+          "20201027Run1",
+          "20201027Run2",
+          "20201028Run1",
+          "20201030Run1",
+          "20201030Run2",
+          "20201118Run1",
+          "20201119Run1",
+          "20201124Run1",
+          "20201124Run2"
+        ],
+        "dates": 6,
+        "bins": 60142,
+        "labels": 60142,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 7241265670
+      },
+      "minival_files": 7
+    },
+    "C-CO": {
+      "subject": "C",
+      "run": "50518761912",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 53,
+      "train": {
+        "recordings": [
+          "20131003",
+          "20131022"
+        ],
+        "dates": 2,
+        "bins": 64023,
+        "labels": 57143,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 67026704
+      },
+      "test": {
+        "recordings": [
+          "20131023",
+          "20131031",
+          "20131101",
+          "20131203",
+          "20131204",
+          "20131219",
+          "20131220",
+          "20150309",
+          "20150311",
+          "20150312",
+          "20150313",
+          "20150319",
+          "20150629",
+          "20150630",
+          "20150701",
+          "20150703",
+          "20150706",
+          "20150707",
+          "20150708",
+          "20150709",
+          "20150710",
+          "20150713",
+          "20150714",
+          "20150715",
+          "20150716",
+          "20151103",
+          "20151104",
+          "20151106",
+          "20151109",
+          "20151110",
+          "20151112",
+          "20151113",
+          "20151116",
+          "20151117",
+          "20151119",
+          "20151120",
+          "20151201",
+          "20160909",
+          "20160912",
+          "20160914",
+          "20160915",
+          "20160919",
+          "20160921",
+          "20160923",
+          "20160929",
+          "20161005",
+          "20161006",
+          "20161007",
+          "20161011",
+          "20161013",
+          "20161021"
+        ],
+        "dates": 51,
+        "bins": 3088618,
+        "labels": 2843925,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 7532379172
+      },
+      "minival_files": 0
+    },
+    "C-RT": {
+      "subject": "C",
+      "run": "50518770409",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 15,
+      "train": {
+        "recordings": [
+          "20131009",
+          "20131010"
+        ],
+        "dates": 2,
+        "bins": 95955,
+        "labels": 76312,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 102682428
+      },
+      "test": {
+        "recordings": [
+          "20131011",
+          "20131028",
+          "20131029",
+          "20131209",
+          "20131210",
+          "20131212",
+          "20131213",
+          "20131217",
+          "20131218",
+          "20150316",
+          "20150317",
+          "20150318",
+          "20150320"
+        ],
+        "dates": 13,
+        "bins": 1126854,
+        "labels": 871917,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 2035930678
+      },
+      "minival_files": 0
+    },
+    "J-CO": {
+      "subject": "J",
+      "run": "50518735946",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 3,
+      "train": {
+        "recordings": [
+          "20160405",
+          "20160406"
+        ],
+        "dates": 2,
+        "bins": 114146,
+        "labels": 93786,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 65891076
+      },
+      "test": {
+        "recordings": [
+          "20160407"
+        ],
+        "dates": 1,
+        "bins": 53897,
+        "labels": 49245,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 22119020
+      },
+      "minival_files": 0
+    },
+    "M-CO": {
+      "subject": "M",
+      "run": "50518766183",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 22,
+      "train": {
+        "recordings": [
+          "20140203",
+          "20140217"
+        ],
+        "dates": 2,
+        "bins": 132682,
+        "labels": 123389,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 151124816
+      },
+      "test": {
+        "recordings": [
+          "20140218",
+          "20140303",
+          "20140304",
+          "20140306",
+          "20140307",
+          "20140626",
+          "20140627",
+          "20140929",
+          "20141203",
+          "20150511",
+          "20150512",
+          "20150610",
+          "20150611",
+          "20150612",
+          "20150615",
+          "20150616",
+          "20150617",
+          "20150623",
+          "20150625",
+          "20150626"
+        ],
+        "dates": 20,
+        "bins": 2141684,
+        "labels": 1990863,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 2161235832
+      },
+      "minival_files": 0
+    },
+    "M-RT": {
+      "subject": "M",
+      "run": "50518993399",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 6,
+      "train": {
+        "recordings": [
+          "20140114",
+          "20140115"
+        ],
+        "dates": 2,
+        "bins": 131431,
+        "labels": 102830,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 290643208
+      },
+      "test": {
+        "recordings": [
+          "20140116",
+          "20140214",
+          "20140221",
+          "20140224"
+        ],
+        "dates": 4,
+        "bins": 199137,
+        "labels": 153005,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 312248324
+      },
+      "minival_files": 0
+    },
+    "T-CO": {
+      "subject": "T",
+      "run": "50518997399",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 6,
+      "train": {
+        "recordings": [
+          "20130819",
+          "20130821"
+        ],
+        "dates": 2,
+        "bins": 89999,
+        "labels": 84126,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 67100492
+      },
+      "test": {
+        "recordings": [
+          "20130823",
+          "20130903",
+          "20130905",
+          "20130909"
+        ],
+        "dates": 4,
+        "bins": 209325,
+        "labels": 195427,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 145339804
+      },
+      "minival_files": 0
+    },
+    "T-RT": {
+      "subject": "T",
+      "run": "50518988685",
+      "input_layout": "5e878b3603829d4787ebc0a864ec5bc324a1c51591c787e01df5561d849905f4",
+      "target_layout": "c4472837be501be2cebfd88b6f50107b3112c2f2daa804a90e4c4b41d5652881",
+      "input_digests": 6,
+      "train": {
+        "recordings": [
+          "20130820",
+          "20130822"
+        ],
+        "dates": 2,
+        "bins": 104304,
+        "labels": 79486,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 71193628
+      },
+      "test": {
+        "recordings": [
+          "20130830",
+          "20130904",
+          "20130906",
+          "20130910"
+        ],
+        "dates": 4,
+        "bins": 189639,
+        "labels": 146385,
+        "irregular": 0,
+        "prefix_excluded": 0,
+        "bytes": 154568528
+      },
+      "minival_files": 0
+    }
+  },
+  "total_test_files": 117,
+  "test_animal_dates": 114,
+  "chronological_files": 139,
+  "overlapping_dates_between_cursor_tasks": 0
+}

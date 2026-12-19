@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 from .analyze import require
+from .coverage import inspect
 from .evidence import read
 from .ledger import COUNT
 
@@ -66,6 +67,7 @@ def check(root, out):
             if f.is_file():
                 shutil.copyfile(f, dst / name)
     shutil.copyfile(root / "startup.json", out / "startup.json")
+    (out / "coverage.json").write_text(json.dumps(inspect(out), indent=2) + "\n")
     command("evidence", "--results", out)
     command("analyze", "--input", out, "--output", out / "summary.json")
     command("external_analysis", "--results", out / "reaching")
@@ -77,9 +79,12 @@ def check(root, out):
     command("dose_analysis", "--results", out)
     command("refit_analysis", "--results", out)
     command("ledger", "--results", out)
-    files = ["summary.json", "reaching/sensitivity.json", "accounting.json"] + [
-        f"{k}/summary.json" for k in COUNT if k != "study"
-    ]
+    files = [
+        "coverage.json",
+        "summary.json",
+        "reaching/sensitivity.json",
+        "accounting.json",
+    ] + [f"{k}/summary.json" for k in COUNT if k != "study"]
     stable = {name: same(read(root / name), read(out / name), name) for name in files}
 
     def rows(directory):

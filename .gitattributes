@@ -1,0 +1,14 @@
+# Generated evidence uses exact bytes in its receipts.
+results/** -text linguist-generated=true
+results/README.md text eol=lf linguist-generated=false
+/*.html -text linguist-generated=true
+*.npz binary
+*.gz binary
+*.ttf binary
+*.pdf binary
+*.sh text eol=lf
+*.tex text eol=lf
+viewer/*.js text eol=lf
+viewer/*.css text eol=lf
+viewer/*.html text eol=lf
+viewer/OFL.txt -text

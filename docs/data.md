@@ -24,12 +24,16 @@ The draft metadata also contains a stale count and placeholder DOI. We used
 the released tree, confirmed the 111 distinct NWB objects against their
 hashes, and checked each file's subject, date and electrode layout.
 
+The [joint inventory](../results/coverage.json) verifies 154 distinct file
+hashes across all four sources. No cursor subject has a date assigned to
+both tasks. This does not turn repeated tasks into independent subjects.
+
 The analysis bins counts, aligns clocks, masks labels, standardizes
 features, fits models and aggregates evaluation metrics. The numeric
 derivatives, including model weights, figures and trace summaries, are
 available under CC BY 4.0. Credit the corresponding creators above,
 cite the archive, link the license and identify changes on reuse.
-The archive owners have not endorsed this project.
+No endorsement by the archive owners is implied.
 
 ## What the data can support
 

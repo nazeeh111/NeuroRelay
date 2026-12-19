@@ -1,0 +1,1048 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=0.9in,bottom=0.94in,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={When does a movement decoder need new labels?},pdfauthor={}}
+\newcommand{\rs}{\ensuremath{R^2}}
+\newcommand{\dr}{\ensuremath{\Delta R^2}}
+\newcommand{\avg}{\operatorname{mean}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\repo}[2]{\href{https://github.com/nazeeh111/NeuroRelay/#1}{\underline{#2}}}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\tabnote}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}\par}
+\newcommand{\panel}[2]{\par\medskip\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par\nopagebreak\smallskip\refstepcounter{figure}\noindent\begin{minipage}{\linewidth}\small\textbf{Figure \thefigure.} #2\end{minipage}\par\smallskip}
+\newcommand{\tbl}[1]{\par\medskip\refstepcounter{table}\noindent\textbf{Table \thetable.} #1\par\nobreak\smallskip}
+\newcommand{\entry}[1]{\texttt{#1}}
+\newcommand{\nextsec}[1]{\clearpage\section{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.11}
+\raggedbottom
+\input{benchmark.tex}
+\input{costs.tex}
+\input{faults.tex}
+\input{startup.tex}
+\input{guard.tex}
+\input{external.tex}
+\input{gaps.tex}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When does a movement decoder need new labels?\par}
+\vspace{6pt}
+{\large Recalibration, service loss and silent failures across recording dates\par}
+\end{center}
+\vspace{-6pt}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{The decision at a session boundary}
+
+An intracortical decoder can keep producing values as its predictions become
+less useful. Requesting new labels imposes a different loss. Even an update
+that is promptly reversed can occupy the beginning of a short recording.
+We ask when a controller can save that time while preserving decoding
+quality, on-time output and usable service under a common compute budget.
+
+The distinction matters because changes in observed neural activity and
+changes in its relation to movement need not coincide. Prior work has
+examined robustness through training on variable data \cite{sussillo},
+the stability of population dynamics \cite{gallego}, alignment of latent
+spaces \cite{degenhart} and spatially permutation-invariant decoding
+\cite{spint}. We study a complementary question. Once a decoder has been
+fitted, what is the incremental value of requesting feedback compared
+with using the same weights and the same neural adjustments alone?
+
+We use FALCON \cite{falcon} for two different purposes. Its native scorer
+checks the interface on public examples. A separate replay orders recordings
+by acquisition date, makes requests prospectively and scores their consequences
+retrospectively. A second archive \cite{reaching} permits a check on a different
+movement, electrode representation and set of animals. We retain poor
+recordings, denied requests and failures to recover in the accounting.
+
+The primary experiment concerns a ridge decoder. A large error in the first
+ten seconds of several short recordings motivated a secondary change to a
+nonlinear decoder. We separate that investigation from the initial test.
+The material consists entirely of recorded macaque data. Predictions never
+alter the inputs or the animal's behavior.
+
+\nextsec{Recordings, identity and overlap}
+
+The analysis unit is an animal performing one task. We use only public
+calibration recordings for chronological evaluation. For each series,
+the first two dates supply supervised training and every later file starts
+from the same two-date checkpoint. Multiple files on a date count as one
+day for inference. There is no label, adaptive state or parameter transfer
+between animals, tasks or test files.
+
+\tbl{Source coverage before applying any performance criterion.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Series & Output & Inputs & Fit files & Test files & Test dates & Outputs\\
+\midrule
+M1-A (L) & Reach EMG & 64 & 2 & 5 & 5 & 16\\
+M1-B (X) & Reach EMG & 64 & 2 & 6 & 6 & 16\\
+M2 (N) & Finger velocity & 96 & 4 & 9 & 6 & 2\\
+\midrule
+C, center-out & Cursor velocity & 96 & 2 & 51 & 51 & 2\\
+C, random & Cursor velocity & 96 & 2 & 13 & 13 & 2\\
+J, center-out & Cursor velocity & 96 & 2 & 1 & 1 & 2\\
+M, center-out & Cursor velocity & 96 & 2 & 20 & 20 & 2\\
+M, random & Cursor velocity & 96 & 2 & 4 & 4 & 2\\
+T, center-out & Cursor velocity & 96 & 2 & 4 & 4 & 2\\
+T, random & Cursor velocity & 96 & 2 & 4 & 4 & 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-6pt}
+\tabnote{EMG denotes electromyography. Random denotes continuous random-target acquisition. The same letter in the cursor series identifies one animal across tasks. No cursor animal shared a date between tasks.}
+
+\hd{Source checks.}
+We pinned asset hashes and checked recording metadata, session keys,
+target order, input row order, timestamps and masks. M1-A, M1-B and M2
+each represent one macaque \cite{m1a,m1b,m2}. Split suffixes do not create
+new subjects. All 28 calibration files are accounted for. No recording
+clock gap was found in those files after the specified exclusions.
+The cursor archive's description gives inconsistent subject counts. Its
+published snapshot contains 111 distinct files and four identifiers. We
+use the snapshot. Subject separation is based on provenance and archive
+identifiers. Biological identity cannot be independently certified.
+
+\hd{Public examples overlap the original sessions.}
+The four M1-A minival snippets have lengths 806, 652, 1,039 and 727 bins.
+All but one of their 3,224 neural rows match the calibration prefixes.
+The four M1-B prefixes match on all 2,476 rows. On M2, 1,006 of 1,011
+rows match. All permission masks match. Processed targets can differ even
+on those rows. For example, no full M1-A EMG vector matched at the
+default numerical tolerance. The common recording is the important
+source of dependence.
+
+We excised each known M1-A prefix plus 100 further bins from the chronological
+study. Two later dates had also contributed to a separate native control.
+We show a sensitivity excluding those entire dates. The M1-B and M2
+prefix comparison took place after the original outcomes. Their minival
+examples never served as additional chronological observations.
+
+\nextsec{Native evaluation and pilot decisions}
+
+\hd{Native regression check.}
+We used the upstream NWB loader, a batch-one implementation of the
+decoder interface, the local evaluator and its native scorer
+\cite{falcon}. Each file resets the decoder. We checked agreement to
+$10^{-5}$ with a separate computation of variance-weighted \rs. The
+M2 scorer pools runs within a date before computing \rs. The chronological
+analysis below instead gives each run on that date equal weight.
+
+\tbl{Public held-in minival. The standard deviation is across four dates.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l rrr@{}}
+\toprule
+Task & Fitting rule & Files & Mean \rs & SD\\
+\midrule
+M1-A & First-date ridge & 4 & $-0.969$ & 1.212\\
+M1-A & Later same-date ridge & 4 & 0.554 & 0.135\\
+M1-A & Two-date startup network & 4 & 0.514 & 0.087\\
+M2   & Two-date startup network & 7 & 0.205 & 0.185\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-4pt}
+The first fit started 906 bins into date one. The positive control used
+later material from each example's own day, after omitting its prefix and
+a two-second guard. It is time-reversed. The two network checks were
+added after the replay. Both exclude the prefix and guard on each
+training file. M2 uses a separate temporary fit. Training dates still
+overlap evaluation dates, and prior development used the first M1-A
+recording. These are interface tests only. No private test score was
+obtained.
+
+\hd{Pilot before selection.}
+A pilot fit the first 65\% of the original first M1-A recording, restarted
+history and examined the remaining 35\%. In 127 ten-second windows the
+median number of permitted labels was 143 of 500 and the lower quartile
+was 99.5. At four and six seconds the lower quartile was zero. We chose
+ten seconds for decisions and required 50 scored bins and nonzero target
+variance to judge a full window. A twenty-second reservation had a tenth
+percentile of 94.6 usable rows. This motivated separate minima of 50 fit
+and 25 audit labels, without guaranteeing either minimum in a given half.
+
+The lower tenth percentile of eligible pilot \rs\ was 0.373470.
+We used a tolerance of 0.02, less than one eighth of the pilot's 0.171
+interquartile range, for both noninferiority and update harm. Our target
+was to save one full reservation per two files. These are design choices
+for a recorded experiment. They carry no clinical interpretation.
+
+\hd{Selection.}
+The second M1-A date selected the lag bank, ridge penalty and covariance
+mixture. The running decoder scored 0.4800 there. In 114 development
+opportunities, each shared among four penalties, 82 were usable. The
+2,280 seconds of development reservations are separate from deployment
+costs. Even the best residual penalty increased the median subsequent
+mean squared error ratio to 1.094. This was an early reason to test a veto.
+
+\nextsec{What the controller can observe}
+
+Let $x_t$ be a vector of counts in a 20 ms bin. For lag boundaries
+$\ell=(0,3,8,16,30,50)$ the five features of each channel are averages
+over disjoint parts of the most recent second. Missing prehistory is zero.
+We standardize with training moments and a scale floor of 0.025,
+\begin{equation}
+ b_{tj}=\frac{\sum_{h=\ell_j}^{\ell_{j+1}-1}x_{t-h}}
+                   {\ell_{j+1}-\ell_j},\qquad
+ z_t=(b_t-\mu_0)\oslash\max(\sigma_0,0.025).
+\end{equation}
+The initial affine readout minimizes squared error on permitted training
+rows with a weight penalty of one times the number of rows. The intercept
+is unpenalized. Inputs and predictions precede any decision at that bin.
+We retain history across trials, resetting the filter, moments and
+proposals at a recording gap. The clock, packet validity and prior counts
+are available. The decoder receives no future task mask or file length.
+
+\hd{Three diagnostics.}
+Let $U$ contain the shortest-band features in the latest 500 bins,
+with $c$ channels and training covariance $C_0$. Define
+\begin{align}
+ d_\mu &= \|\bar U\|_2/\sqrt{c}, &
+ d_\sigma &= \|s(U)-\sqrt{\operatorname{diag} C_0}\|_2/\sqrt{c},\nonumber\\
+ d_C &= \|\operatorname{Cov}(U)-C_0\|_F/\|C_0\|_F, &
+ D &=\max_{j\in\{\mu,\sigma,C\}}d_j/q_j .
+\end{align}
+Each $q_j$ is a pilot 95th percentile. M1-A gave $(0.291,0.569,1.934)$.
+The other animal-task series repeat the 65/35 pilot on their first file.
+Compute $D$ twice, first on raw standardized inputs, then after correction
+using only earlier blocks. An index at most one means all three diagnostics
+are within their limits. It says nothing directly about prediction error.
+
+\hd{Changing the readout.}
+Only blocks with at least 450 valid packets enter the running moments.
+The mean, second moment and shortest-band cross moment use gain
+$1/(\min(k,12)+0.25)$ on valid block $k$, starting from training priors.
+We limit the resulting scales to $[\sqrt{0.12},4]$. The controller
+retains its starting map while the raw index stays at most 0.65. After
+that it normalizes. If the raw covariance ratio exceeds one it also
+applies a shrinkage form of covariance alignment \cite{coral} to every
+lag band. For current shortest-band correlation estimate $C$ and
+$S(A)=0.7A+0.3I$, the row-vector transform is
+\begin{equation}
+ T=0.7I+0.3\, S(C)^{-1/2}S(C_0)^{1/2}.
+\end{equation}
+Each transform is folded into the linear weights or the first layer of
+the network. The coefficients stay fixed between decisions, except during
+the startup procedure described later.
+
+\nextsec{Paying for a supervised correction}
+
+\hd{Trigger.}
+After the first block the controller looks for two consecutive valid
+windows in which both raw and corrected indices exceed one. It can reserve
+the next 1,000 bins once, by 60 seconds after file entry. The earliest
+request is at 30 seconds. A reservation immediately costs 20 seconds.
+Only subsequent samples are eligible. Interruption or an early end cannot
+cancel the charge. The system produces shadow predictions throughout
+calibration, but ordinary service is unavailable during that time.
+
+\hd{Feedback model.}
+A label provider is queried only after the last prediction of each paid
+ten-second half. It can return at most 450 target vectors from that half.
+The final second is withheld. We intersect the interval with recorded,
+permitted and present rows and exclude arrivals that preceded completion
+of the request. Missing values stay missing. The second half can be charged
+even when no correction was fitted. Blind controls make the same requests
+and receive zero labels.
+
+This service is a conditional replay assumption. The archive provides no
+measured delivery time. M1 processing includes segment-level quantiles and
+zero-phase filtering. M2 processing includes smoothing, resampling and
+gradients. A one-second embargo cannot make these operations causal.
+Cursor velocities are also archive products. Strictly neural-only evidence
+comes from policies without delivered test labels.
+
+\hd{Fit, audit and rollback.}
+With at least 50 released rows in the first half, let $f$ denote the map
+after that block's neural adjustment. Set $H=[Z,2\mathbf{1}]$ and fit a
+regularized residual to the recorded targets $Y$,
+\begin{equation}
+ B=(H^\top H+64nI)^{-1}H^\top(Y-f(Z)),\qquad
+ f^+(z)=f(z)+[z,2]B .
+\end{equation}
+The provisional mapping predicts the second half. With at least 25 later
+audit rows, retain it only if the summed squared error is less than 98\%
+of that of the saved mapping. Otherwise restore the saved mapping. The
+underlying moments continue to accumulate during the audit. An accepted
+patch persists when the base normalization changes. Partial proposals
+cannot be carried into the next file.
+
+\hd{Harm.}
+We apply the old and new mapping to identical features on the next full
+block. A loss greater than 0.02 \rs\ is harmful. This diagnostic requires
+an uninterrupted, entirely on-time block with at least 50 permitted labels
+and nonzero variance. Otherwise harm is unknown. We separately evaluate
+committed residuals against the same base normalization without the new
+patch. With $h$ harms and $u$ unknowns among $m$ changes, the compatible
+fraction is $[h/m,(h+u)/m]$. A rollback is itself a mapping change. The count covers block boundaries, excluding per-bin startup scaling.
+
+\nextsec{Comparisons and decision criteria}
+
+\hd{Controls.}
+Every fitted model within a series uses the same permitted training rows.
+We compare a single 240 ms average, least squares, ridge, a steady-state
+Kalman filter with dynamics fitted on adjacent permitted rows
+\cite{wu}, running standardization and unconditional covariance alignment.
+The scheduled controls request at entry, at entry plus five-minute
+intervals, or on alternate files with either phase. The full-fit control
+uses both paid halves at once. One reactive policy acts on the first raw
+exceedance. A cumulative rule inspired by Page \cite{page} triggers when
+$S_k=\max(0,S_{k-1}+D_k^{\mathrm{corrected}}-0.9)$ exceeds 0.65.
+The controller ablations disable requests, alignment or audit veto. Each
+has its own measured cost. Unequal spending precludes attributing a
+difference to timing alone.
+
+\hd{Learned alternatives.}
+We trained a 128-unit rectified multilayer perceptron (MLP) and a reduced
+version of the authors' SPINT network \cite{spint} from scratch. Both
+used two passes, the same labeled indices, shuffled batches of up to 64,
+seed 2803, gradient norm cap one and AdamW with weight decay 0.001.
+Learning rates were 0.002 and 0.0006, respectively. SPINT used width 64,
+four heads, one transformer layer and two identity layers. Each output
+used the last 50 count bins and the previous complete ten-second block
+in five pieces, initially zero. We did not reproduce the original paper's
+larger training regime or use pretrained weights.
+
+\hd{Quality and service.}
+For permitted bins $P$, score the vector error relative to the within-file
+mean. Late or missing predictions receive the fitted fallback, including
+during paid intervals. With $N$ bins, invalid outputs $M$ and occupied
+calibration bins $B$, define
+\begin{align}
+ Q(P)&=1-\frac{\sum_{t\in P}\|y_t-\hat y_t\|_2^2}
+                 {\sum_{t\in P}\|y_t-\bar y_P\|_2^2},\\
+ A&=1-|M|/N,\qquad U=1-|M\cup B|/N .
+\end{align}
+$A$ measures on-time output and $U$ measures usable service. We also
+recompute quality on intersections of service bins. These small or
+empty intersections cannot replace the all-permitted endpoint.
+
+\hd{Joint decision.}
+On each animal-task series require at least ten seconds saved per file
+on average in both charged and occupied time versus fixed entry calibration.
+The mean paired \dr\ and its lower 95\% bound must exceed $-0.02$ versus
+both fixed and running. Output availability against both controls and
+service against fixed can decline at most 0.1 percentage points.
+All three policies must satisfy the resource limits below. Any undefined
+file score or fewer than three paired dates precludes a pass.
+
+\nextsec{Chronological results on FALCON}
+
+We tested all 20 later files, with 754,140 predictions per policy and
+292,641 permitted target vectors. Each of the 25 natural policies was
+scored on each file. The 320 injected comparisons are analyzed separately.
+Quality is first averaged within date and then over dates. Requests below
+are counts over files. Each request reserves 20 seconds.
+
+\tbl{Natural replay. Within each pair of columns, $Q$ is equal-date \rs\
+and $n$ is the number of requests. No score has been clipped.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{M1-A} & \multicolumn{2}{c}{M1-B} & \multicolumn{2}{c}{M2}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Decoder and policy & $Q$ & $n$ & $Q$ & $n$ & $Q$ & $n$\\
+\midrule
+\benchmarkRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+\tabnote{Unqualified adaptive rows use the same ridge weights. MLP rows share a network, and the later startup change is excluded here. Each learned model used the same training supervision. Post-training supervision differs by policy and is separately charged.}
+
+\hd{What the rankings conceal.}
+The top eligible policies were reduced SPINT on M1-A and M1-B, and the MLP
+controller on M2. The M2 MLP with running moments alone was only 0.00018
+behind the MLP controller and had no missing outputs. The frozen readouts
+performed particularly poorly on M1-A. Its ridge controller satisfied the
+relative criteria but still had negative mean \rs. Removing both dates
+exposed to the native control lowered its mean from $-0.401$ to $-1.031$.
+A relative pass against two weak controls is insufficient evidence of
+useful absolute prediction.
+
+\nextsec{Does choosing when to pay improve quality?}
+
+We formed paired differences per date and bootstrapped dates together
+across policies \cite{efron}. The intervals are the 2.5th and 97.5th
+percentiles of 20,000 draws with seed 4207. Within-animal resampling
+does not quantify uncertainty about a new participant. We also report
+leave-one-date-out ranges and a circular bootstrap of consecutive
+two-date blocks. Small date counts, serial dependence and multiple
+exploratory contrasts limit any inferential reading of these intervals.
+
+\panel{contrasts}{Mean differences in \rs\ with paired date intervals.
+Each candidate uses its own decoder-matched comparators. Circles are
+the original ridge controller. Squares are the later exploratory network
+without requests. A bar crossing the dashed margin fails the quality
+criterion. The two rows of marks answer different questions.}
+
+\hd{M1-A.}
+The controller charged 20 seconds versus 100 and occupied all 20.
+It exceeded fixed by 0.0237 [0.0035, 0.0442]. On shared service bins
+that advantage fell to 0.0004. Disabling requests gave a slightly
+higher score than paying for the one reverted proposal, by 0.0026.
+Even-file calibration charged 40 seconds and was almost indistinguishable
+from disabling requests.
+
+\hd{M1-B.}
+The controller never requested a label, saving 120 seconds but scoring
+0.0139 below fixed [$-0.0307$, 0.0020]. The lower bound fails the
+margin. The two-date block lower bound was $-0.0274$. The controller
+and request-disabled arm agreed exactly. The fixed policy accepted four
+of six proposals. Avoiding all requests missed potentially valuable
+corrections.
+
+\hd{M2.}
+All nine files triggered. The controller and fixed schedule each reserved
+180 seconds. The controller occupied 152.28 seconds, with 27.72 billed
+beyond the recorded ends. It delivered 6,300 labels versus 8,100 at entry.
+The quality gap was $-0.0037$ [$-0.0105$, 0.0040]. This meets the quality
+test but saves no reservations and only 3.08 occupied seconds per file.
+The observed controller advantage over no requests was 0.0020
+[$-0.0024$, 0.0062].
+
+\nextsec{Degradation despite normal drift measurements}
+
+Under the ridge controller the corrected diagnostics were normal in
+497, 552 and 19 scorable windows on M1-A, M1-B and M2. Of these, 73, 68
+and 5 fell below the respective pilot floors of 0.373, 0.426 and 0.205.
+Five, three and zero had negative \rs. On M1-A and M2 there were no
+scorable windows with all raw indicators normal. The distinction between
+raw and corrected signals matters. A normalization procedure can bring
+its own monitored quantities back into range.
+
+\panel{miss}{M1-B on 10 December 2012. The shaded interval starts
+23 min 50 s into the recording. The red dashed lines mark the neural
+limit and the pilot quality floor. The later gap has no permitted
+labels. Quality appears only in the retrospective evaluation.}
+
+On M1-B we found 48 adjacent transitions from an eligible window at or
+above the floor to one below it with \emph{both} raw and corrected
+indices normal in the latter window. In the highlighted transition, the
+two indices were 0.633 and 0.481. Quality fell from 0.520 to 0.413.
+The windows contained 285 and 181 scored vectors. Mean squared error
+increased from 0.0605 to 0.0742 while mean target variance stayed close
+to 0.126. This gives a concrete failure that cannot be explained solely
+by a smaller denominator.
+
+\hd{Denominator sensitivity.}
+In a separate replay, absolute squared error also rose in 28 of the
+48 cases. Requiring at least 100 observations in both windows left
+20 of 35, requiring 150 left 3 of 9 and requiring 200 left 0 of 1.
+These overlapping transitions come from one animal. They are evidence
+of missed degradation, with no estimate of population prevalence.
+Stable input moments cannot guarantee a stable conditional relation
+between neural activity and movement. Nor does every low \rs\ establish
+a physiological change. Movement variability and label coverage also
+affect the score.
+
+\nextsec{Startup normalization and controller ablations}
+
+The first ten seconds had disproportionate leverage on short recordings.
+On 4 October 2012, for example, the M1-A MLP with running updates obtained
+$-1.824$ over the whole recording. The first update occurred after 500 of
+3,442 bins. This motivated an exploratory change before any block
+estimate was available.
+
+\hd{A strictly preceding estimate.}
+For each standardized feature use ten prior observations with zero mean
+and unit second moment. In the first block let $t$ count earlier valid
+observations, starting at zero. For the present input compute
+\begin{equation}
+ m_t=\frac{\sum_{i<t}z_i}{10+t},\quad
+ v_t=\frac{10+\sum_{i<t}z_i^2}{10+t}-m_t^2,\quad
+ u_t=\operatorname{clip}_{[-4,4]}
+ \left(\frac{z_t-m_t}{\sqrt{\max(v_t,0.12)}}\right).
+\end{equation}
+Apply the existing MLP to $u_t$, then incorporate the present input.
+After the first block use the original mapping rule. With running
+normalization, subsequent pre-deadline quality matched to $10^{-7}$.
+The October recording rose to 0.533. Changes on long dates were small.
+
+\panel{startup}{The first-block change alone, holding the MLP and later
+running moments fixed. Each line joins two whole-date scores. Vertical ranges
+differ by task. Multiple runs on one date are averaged.}
+
+\tbl{Startup network on the same 20 files. C denotes the paid controller,
+N the request-disabled candidate and R the running policy. Intervals
+are for N minus each comparator.}
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Series & R & Fixed & C & N & N minus fixed & N minus R\\
+\midrule
+\startupRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-6pt}
+\tabnote{The A subset excludes both previously examined M1-A test dates. It contributes no extra observations. All policies use identical weights and the same startup rule.}
+
+The no-request candidate cleared the relative FALCON margins in this
+post-hoc comparison. The paid controller lost 0.0023 to it on M1-A,
+tied on M1-B and gained 0.0020 on M2 at a cost of 180 reserved seconds.
+The candidate was selected after seeing these data. Its intervals do
+not account for selection.
+
+\nextsec{Availability, computation and total cost}
+
+We timed one prediction per call on standard x86-64 Linux CPU workers.
+Each numerical library used one thread. The timer includes synchronous
+feature computation, feedback, decisions and updates. A serial queue
+starts the next call at the later of packet arrival and previous completion.
+A response more than 20 ms after packet arrival is missing, including
+while that queue drains. The p99 limit is 2 ms per call. Each model is
+limited to 1 ms mean CPU time per bin, 32 MiB of fitted parameters and
+900 CPU seconds of training per series. These common ceilings allow very
+different realized costs.
+
+\tbl{File totals and worst file latencies over the chronological FALCON
+replay. Startup denotes the later request-disabled MLP.}
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Series & Policy & Paid s & Down s & Miss & CPU & p99 & Max & Cost s\\
+\midrule
+\costsRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-6pt}
+\tabnote{CPU is mean process ms per bin. The p99 and maximum are wall ms. Cost uses unrounded values. The seven SPINT misses on M1-A include queue delay. Startup includes no paid requests, abstentions or deadline misses.}
+
+\hd{A price sensitivity.}
+Write $K$ for the request count, $C$ for stream CPU seconds, $T$ for
+recorded duration and $\lambda$ for a reservation price. Per file we use
+\begin{equation}
+ L_\lambda=20\lambda K+0.02\,|M\cup B|+C+T(1-Q).
+\end{equation}
+The first two prices distinguish the commitment from unavailable service.
+Both can be incurred on the same interval. The table uses $\lambda=1$.
+At zero reservation price, M2 controller cost falls from 1,280 to
+1,100 seconds, still above running normalization at 954 seconds. The
+release gives $\lambda\in\{0,0.25,1,4\}$, setup and training separately.
+These are assumed utility weights, not measured monetary costs.
+
+Natural FALCON replay had no explicit abstentions across the original
+25 arms. In addition to the seven misses above, M2 had nine late outputs
+each for the full fit and fixed MLP, and eight for the MLP controller.
+A short mean latency does not exclude costly tail events. The nominal
+M2 clock also needs a separate acquisition correction discussed below.
+
+\nextsec{Harm, recovery and injected faults}
+
+\hd{Natural updates.}
+The ridge controller changed its mapping 696, 682 and 114 times on
+M1-A, M1-B and M2. Respectively 8, 14 and 1 changes were harmful and
+166, 98 and 8 could not be judged. The compatible harm fractions were
+1.1--25.0\%, 2.1--16.4\% and 0.9--7.9\%. Most transitions were unlabeled
+adjustments. Only three paid patches were accepted, all on M2.
+Two had evaluable next windows and neither crossed the harm cutoff.
+The remaining patch had unknown harm. A fixed M1-A patch did cross it.
+An audit veto cannot guarantee a safe subsequent window.
+
+Recovery requires two consecutive full windows at or above the pilot
+floor with uninterrupted service. From the end of the first observed
+degraded window, 3/5, 5/6 and 4/9 files recovered before recording ended.
+The medians among recoveries were 20, 20 and 40 seconds. Eight observations
+were right-censored. For M2 the median across all affected files has a
+lower bound of 40.34 seconds and no finite upper bound. Medians among recoveries alone are optimistic.
+Time from entry to two good windows is stored separately.
+
+\hd{Controlled disruptions.}
+For each recording we modified only $[10,30)$ seconds. With seed 882,
+we zeroed one quarter of the channels, permuted all channels or set an
+eighth to 12 counts every fifth bin. In the timing condition six packets
+per two seconds arrived 120 ms late and were discarded. The programmed
+timing loss was 60 bins per file. No labels from those packets were used.
+
+\tbl{Paired changes from unmodified recordings. The first five numerical
+columns concern ridge. The last two concern the startup MLP without requests.}
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Ridge controller} & \multicolumn{2}{c}{Startup}\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9}
+Series & Fault & During & After & Whole & Rec. & Delay & Whole & Miss\\
+\midrule
+\faultsRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+\tabnote{During, after and whole are differences in \rs\ over their corresponding intervals. Rec. counts recoveries out of all files after exposure ends. Delay is median seconds among recovered files. Miss counts missing predictions, scored at the fallback.}
+
+Count corruption caused a particularly large error in the startup network.
+It could return a prediction for every bin while losing 18.317 \rs\ on
+M2. An additional controlled input check follows. These stress results
+describe chosen perturbations and do not estimate real failure rates.
+
+\nextsec{An input safeguard and a stricter clock}
+
+\hd{Testing for synchronous outliers.}
+The count-burst failure motivated a post-hoc experiment on the same 20
+FALCON files. We compared the same request-disabled startup network with
+and without a packet filter. Let $\mu_j$ and $\sigma_j$ be training
+moments of the three-bin average for channel $j$. We flag a count above
+\begin{equation}
+ h_j=\max\!\left(1,\left\lceil\mu_j+6\sqrt{3}\,\sigma_j\right\rceil\right).
+\end{equation}
+When at least 5\% of channels exceed simultaneously, we replace those
+counts by their rounded training means before updating any history.
+The square-root factor approximates a scale conversion under independent
+bins. This is a heuristic, without a calibrated false alarm probability.
+The filter sees neither future bins nor the perturbation schedule.
+
+\tbl{Absolute whole-recording \rs\ before and after the packet check.
+The same network weights are used on both sides of every comparison.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{M1-A}&\multicolumn{2}{c}{M1-B}&\multicolumn{2}{c}{M2}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Condition & Off & On & Off & On & Off & On\\
+\midrule
+\guardRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-4pt}
+\tabnote{The sparse sensitivity sets 1/16 of channels to eight counts every seventh bin. The mild sensitivity sets 1/8 to four counts every fifth bin. The interval is unchanged.}
+
+The filter intervened on 2,453, 1,041 and 23 bins on the original
+three recording sets, respectively. It reduced the severe count-burst
+error but cost about 0.007 \rs\ on each unmodified EMG task. It failed
+to restore usable predictions after channel permutation on M1-B and M2.
+A real neural event can also be simultaneous. We leave this filter
+disabled by default.
+
+\hd{Packet time and target time.}
+The FALCON M1 bin ends at the target timestamp. In the upstream M2
+loader the target marks the bin's \emph{start}. Thus the measured M2
+compute delay starts 20 ms after the recorded target. The natural
+M2 comparison is a delayed estimate. For a stricter check we presented
+only the preceding completed bin, retaining the same targets and weights.
+At the first tick of each file the decoder abstained and received the
+fallback score. These nine abstentions per policy cost 0.18 seconds of
+output. The ridge controller fell from 0.186 to 0.181, and the
+request-disabled startup network from 0.291 to 0.287. This change
+eliminates the extra bin of neural look-ahead relative to the target.
+It does not resolve the availability time of processed feedback.
+
+\nextsec{Independent validation on cursor movements}
+
+We repeated the protocol from scratch on a separate archive \cite{reaching}
+after fixing the analysis for transfer. We retained all 111 files across
+seven series. The 14 training and 97 test recordings give 7,009,154 test
+bins, of which 6,250,767 support the velocity endpoint. We used all
+recorded trial intervals, including unsuccessful trials. PMd was absent
+in some recordings. We used only the ordered 96-electrode M1 array and
+summed spikes assigned to each physical electrode. The number of active
+electrodes varied markedly, down to three on one random-target series.
+We assumed no persistence of individual sorted neurons.
+
+\hd{Time alignment.}
+Spikes in $(t-20\,\mathrm{ms},t]$ predict the unique recorded cursor
+velocity at $t$ in cm/s. Two C center-out recordings had tied and missing
+timestamps on the nominal 100 Hz cursor clock. We excluded 7,823 and
+4,678 ambiguous in-trial endpoints respectively, kept every neural tick
+and did not interpolate. The other 109 files had regular cursor clocks.
+The same input mapping and label restrictions apply to all models.
+
+\hd{Inference.}
+Average the date means within a task, the task means within an animal,
+then the four animals equally. Animal intervals enumerate all $4^4=256$
+ordered bootstrap resamples, keeping both tasks of an animal together.
+One animal, J, has a single evaluation date. Its score counts toward
+the animal mean, but it cannot supply a within-series date interval.
+The intervals describe sensitivity to these four animals. They are
+too coarse for strong claims about the broader population.
+
+\hd{The original external comparison.}
+All 2,522 results from 26 arms met the compute ceilings. Across animals,
+ridge controller \rs\ averaged 0.156, compared with 0.149 for fixed and
+0.146 for running. The gap against fixed was 0.0068 [0.0025, 0.0112],
+or 0.0089 when omitting J. Yet the controller reserved 1,820 seconds
+versus 1,940 for fixed. Its saving of 1.24 seconds per file fell well
+short of ten. All six avoided requests came from C center-out.
+The controller obtained 73,615 target vectors versus 56,417 at entry.
+The higher label count confounds a timing interpretation.
+
+\hd{Other policies.}
+Periodic calibration reached 0.166 at a cost of 10,440 reserved seconds.
+Cumulative excess reached 0.159 with 1,940 seconds. Reduced SPINT
+scored 0.028. The MLP controller led this set at 0.235, compared with
+0.223 for the running MLP and 0.231 for the extra startup-running arm.
+The last two methods took no test labels. Their startup difference of
+0.0083 [0.0012, 0.0201] was positive in all four animals, with most
+of the gain coming from C.
+
+\nextsec{Where the external checks break down}
+
+\hd{Interventions and interruptions.}
+Across the 97 later recordings the ridge controller requested 91 times,
+accepted 43 supervised corrections and incurred 12 known harmful
+commits. The version without a veto retained all 91 and had 32 harmful
+commits. Fixed calibration accepted 31 with six harmful. This comparison
+reflects both the number and the choice of corrections. Filtering
+updates still left 12 harmful events. Counting all neural and supervised
+mapping changes, 381 of 13,935 were known harmful and 176 unknown.
+No output was missing under the controller. The fixed arm missed three
+deadlines, adding 0.06 seconds to its 1,940 seconds of occupancy.
+
+Stream CPU time was 109.76 seconds for the controller and 109.70 for fixed.
+Their worst file p99 times were 0.0275 and 0.0305 ms. Total $L_1$ was
+132,593 seconds against 133,808 for fixed, 131,537 for running and
+130,934 for the label-free startup-running network. Long files contribute
+more to this utility measure than to the equal-animal quality comparison.
+Consequently the rankings answer different questions.
+
+\hd{A broken quality threshold.}
+Five of seven cursor pilot floors were negative, including $-62.55$ on
+T center-out and approximately $-2.44\times10^{10}$ on C random target.
+A sufficiently small target variance can yield an arbitrarily negative
+window score. Such a floor can classify large absolute errors as normal.
+Five of the 38 C random-target pilot windows had mean target
+variance below $10^{-6}$~cm$^2$/s$^2$. Omitting those windows for a
+diagnostic calculation changed the floor to $-1.92$. The floor is used
+only by the retrospective scorer. It cannot initiate
+a calibration request.
+
+\tbl{Sensitivity of the external ridge controller to the retrospective
+quality rule. Each row covers 13,882 scorable windows.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Rule & Low & Missed & Files affected & Recovered & Censored\\
+\midrule
+Pilot decile & 3,286 & 118 & 86 & 85 & 1\\
+At least zero & 4,826 & 141 & 97 & 91 & 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+\tabnote{Missed means low quality in a window with all corrected drift ratios in range. The second rule replaces the threshold by its maximum with zero. The 562 windows with normal corrected diagnostics and all online decisions stay fixed.}
+
+The median delay among recoveries was 60 seconds using either rule.
+The number of incomplete recoveries increased sixfold. The same
+median can therefore accompany substantially different failure counts.
+We do not interpret comparisons of animal-specific recovery times as a
+universal service guarantee. A criterion based on an independently
+justified absolute error scale would be preferable when movement
+variance approaches zero.
+
+\nextsec{Holding the network and startup rule fixed}
+
+The label-free candidate from the FALCON follow-up can retain, normalize
+or align. To isolate feedback, we replayed 11 policies with identical MLP
+weights and startup processing on every later cursor file. The initial
+startup-running scores for J center-out and both T tasks and M random
+target had been inspected before this comparison was fixed. Scores on
+both C tasks and M center-out had not. These three series involve just two
+animals, one with another task already seen. We treat the comparison as
+secondary.
+
+\tbl{Cursor \rs\ by animal and task. CO denotes center-out, RT random
+target and $c$ the range of active M1 electrodes over test files.}
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Original} & \multicolumn{4}{c}{Startup MLP}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+Series & Files & $c$ & Ridge & SPINT & Running & Fixed & Paid & No request\\
+\midrule
+\externalRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-6pt}
+\tabnote{Ridge and Paid use the same trigger. SPINT is the reduced model. No request retains the controller's neural adjustments. All original and secondary scores include calibration bins.}
+
+\panel{animals}{Quality by animal, with tasks averaged before comparing
+animals. In A the candidate is the original ridge controller. In B the
+candidate is the request-disabled startup MLP. The latter avoids every
+test-time label. These are point estimates. Animal J has one test file.}
+
+With animals weighted equally, the paid startup controller averaged
+0.243, compared with 0.238 for fixed, 0.235 for the no-request candidate
+and 0.231 for running. The candidate incurred no missing outputs and no
+calibration downtime. Fixed calibration occupied 1,940 seconds and the
+controller 1,820. The aggregate obscures differences in task difficulty.
+On C center-out even the paid controller had negative mean \rs. On T
+random target the label-free candidate also scored below zero.
+
+\nextsec{How much accuracy did avoiding requests cost?}
+
+The request-disabled startup network saved all 1,940 seconds of fixed
+calibration and had no missing predictions. It also lost measurable
+accuracy. The equal-animal gap from fixed was $-0.0034$
+[$-0.0056$,$-0.0009$]. Against the paid controller it was $-0.0083$
+[$-0.0127$,$-0.0027$]. Against running moments it was 0.0041
+[$-0.0016$,0.0136]. The first two gaps lie inside the 0.02 tolerance at
+the pooled level. The required unit of success is the individual series.
+
+\tbl{Request-disabled startup network minus each control. The last
+column applies all criteria, including occupied time and resource limits.
+A dash indicates insufficient dates.}
+\begin{center}\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Series & Fixed gap & Date interval & Running gap & Date interval & Pass\\
+\midrule
+\gapsRows
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+
+\hd{Four passes and three reasons for caution.}
+C and T failed the accuracy bound on one task each. J had only one test
+date. The largest series, C center-out, deserves particular attention.
+Its gap from fixed was $-0.0135$, or $-0.0138$ on shared service bins.
+On this series the paid controller exceeded its no-request counterpart
+by 0.0642. In contrast, on C random target it lost 0.0413 to the
+no-request counterpart. The same animal can give opposite answers.
+
+\hd{Sensitivity to aggregation.}
+Excluding the one-date series gave gaps of $-0.0047$ against fixed and
+0.0062 against running. Restricting to the three initially uninspected
+series gave $-0.0057$ and 0.0062. The latter restriction leaves two
+animals, too few for a participant interval under the stated rule.
+The comparison against a single correction fitted on the full 20 seconds
+was especially uncertain. The pooled gap was 0.0003
+[$-0.0505$,0.0645]. That control reached 0.053 on C center-out but
+only 0.064 on M center-out.
+
+\hd{Service versus recovery.}
+The request-disabled model used 176.63 CPU seconds, with a worst file
+p99 of 0.0356 ms. Its total $L_1$ was 129,192 seconds versus 132,028
+for fixed and 131,123 for the controller. Its first measured loss
+remained unrecovered at file end in 17 of 84 affected files, compared
+with 11 of 84 for fixed and 6 of 84 for the controller. Eliminating
+paid interruptions did not eliminate poor service quality.
+
+\nextsec{Testing a schedule with the same delay}
+
+On the original external files, no fixed and triggered pair matched on
+a full 20 seconds plus the same positive fit and audit counts. A later
+request could occur in a more densely labeled part of a trial. We
+therefore added a capped experiment, holding the model, neural adjustment,
+feedback rules and 20-second charge constant. This experiment followed
+the original results. It cannot retroactively define the main endpoint.
+
+For each paid half, after the embargo the label service selected uniformly
+spaced \emph{eligible indices} before accessing their target values.
+It delivered up to 50 fit and 25 audit vectors, the original minima.
+A shortfall was charged in full. We added a simple schedule requesting
+at 30 seconds regardless of drift, alongside entry calibration, the
+controller and disabled requests. We tested both ridge and the startup
+MLP across all 117 recordings, yielding 936 replays.
+
+\hd{The trigger largely reproduced the clock.}
+On the cursor archive every one of the 91 controller requests started
+at exactly 30 seconds. All 91 received both quotas. On those recordings
+the largest absolute pre-deadline difference from scheduling at 30 seconds
+was zero for both decoders. On the six files where the controller did
+not request, the mean pre-deadline advantage over scheduling was 0.00014
+for ridge and 0.00029 for the startup MLP. All six files belonged to
+C center-out. The trigger acted primarily as a start delay with occasional
+skips.
+
+\tbl{Controller minus comparator in the capped cursor experiment.
+Intervals resample animals. The selected subset has a full dose in both
+arms.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Model & Comparator & Files & \dr & 95\% interval\\
+\midrule
+Ridge & Entry & 97 & 0.0008 & $[-0.0018,0.0032]$\\
+Ridge & Entry, matched & 73 & 0.0042 & $[-0.0023,0.0107]$\\
+Ridge & No requests & 97 & 0.0025 & $[-0.0011,0.0060]$\\
+Startup MLP & Entry & 97 & $-0.0005$ & $[-0.0043,0.0040]$\\
+Startup MLP & Entry, matched & 73 & $-0.0005$ & $[-0.0061,0.0045]$\\
+Startup MLP & No requests & 97 & 0.0016 & $[-0.0038,0.0085]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-6pt}
+\tabnote{On the 73 matched files each arm acquired 5,475 vectors at a cost of 1,460 seconds. Matching is defined after observing label availability. M random target has no fully matched file. The comparison therefore changes the available task mix.}
+
+On M2 eight of nine requests started at 30 seconds and one at 50.
+Six files had full matched quotas against entry calibration. M1-A
+contributed one such comparison and M1-B none. These data give
+little support for individualized choice of request time.
+
+\nextsec{Retraining, restoring and changing the seed}
+
+\hd{What repeated training changed.}
+We retained both the original and the measurement-corrected executions.
+The correction separated residual harm from normalization changes,
+made request eligibility depend on queue completion, and required complete
+blocks for within-file intervals. It was specified before examining the
+original comparative outcomes. Across 820 matched replays no request time
+or disposition changed. The largest pre-deadline difference on one file
+was 0.0634 \rs\ for SPINT. The MLP differences were below $3\times10^{-7}$.
+
+To investigate, we repeated training in one process per FALCON cohort,
+holding the original data split, model sizes and hyperparameters fixed.
+We hashed named numeric tensors in canonical order. Two fits with seed
+2803 matched exactly within the same process in all six model--cohort
+pairs. Five matched the released learned tensors. The M1-B SPINT fit
+differed. The largest associated pre-deadline change was 0.0303 \rs\
+on one file. These comparisons do not identify the cause of cross-worker
+differences.
+
+\tbl{Sensitivity on the original 20 files. Each column gives equal-date
+\rs\ for the indicated fit. The last column averages the three new fits
+with distinct seeds.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Series & Model & Released & 2803 & 18209 & 7331 & Mean\\
+\midrule
+M1-A & Startup & 0.512 & 0.512 & 0.503 & 0.480 & 0.498\\
+     & SPINT & 0.387 & 0.387 & 0.407 & 0.410 & 0.401\\
+M1-B & Startup & 0.567 & 0.567 & 0.548 & 0.562 & 0.559\\
+     & SPINT & 0.552 & 0.569 & 0.578 & 0.514 & 0.554\\
+M2   & Startup & 0.291 & 0.291 & 0.259 & 0.267 & 0.272\\
+     & SPINT & $-0.043$ & $-0.043$ & $-0.020$ & 0.016 & $-0.016$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-5pt}
+\tabnote{Startup denotes the MLP without requests. The second fit with seed 2803 tested parameter equivalence only. All 120 sensitivity replays met the compute ceilings and had no abstentions or deadline misses. The release column retains the measured deadlines of the original runs.}
+
+\hd{Rankings and resources.}
+On M1-B SPINT exceeded the startup network on two of the three refits
+and trailed it on the third. These are too few seeds to estimate a
+training distribution precisely. The original checkpoints remained fixed throughout the sensitivity analysis.
+The original SPINT fits took 97.36--254.17 CPU seconds and used
+1.24 million bytes of fitted parameters. The MLP required 5.30--8.38
+CPU seconds including its linear feature model and at most 583,760
+bytes. Using identical labeled examples and passes did not equalize
+computation.
+
+\nextsec{What a clean replay must reproduce}
+
+\hd{Initial acquisition.}
+No-request refers to the period after the initial fit. The 22 earlier
+recordings represent 15,239.38 seconds of FALCON inputs with 293,132
+permitted target vectors and 14,650.80 seconds on the cursor archive
+with 617,072 vectors. This substantial common supervision was available
+to each fitted model for its own series. We do not count it as free
+personalization or as a new acquisition on every test date. No private
+test target, downloaded pretrained model or cross-subject training
+record was used.
+
+\hd{A three-file restoration.}
+A clean checkout loaded the same M2 weights separately for three later
+files. Each request started after the first 1,500 bins. The controller
+consumed no evaluation target outside a paid release. The first request
+completed and failed its audit. The next two recordings ended before
+the second half could be delivered.
+
+\tbl{M2 controller ledger from the restored checkpoint, November 2020.
+Times are seconds. The last column counts released target vectors.}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+File & Outcome & Billed & Occupied & Unfilled & Labels\\
+\midrule
+19, run 1 & Reverted & 20 & 20.00 & 0.00 & 900\\
+24, run 1 & Truncated & 20 & 14.28 & 5.72 & 450\\
+24, run 2 & Truncated & 20 & 17.00 & 3.00 & 450\\
+\midrule
+Total & & 60 & 51.28 & 8.72 & 1,800\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{-4pt}
+
+There were no deadline misses in this example. Downtime was 51.28
+seconds. The label-free alternative incurred no calibration time.
+A broader restoration checked ten decoder and policy combinations
+on seven FALCON files and seven cursor files. All 140 reproduced their
+pre-deadline scores to within $2\times10^{-5}$ and their request
+intervals, delivered counts and dispositions exactly. The worker
+measured its own latency anew.
+
+\hd{Inventory across alternatives.}
+The 117 test files generated 6,297 analytic rows, including injected
+conditions and follow-ups. The 3,616 simulated requests reconcile to
+72,320 seconds charged, 71,553.54 occupied and 766.46 unfilled.
+There were 12,000 injected packet losses, 72 first-tick abstentions
+and 57 deadline misses. Sums across policies count repeated uses of
+the same recordings and are not elapsed participant time.
+
+\hd{Uncertainty within a recording.}
+For an exploratory interval we resampled complete nonoverlapping
+20-second blocks 1,000 times, pairing competing predictions. We require
+five blocks with scored targets and at least 950 finite draws.
+There were 5,133 eligible intervals. Short tails remain in the point estimate. Conditional cost intervals
+vary the score while holding the recorded invoice and measured CPU time
+fixed. These intervals ignore slower drift and changes in behavior.
+For recovery we also bound the median by assigning each censored file
+its observed follow-up or an arbitrarily long delay. An upper bound can
+remain open. Repeated policies and injections never add independent dates.
+
+\nextsec{Interpretation and reproducibility}
+
+\hd{What the evidence supports.}
+Charging at the instant of a request changes the conclusion on short
+recordings. In the primary M2 replay, treating the end of a file as a
+refund would incorrectly suggest a 27.72-second saving. On the cursor
+archive, allowing unrestricted releases gave a later policy more usable
+labels for less reserved time. Once the dose was capped, the apparent
+timing advantage was small. A fixed 30-second delay reproduced the
+triggered pre-deadline scores wherever both policies requested at that
+instant. There is no evidence here that the controller reliably found
+an individually favorable moment to recalibrate.
+
+\hd{A practical baseline for research.}
+Start with the request-disabled network when comparing methods without
+an online target service. Also retain running normalization, the full
+supervised fit and the startup network with a fixed schedule. Report
+failure on weak series even if a relative comparison passes. The
+observed errors under corruption and the poor results for several
+individual animals rule out treating the label-free model as generally
+reliable. The optional packet filter was designed after the failures
+were observed and requires independent validation.
+
+\hd{Limits of recorded replay.}
+The subjects are macaques. The study has one animal per FALCON series
+and four in the cursor archive. Movement repertoires, active channels,
+session duration and target processing vary. The same animal's tasks
+remain dependent. The queue omits sensing, transport and actuation beyond
+the recorded bin and measured call. Replaying counts cannot reproduce
+changes in effort, intent or behavior in response to predictions. An
+actual interactive experiment would have to measure feedback delays,
+the time to initiate and complete a calibration, user burden and
+behavioral consequences of a wrong update. The results establish no
+live closed-loop, clinical or safety benefit.
+
+\hd{Materials and audit trail.}
+The \repo{tree/main}{implementation},
+\repo{tree/main/results}{numerical results},
+\repo{tree/main/docs}{versioned protocols} and
+\repo{tree/evidence}{execution receipts} are public.
+The \repo{blob/main/docs/experiments.md}{reproduction guide} covers
+native scoring, independent replay, checkpoint restoration and
+statistical checks. The
+\repo{blob/main/docs/review.md}{review record} distinguishes independent
+automated checks from human peer review. Source data are public
+CC BY 4.0 recordings \cite{m1a,m1b,m2,reaching}. The release contains
+model parameters and aggregate outcomes, excluding sample-level data,
+targets, predictions and transient decoder state.
+
+\clearpage
+\input{references.tex}
+\end{document}

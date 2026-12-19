@@ -1,0 +1,2615 @@
+{
+  "m1a": {
+    "run": "50531480646",
+    "spint": {
+      "training": {
+        "fits": [
+          {
+            "seed": 2803,
+            "parameters": "922e82cca7690727dc0d0173473724cb8b2224725e1ef23f4afdfd3ab07cd6a6",
+            "steps": 3404,
+            "cpu_s": 212.416485384,
+            "bytes": 1242896,
+            "within": true
+          },
+          {
+            "seed": 2803,
+            "parameters": "922e82cca7690727dc0d0173473724cb8b2224725e1ef23f4afdfd3ab07cd6a6",
+            "steps": 3404,
+            "cpu_s": 209.35289767299997,
+            "bytes": 1242896,
+            "within": true
+          },
+          {
+            "seed": 18209,
+            "parameters": "bc338821e506b6f082be4f2fe57f4317f5cda98fe4dd0af2016ff12f7488adcc",
+            "steps": 3404,
+            "cpu_s": 202.86176241199996,
+            "bytes": 1242896,
+            "within": true
+          },
+          {
+            "seed": 7331,
+            "parameters": "3164daabf34794df3953bb3c026e4e973150a7465c705e68386775e81c29d54a",
+            "steps": 3404,
+            "cpu_s": 208.263027706,
+            "bytes": 1242896,
+            "within": true
+          }
+        ],
+        "release": "922e82cca7690727dc0d0173473724cb8b2224725e1ef23f4afdfd3ab07cd6a6",
+        "within_process_match": true,
+        "release_match": true
+      },
+      "by_seed": {
+        "2803": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 696,
+            "unknown": 166,
+            "harmful": 113,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 349531,
+            "service_bins": 349531,
+            "permitted": 107375,
+            "windows": 701,
+            "scored_windows": 534,
+            "cpu_s": 222.335285894,
+            "setup_cpu_s": 0.0006097279998584781,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 4,
+              "censored": 1,
+              "median_recovered_s": 20.0
+            },
+            "dates": 5,
+            "runs": 5,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.9974726600000005,
+            "max_p999_ms": 1.2788355500000153,
+            "max_ms": 2.014736,
+            "cpu_ms": 0.6360960426800484,
+            "compute_ok": true,
+            "training_s": 212.416485384,
+            "model_bytes": 1242896,
+            "r2": {
+              "mean": 0.3871509085468706,
+              "dates": {
+                "20120927": 0.578367031221598,
+                "20120928": 0.5730807152049451,
+                "20121004": 0.05084889317269947,
+                "20121017": 0.3517325717737423,
+                "20121024": 0.3817253313613683
+              },
+              "ci": [
+                0.21547199329935712,
+                0.536924164842891
+              ],
+              "adjacent": [
+                0.23137910033332515,
+                0.5379814280462215
+              ],
+              "leave_one_out": [
+                0.3393468778781888,
+                0.4712264123904134
+              ]
+            },
+            "exposure_r2": 0.4564084432486085,
+            "post_exposure_r2": 0.4645850155775683,
+            "offline_r2": 0.3871509085468706,
+            "service_r2": 0.3871509085468706,
+            "common_r2": 0.3871509085468706,
+            "harm_bounds": [
+              0.16235632183908047,
+              0.40086206896551724
+            ],
+            "statuses": {},
+            "recovered": 4,
+            "censored": 1,
+            "median_recovered_s": 30.0,
+            "followup_s": 198.84,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 3264.3845538458445,
+            "lifecycle_s": 3476.8016489578445,
+            "price_sensitivity": {
+              "0": 3264.3845538458445,
+              "0.25": 3264.3845538458445,
+              "1": 3264.3845538458445,
+              "4": 3264.3845538458445
+            }
+          },
+          "release_difference": {
+            "mean": 0.0,
+            "dates": {
+              "20120927": 0.0,
+              "20120928": 0.0,
+              "20121004": 0.0,
+              "20121017": 0.0,
+              "20121024": 0.0
+            },
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "adjacent": [
+              0.0,
+              0.0
+            ],
+            "leave_one_out": [
+              0.0,
+              0.0
+            ]
+          },
+          "max_file_difference": 0.0
+        },
+        "18209": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 696,
+            "unknown": 166,
+            "harmful": 131,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 349531,
+            "service_bins": 349531,
+            "permitted": 107375,
+            "windows": 701,
+            "scored_windows": 534,
+            "cpu_s": 221.648050619,
+            "setup_cpu_s": 0.0006021949996011244,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 3,
+              "censored": 2,
+              "median_recovered_s": 20.0
+            },
+            "dates": 5,
+            "runs": 5,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.7334004700000002,
+            "max_p999_ms": 1.0697909040000022,
+            "max_ms": 1.812579,
+            "cpu_ms": 0.6341298786631229,
+            "compute_ok": true,
+            "training_s": 202.86176241199996,
+            "model_bytes": 1242896,
+            "r2": {
+              "mean": 0.40729738930250187,
+              "dates": {
+                "20120927": 0.5443305046055892,
+                "20120928": 0.5573869069714007,
+                "20121004": 0.14215228884161912,
+                "20121017": 0.42533435768361305,
+                "20121024": 0.367282888410287
+              },
+              "ci": [
+                0.26761405190814674,
+                0.5257538361675186
+              ],
+              "adjacent": [
+                0.30045123629215026,
+                0.5141435423128533
+              ],
+              "leave_one_out": [
+                0.3697750098852771,
+                0.47358366441772254
+              ]
+            },
+            "exposure_r2": 0.46961128142048836,
+            "post_exposure_r2": 0.5098084852728593,
+            "offline_r2": 0.40729738930250187,
+            "service_r2": 0.40729738930250187,
+            "common_r2": 0.40729738930250187,
+            "harm_bounds": [
+              0.1882183908045977,
+              0.4267241379310345
+            ],
+            "statuses": {},
+            "recovered": 3,
+            "censored": 2,
+            "median_recovered_s": 30.0,
+            "followup_s": 235.68,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 3424.643295795214,
+            "lifecycle_s": 3627.505660402213,
+            "price_sensitivity": {
+              "0": 3424.643295795214,
+              "0.25": 3424.643295795214,
+              "1": 3424.643295795214,
+              "4": 3424.643295795214
+            }
+          },
+          "release_difference": {
+            "mean": 0.02014648075563117,
+            "dates": {
+              "20120927": -0.034036526616008866,
+              "20120928": -0.015693808233544382,
+              "20121004": 0.09130339566891965,
+              "20121017": 0.07360178590987076,
+              "20121024": -0.014442442951081325
+            },
+            "ci": [
+              -0.022780622530037563,
+              0.06636363293661707
+            ],
+            "adjacent": [
+              -0.02619889315003785,
+              0.06636363293661707
+            ],
+            "leave_one_out": [
+              0.002357252027309048,
+              0.03369223259854118
+            ]
+          },
+          "max_file_difference": 0.09130339566891965
+        },
+        "7331": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 696,
+            "unknown": 166,
+            "harmful": 118,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 349531,
+            "service_bins": 349531,
+            "permitted": 107375,
+            "windows": 701,
+            "scored_windows": 534,
+            "cpu_s": 221.076088082,
+            "setup_cpu_s": 0.0006132830001206457,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 4,
+              "censored": 1,
+              "median_recovered_s": 20.0
+            },
+            "dates": 5,
+            "runs": 5,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.7304772800000002,
+            "max_p999_ms": 1.1990809260000093,
+            "max_ms": 1.651922,
+            "cpu_ms": 0.6324935072482841,
+            "compute_ok": true,
+            "training_s": 208.263027706,
+            "model_bytes": 1242896,
+            "r2": {
+              "mean": 0.4095293309589378,
+              "dates": {
+                "20120927": 0.5791702983090901,
+                "20120928": 0.5670043393404562,
+                "20121004": 0.09722932591137456,
+                "20121017": 0.4290767631904423,
+                "20121024": 0.37516592804332594
+              },
+              "ci": [
+                0.24677164902358117,
+                0.5442852076979069
+              ],
+              "adjacent": [
+                0.2851393312830072,
+                0.5359362324622104
+              ],
+              "leave_one_out": [
+                0.36711908912139973,
+                0.4876043322208286
+              ]
+            },
+            "exposure_r2": 0.48030870691056116,
+            "post_exposure_r2": 0.49619655992530787,
+            "offline_r2": 0.4095293309589378,
+            "service_r2": 0.4095293309589378,
+            "common_r2": 0.4095293309589378,
+            "harm_bounds": [
+              0.16954022988505746,
+              0.40804597701149425
+            ],
+            "statuses": {},
+            "recovered": 4,
+            "censored": 1,
+            "median_recovered_s": 30.0,
+            "followup_s": 198.84,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 3272.1998797250503,
+            "lifecycle_s": 3480.463520714051,
+            "price_sensitivity": {
+              "0": 3272.1998797250503,
+              "0.25": 3272.1998797250503,
+              "1": 3272.1998797250503,
+              "4": 3272.1998797250503
+            }
+          },
+          "release_difference": {
+            "mean": 0.022378422412067177,
+            "dates": {
+              "20120927": 0.00080326708749201,
+              "20120928": -0.006076375864488837,
+              "20121004": 0.04638043273867509,
+              "20121017": 0.07734419141670001,
+              "20121024": -0.006559403318042389
+            },
+            "ci": [
+              -0.004893658255514089,
+              0.05446732622485726
+            ],
+            "adjacent": [
+              -0.003517729665117919,
+              0.054370720734146546
+            ],
+            "leave_one_out": [
+              0.00863698016090897,
+              0.02961287884459457
+            ]
+          },
+          "max_file_difference": 0.07734419141670001
+        }
+      },
+      "mean": 0.4013258762694368,
+      "minimum": 0.3871509085468706,
+      "maximum": 0.4095293309589378
+    },
+    "mlp": {
+      "training": {
+        "fits": [
+          {
+            "seed": 2803,
+            "parameters": "74110e37c62a6625e25a3b664deb8adff690ba9705700b2b75eab749af3b54b2",
+            "steps": 3404,
+            "cpu_s": 4.411803126000001,
+            "bytes": 424240,
+            "within": true
+          },
+          {
+            "seed": 2803,
+            "parameters": "74110e37c62a6625e25a3b664deb8adff690ba9705700b2b75eab749af3b54b2",
+            "steps": 3404,
+            "cpu_s": 3.68114834,
+            "bytes": 424240,
+            "within": true
+          },
+          {
+            "seed": 18209,
+            "parameters": "b71368c29b1536d827c04deac7176d51f59c9922f7d774499f52fb33d55b9fc1",
+            "steps": 3404,
+            "cpu_s": 3.677670851000002,
+            "bytes": 424240,
+            "within": true
+          },
+          {
+            "seed": 7331,
+            "parameters": "ec3183b61703e8bfab3fdbafa2809f953ca3bad6e8c883ee89c90623eee4c3e1",
+            "steps": 3404,
+            "cpu_s": 3.7071367960000003,
+            "bytes": 424240,
+            "within": true
+          }
+        ],
+        "release": "74110e37c62a6625e25a3b664deb8adff690ba9705700b2b75eab749af3b54b2",
+        "within_process_match": true,
+        "release_match": true
+      },
+      "by_seed": {
+        "2803": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 696,
+            "unknown": 166,
+            "harmful": 18,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 349531,
+            "service_bins": 349531,
+            "permitted": 107375,
+            "windows": 701,
+            "scored_windows": 534,
+            "cpu_s": 6.898544426000001,
+            "setup_cpu_s": 0.00412436900001012,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 2,
+              "censored": 3,
+              "median_recovered_s": 25.0
+            },
+            "dates": 5,
+            "runs": 5,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.034647000000000004,
+            "max_p999_ms": 1.7417387600000012,
+            "max_ms": 3.000157,
+            "cpu_ms": 0.019736573940508855,
+            "compute_ok": true,
+            "training_s": 6.219075678000001,
+            "model_bytes": 424240,
+            "r2": {
+              "mean": 0.5124348178485942,
+              "dates": {
+                "20120927": 0.6335362531648008,
+                "20120928": 0.6269106866120713,
+                "20121004": 0.5483939657655423,
+                "20121017": 0.39802641030871455,
+                "20121024": 0.355306773391842
+              },
+              "ci": [
+                0.41101206663333106,
+                0.6138575690638572
+              ],
+              "adjacent": [
+                0.41101206663333106,
+                0.6138575690638574
+              ],
+              "leave_one_out": [
+                0.48215945901954255,
+                0.5517168289627823
+              ]
+            },
+            "exposure_r2": 0.491662738161193,
+            "post_exposure_r2": 0.5128301046849265,
+            "offline_r2": 0.5124348178485942,
+            "service_r2": 0.5124348178485942,
+            "common_r2": 0.5124348178485942,
+            "harm_bounds": [
+              0.02586206896551724,
+              0.26436781609195403
+            ],
+            "statuses": {},
+            "recovered": 4,
+            "censored": 1,
+            "median_recovered_s": 25.0,
+            "followup_s": 233.42,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 648,
+                "scorable": 497,
+                "degraded": 38,
+                "negative": 6,
+                "crossings": 29
+              }
+            },
+            "cost_s": 2648.5813935177466,
+            "lifecycle_s": 2654.804593564747,
+            "price_sensitivity": {
+              "0": 2648.5813935177466,
+              "0.25": 2648.5813935177466,
+              "1": 2648.5813935177466,
+              "4": 2648.5813935177466
+            }
+          },
+          "release_difference": {
+            "mean": 0.0,
+            "dates": {
+              "20120927": 0.0,
+              "20120928": 0.0,
+              "20121004": 0.0,
+              "20121017": 0.0,
+              "20121024": 0.0
+            },
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "adjacent": [
+              0.0,
+              0.0
+            ],
+            "leave_one_out": [
+              0.0,
+              0.0
+            ]
+          },
+          "max_file_difference": 0.0
+        },
+        "18209": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 696,
+            "unknown": 166,
+            "harmful": 18,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 349531,
+            "service_bins": 349531,
+            "permitted": 107375,
+            "windows": 701,
+            "scored_windows": 534,
+            "cpu_s": 6.8687448810000005,
+            "setup_cpu_s": 0.004079651000211015,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 2,
+              "censored": 3,
+              "median_recovered_s": 20.0
+            },
+            "dates": 5,
+            "runs": 5,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.0309509,
+            "max_p999_ms": 1.7834905400000045,
+            "max_ms": 2.127773,
+            "cpu_ms": 0.01965131814059411,
+            "compute_ok": true,
+            "training_s": 5.484943403000003,
+            "model_bytes": 424240,
+            "r2": {
+              "mean": 0.5027356102293479,
+              "dates": {
+                "20120927": 0.6172202251371441,
+                "20120928": 0.6076634384952079,
+                "20121004": 0.5678044004578602,
+                "20121017": 0.38228441216915365,
+                "20121024": 0.33870557488737374
+              },
+              "ci": [
+                0.40121291506529655,
+                0.6035143455445129
+              ],
+              "adjacent": [
+                0.40195687491418297,
+                0.6035143455445129
+              ],
+              "leave_one_out": [
+                0.4741144565023988,
+                0.5437431190648414
+              ]
+            },
+            "exposure_r2": 0.4885098927793858,
+            "post_exposure_r2": 0.5081304015037227,
+            "offline_r2": 0.5027356102293479,
+            "service_r2": 0.5027356102293479,
+            "common_r2": 0.5027356102293479,
+            "harm_bounds": [
+              0.02586206896551724,
+              0.26436781609195403
+            ],
+            "statuses": {},
+            "recovered": 3,
+            "censored": 2,
+            "median_recovered_s": 20.0,
+            "followup_s": 270.26,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 648,
+                "scorable": 497,
+                "degraded": 49,
+                "negative": 7,
+                "crossings": 27
+              }
+            },
+            "cost_s": 2769.507997561461,
+            "lifecycle_s": 2774.997020615461,
+            "price_sensitivity": {
+              "0": 2769.507997561461,
+              "0.25": 2769.507997561461,
+              "1": 2769.507997561461,
+              "4": 2769.507997561461
+            }
+          },
+          "release_difference": {
+            "mean": -0.009699207619246275,
+            "dates": {
+              "20120927": -0.016316028027656637,
+              "20120928": -0.019247248116863402,
+              "20121004": 0.019410434692317846,
+              "20121017": -0.015741998139560898,
+              "20121024": -0.016601198504468284
+            },
+            "ci": [
+              -0.01795995410356155,
+              0.005062815508965724
+            ],
+            "adjacent": [
+              -0.017545550158701673,
+              0.003947361568645347
+            ],
+            "leave_one_out": [
+              -0.016976618197137305,
+              -0.007312197494841993
+            ]
+          },
+          "max_file_difference": 0.019410434692317846
+        },
+        "7331": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 696,
+            "unknown": 166,
+            "harmful": 13,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 349531,
+            "service_bins": 349531,
+            "permitted": 107375,
+            "windows": 701,
+            "scored_windows": 534,
+            "cpu_s": 6.955963465000001,
+            "setup_cpu_s": 0.004166900999848622,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 2,
+              "censored": 3,
+              "median_recovered_s": 20.0
+            },
+            "dates": 5,
+            "runs": 5,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.02979200000000003,
+            "max_p999_ms": 1.7881714600000012,
+            "max_ms": 3.914262,
+            "cpu_ms": 0.019900848465515222,
+            "compute_ok": true,
+            "training_s": 5.514409348000001,
+            "model_bytes": 424240,
+            "r2": {
+              "mean": 0.47985816722759844,
+              "dates": {
+                "20120927": 0.6025300311154564,
+                "20120928": 0.6022951389004013,
+                "20121004": 0.5152379803140448,
+                "20121017": 0.35430018281501285,
+                "20121024": 0.3249275029930767
+              },
+              "ci": [
+                0.3747386703860448,
+                0.584977664069152
+              ],
+              "adjacent": [
+                0.3747386703860448,
+                0.5849776640691522
+              ],
+              "leave_one_out": [
+                0.44919020125563397,
+                0.5185908332862289
+              ]
+            },
+            "exposure_r2": 0.48384861949557345,
+            "post_exposure_r2": 0.4828411760235364,
+            "offline_r2": 0.47985816722759844,
+            "service_r2": 0.47985816722759844,
+            "common_r2": 0.47985816722759844,
+            "harm_bounds": [
+              0.01867816091954023,
+              0.257183908045977
+            ],
+            "statuses": {},
+            "recovered": 3,
+            "censored": 2,
+            "median_recovered_s": 20.0,
+            "followup_s": 270.26,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 648,
+                "scorable": 497,
+                "degraded": 55,
+                "negative": 6,
+                "crossings": 34
+              }
+            },
+            "cost_s": 2845.9058927193814,
+            "lifecycle_s": 2851.424468968381,
+            "price_sensitivity": {
+              "0": 2845.9058927193814,
+              "0.25": 2845.9058927193814,
+              "1": 2845.9058927193814,
+              "4": 2845.9058927193814
+            }
+          },
+          "release_difference": {
+            "mean": -0.032576650620995774,
+            "dates": {
+              "20120927": -0.031006222049344334,
+              "20120928": -0.02461554771166996,
+              "20121004": -0.03315598545149756,
+              "20121017": -0.0437262274937017,
+              "20121024": -0.030379270398765312
+            },
+            "ci": [
+              -0.03863822531595875,
+              -0.027601770127170355
+            ],
+            "adjacent": [
+              -0.038387444655727146,
+              -0.028031722807601002
+            ],
+            "leave_one_out": [
+              -0.034566926348327226,
+              -0.029789256402819292
+            ]
+          },
+          "max_file_difference": 0.0437262274937017
+        }
+      },
+      "mean": 0.49834286510184683,
+      "minimum": 0.47985816722759844,
+      "maximum": 0.5124348178485942
+    }
+  },
+  "m1b": {
+    "run": "50531485925",
+    "spint": {
+      "training": {
+        "fits": [
+          {
+            "seed": 2803,
+            "parameters": "f9e5aaf448fbef5468a98f32dd94430dc9790e55a0bb95ae0b5586cadd5d5e90",
+            "steps": 3538,
+            "cpu_s": 187.955253988,
+            "bytes": 1242896,
+            "within": true
+          },
+          {
+            "seed": 2803,
+            "parameters": "f9e5aaf448fbef5468a98f32dd94430dc9790e55a0bb95ae0b5586cadd5d5e90",
+            "steps": 3538,
+            "cpu_s": 191.831305804,
+            "bytes": 1242896,
+            "within": true
+          },
+          {
+            "seed": 18209,
+            "parameters": "e425773c20cc98b3dce790fb2e0da5af024c024a8c882ecf75a8bc303aba86a4",
+            "steps": 3538,
+            "cpu_s": 193.20953275900007,
+            "bytes": 1242896,
+            "within": true
+          },
+          {
+            "seed": 7331,
+            "parameters": "311e44164582c123bb5089ee808279523768f41d700cb1a13eb6c6bb5a9e1804",
+            "steps": 3538,
+            "cpu_s": 193.55333237899993,
+            "bytes": 1242896,
+            "within": true
+          }
+        ],
+        "release": "6aac09918a16c7fc16ead5fddcf4b6b9e763ea70bb7ab96dc4741d7837baa60d",
+        "within_process_match": true,
+        "release_match": false
+      },
+      "by_seed": {
+        "2803": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 686,
+            "unknown": 98,
+            "harmful": 106,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 344467,
+            "service_bins": 344467,
+            "permitted": 125124,
+            "windows": 692,
+            "scored_windows": 593,
+            "cpu_s": 151.98468081800002,
+            "setup_cpu_s": 0.0006458520001615398,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 6,
+              "recovered": 6,
+              "censored": 0,
+              "median_recovered_s": 20.0
+            },
+            "dates": 6,
+            "runs": 6,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.82297349,
+            "max_p999_ms": 1.252745570000024,
+            "max_ms": 1.697651,
+            "cpu_ms": 0.4412169549419829,
+            "compute_ok": true,
+            "training_s": 187.955253988,
+            "model_bytes": 1242896,
+            "r2": {
+              "mean": 0.5692168860163204,
+              "dates": {
+                "20121210": 0.6785787086165936,
+                "20121212": 0.6812578816495041,
+                "20121213": 0.5279229521980973,
+                "20121214": 0.599017509923114,
+                "20121218": 0.6033917646889176,
+                "20121219": 0.3251324990216954
+              },
+              "ci": [
+                0.4635330893943393,
+                0.653516393974035
+              ],
+              "adjacent": [
+                0.4893244464978652,
+                0.6536804091907046
+              ],
+              "leave_one_out": [
+                0.5468086868896836,
+                0.6180337634152454
+              ]
+            },
+            "exposure_r2": 0.6020064522670053,
+            "post_exposure_r2": 0.623437483408346,
+            "offline_r2": 0.5692168860163204,
+            "service_r2": 0.5692168860163204,
+            "common_r2": 0.5692168860163204,
+            "harm_bounds": [
+              0.15451895043731778,
+              0.29737609329446063
+            ],
+            "statuses": {},
+            "recovered": 6,
+            "censored": 0,
+            "median_recovered_s": 30.0,
+            "followup_s": 230.0,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 2405.341844247321,
+            "lifecycle_s": 2593.2977440873215,
+            "price_sensitivity": {
+              "0": 2405.341844247321,
+              "0.25": 2405.341844247321,
+              "1": 2405.341844247321,
+              "4": 2405.341844247321
+            }
+          },
+          "release_difference": {
+            "mean": 0.016991363076674315,
+            "dates": {
+              "20121210": 0.010470684578197331,
+              "20121212": 0.008621032021258301,
+              "20121213": 0.02714709448763175,
+              "20121214": 0.010921054106605377,
+              "20121218": 0.014443682906409072,
+              "20121219": 0.030344630359944058
+            },
+            "ci": [
+              0.01059136170198762,
+              0.0238701049421645
+            ],
+            "adjacent": [
+              0.011636865104247421,
+              0.021274129187823898
+            ],
+            "leave_one_out": [
+              0.014320709620020366,
+              0.018665429287757516
+            ]
+          },
+          "max_file_difference": 0.030344630359944058
+        },
+        "18209": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 686,
+            "unknown": 98,
+            "harmful": 105,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 344467,
+            "service_bins": 344467,
+            "permitted": 125124,
+            "windows": 692,
+            "scored_windows": 593,
+            "cpu_s": 153.28297572600002,
+            "setup_cpu_s": 0.0005395850001832514,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 6,
+              "recovered": 6,
+              "censored": 0,
+              "median_recovered_s": 20.0
+            },
+            "dates": 6,
+            "runs": 6,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.526427,
+            "max_p999_ms": 0.9377408760000185,
+            "max_ms": 2.152972,
+            "cpu_ms": 0.44498595141479447,
+            "compute_ok": true,
+            "training_s": 193.20953275900007,
+            "model_bytes": 1242896,
+            "r2": {
+              "mean": 0.5776939278734754,
+              "dates": {
+                "20121210": 0.6915109536606459,
+                "20121212": 0.6871068260040161,
+                "20121213": 0.5163645482792785,
+                "20121214": 0.534479215987048,
+                "20121218": 0.6089959381987626,
+                "20121219": 0.4277060851111021
+              },
+              "ci": [
+                0.5029124466683516,
+                0.6495194246535992
+              ],
+              "adjacent": [
+                0.5230649253070863,
+                0.6501184522525224
+              ],
+              "leave_one_out": [
+                0.5549305227160414,
+                0.6076914964259501
+              ]
+            },
+            "exposure_r2": 0.58016366384314,
+            "post_exposure_r2": 0.6111022966987095,
+            "offline_r2": 0.5776939278734754,
+            "service_r2": 0.5776939278734754,
+            "common_r2": 0.5776939278734754,
+            "harm_bounds": [
+              0.15306122448979592,
+              0.29591836734693877
+            ],
+            "statuses": {},
+            "recovered": 6,
+            "censored": 0,
+            "median_recovered_s": 30.0,
+            "followup_s": 240.0,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 2352.5681426802153,
+            "lifecycle_s": 2545.7782150242156,
+            "price_sensitivity": {
+              "0": 2352.5681426802153,
+              "0.25": 2352.5681426802153,
+              "1": 2352.5681426802153,
+              "4": 2352.5681426802153
+            }
+          },
+          "release_difference": {
+            "mean": 0.025468404933829496,
+            "dates": {
+              "20121210": 0.023402929622249546,
+              "20121212": 0.0144699763757703,
+              "20121213": 0.015588690568812957,
+              "20121214": -0.05361723982946065,
+              "20121218": 0.020047856416254062,
+              "20121219": 0.13291821644935076
+            },
+            "ci": [
+              -0.01715515951235134,
+              0.07536937431914752
+            ],
+            "adjacent": [
+              -0.017527886014510146,
+              0.07704221530046833
+            ],
+            "leave_one_out": [
+              0.003978442630725243,
+              0.04128553388648752
+            ]
+          },
+          "max_file_difference": 0.13291821644935076
+        },
+        "7331": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 686,
+            "unknown": 98,
+            "harmful": 120,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 344467,
+            "service_bins": 344467,
+            "permitted": 125124,
+            "windows": 692,
+            "scored_windows": 593,
+            "cpu_s": 152.591497516,
+            "setup_cpu_s": 0.0006144259997427071,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 6,
+              "recovered": 5,
+              "censored": 1,
+              "median_recovered_s": 20.0
+            },
+            "dates": 6,
+            "runs": 6,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.7916918400000006,
+            "max_p999_ms": 1.2806524560000179,
+            "max_ms": 1.72349,
+            "cpu_ms": 0.4429785654823249,
+            "compute_ok": true,
+            "training_s": 193.55333237899993,
+            "model_bytes": 1242896,
+            "r2": {
+              "mean": 0.5140895496423067,
+              "dates": {
+                "20121210": 0.6926302146178243,
+                "20121212": 0.6794236288847201,
+                "20121213": 0.41483044626701626,
+                "20121214": 0.4984056093878305,
+                "20121218": 0.55374147629808,
+                "20121219": 0.2455059223983691
+              },
+              "ci": [
+                0.388196241955779,
+                0.6305080311596493
+              ],
+              "adjacent": [
+                0.4227718224015153,
+                0.6327091287818333
+              ],
+              "leave_one_out": [
+                0.47838141664720324,
+                0.5678062750910943
+              ]
+            },
+            "exposure_r2": 0.5220730687884749,
+            "post_exposure_r2": 0.5705894017629182,
+            "offline_r2": 0.5140895496423067,
+            "service_r2": 0.5140895496423067,
+            "common_r2": 0.5140895496423067,
+            "harm_bounds": [
+              0.1749271137026239,
+              0.3177842565597668
+            ],
+            "statuses": {},
+            "recovered": 5,
+            "censored": 1,
+            "median_recovered_s": 30.0,
+            "followup_s": 351.2,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 2400.1915313007594,
+            "lifecycle_s": 2593.745478105759,
+            "price_sensitivity": {
+              "0": 2400.1915313007594,
+              "0.25": 2400.1915313007594,
+              "1": 2400.1915313007594,
+              "4": 2400.1915313007594
+            }
+          },
+          "release_difference": {
+            "mean": -0.03813597329733931,
+            "dates": {
+              "20121210": 0.02452219057942795,
+              "20121212": 0.006786779256474307,
+              "20121213": -0.08594541144344925,
+              "20121214": -0.08969084642867808,
+              "20121218": -0.035206605484428555,
+              "20121219": -0.049281946263382226
+            },
+            "ci": [
+              -0.07173852465520493,
+              -0.003381021250066544
+            ],
+            "adjacent": [
+              -0.07262684458201091,
+              -0.0027567820858617384
+            ],
+            "leave_one_out": [
+              -0.05066760607269276,
+              -0.027824998671071556
+            ]
+          },
+          "max_file_difference": 0.08969084642867808
+        }
+      },
+      "mean": 0.5536667878440341,
+      "minimum": 0.5140895496423067,
+      "maximum": 0.5776939278734754
+    },
+    "mlp": {
+      "training": {
+        "fits": [
+          {
+            "seed": 2803,
+            "parameters": "ac0d77f46a594708e9f53b23157849cee2e1f50a4fcc6fc4810acb76c69d94eb",
+            "steps": 3538,
+            "cpu_s": 3.597598565,
+            "bytes": 424240,
+            "within": true
+          },
+          {
+            "seed": 2803,
+            "parameters": "ac0d77f46a594708e9f53b23157849cee2e1f50a4fcc6fc4810acb76c69d94eb",
+            "steps": 3538,
+            "cpu_s": 2.9918670830000007,
+            "bytes": 424240,
+            "within": true
+          },
+          {
+            "seed": 18209,
+            "parameters": "e647795c50ff3c8f97196bc3f82799d0037795a5f0c21b5c676824a48f0c4f44",
+            "steps": 3538,
+            "cpu_s": 2.9914897610000004,
+            "bytes": 424240,
+            "within": true
+          },
+          {
+            "seed": 7331,
+            "parameters": "b7839ad8c08643129ab96295cd75750ec1540700475c679bc73a1b42cd929fb7",
+            "steps": 3538,
+            "cpu_s": 2.9878908940000013,
+            "bytes": 424240,
+            "within": true
+          }
+        ],
+        "release": "ac0d77f46a594708e9f53b23157849cee2e1f50a4fcc6fc4810acb76c69d94eb",
+        "within_process_match": true,
+        "release_match": true
+      },
+      "by_seed": {
+        "2803": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 682,
+            "unknown": 98,
+            "harmful": 21,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 344467,
+            "service_bins": 344467,
+            "permitted": 125124,
+            "windows": 692,
+            "scored_windows": 593,
+            "cpu_s": 4.981055851000001,
+            "setup_cpu_s": 0.004060596999920563,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 5,
+              "recovered": 5,
+              "censored": 0,
+              "median_recovered_s": 30.0
+            },
+            "dates": 6,
+            "runs": 6,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.06868260999999998,
+            "max_p999_ms": 1.1264980580000574,
+            "max_ms": 2.13291,
+            "cpu_ms": 0.01446018298124349,
+            "compute_ok": true,
+            "training_s": 5.045768606,
+            "model_bytes": 424240,
+            "r2": {
+              "mean": 0.5666511876840474,
+              "dates": {
+                "20121210": 0.643940992486031,
+                "20121212": 0.606241562112088,
+                "20121213": 0.5111894264812933,
+                "20121214": 0.5768638840637605,
+                "20121218": 0.6107588825537171,
+                "20121219": 0.4509123784073944
+              },
+              "ci": [
+                0.5111528132720499,
+                0.6154175327092241
+              ],
+              "adjacent": [
+                0.5363659821359413,
+                0.6042380146388457
+              ],
+              "leave_one_out": [
+                0.5511932267236508,
+                0.5897989495393781
+              ]
+            },
+            "exposure_r2": 0.5486077565847107,
+            "post_exposure_r2": 0.5708361102756665,
+            "offline_r2": 0.5666511876840474,
+            "service_r2": 0.5666511876840474,
+            "common_r2": 0.5666511876840474,
+            "harm_bounds": [
+              0.030791788856304986,
+              0.1744868035190616
+            ],
+            "statuses": {},
+            "recovered": 6,
+            "censored": 0,
+            "median_recovered_s": 30.0,
+            "followup_s": 170.0,
+            "blind": {
+              "raw": {
+                "normal": 486,
+                "scorable": 414,
+                "degraded": 33,
+                "negative": 3,
+                "crossings": 27
+              },
+              "corrected": {
+                "normal": 637,
+                "scorable": 552,
+                "degraded": 39,
+                "negative": 3,
+                "crossings": 32
+              }
+            },
+            "cost_s": 2616.6273524678295,
+            "lifecycle_s": 2621.677181670829,
+            "price_sensitivity": {
+              "0": 2616.6273524678295,
+              "0.25": 2616.6273524678295,
+              "1": 2616.6273524678295,
+              "4": 2616.6273524678295
+            }
+          },
+          "release_difference": {
+            "mean": 3.700743415417188e-17,
+            "dates": {
+              "20121210": -1.1102230246251565e-16,
+              "20121212": 0.0,
+              "20121213": 0.0,
+              "20121214": 0.0,
+              "20121218": 0.0,
+              "20121219": 3.3306690738754696e-16
+            },
+            "ci": [
+              -5.551115123125783e-17,
+              1.6653345369377348e-16
+            ],
+            "adjacent": [
+              -3.700743415417188e-17,
+              1.295260195396016e-16
+            ],
+            "leave_one_out": [
+              -2.2204460492503132e-17,
+              6.661338147750939e-17
+            ]
+          },
+          "max_file_difference": 3.3306690738754696e-16
+        },
+        "18209": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 682,
+            "unknown": 98,
+            "harmful": 35,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 344467,
+            "service_bins": 344467,
+            "permitted": 125124,
+            "windows": 692,
+            "scored_windows": 593,
+            "cpu_s": 4.933699773,
+            "setup_cpu_s": 0.004048789000080433,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 6,
+              "recovered": 5,
+              "censored": 1,
+              "median_recovered_s": 30.0
+            },
+            "dates": 6,
+            "runs": 6,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.021634309999999914,
+            "max_p999_ms": 0.9624606810000087,
+            "max_ms": 1.365217,
+            "cpu_ms": 0.014322706595987425,
+            "compute_ok": true,
+            "training_s": 4.439659802,
+            "model_bytes": 424240,
+            "r2": {
+              "mean": 0.5483111839262175,
+              "dates": {
+                "20121210": 0.6486849211497414,
+                "20121212": 0.5995195796136038,
+                "20121213": 0.49533308456392133,
+                "20121214": 0.5529195240286418,
+                "20121218": 0.6081576468056269,
+                "20121219": 0.3852523473957691
+              },
+              "ci": [
+                0.47544909532160196,
+                0.6110207065921637
+              ],
+              "adjacent": [
+                0.5058454328325592,
+                0.5985436109507025
+              ],
+              "leave_one_out": [
+                0.5282364364815126,
+                0.5809229512323071
+              ]
+            },
+            "exposure_r2": 0.5412125199953037,
+            "post_exposure_r2": 0.5508709037260888,
+            "offline_r2": 0.5483111839262175,
+            "service_r2": 0.5483111839262175,
+            "common_r2": 0.5483111839262175,
+            "harm_bounds": [
+              0.051319648093841645,
+              0.19501466275659823
+            ],
+            "statuses": {},
+            "recovered": 5,
+            "censored": 1,
+            "median_recovered_s": 30.0,
+            "followup_s": 201.2,
+            "blind": {
+              "raw": {
+                "normal": 486,
+                "scorable": 414,
+                "degraded": 32,
+                "negative": 2,
+                "crossings": 25
+              },
+              "corrected": {
+                "normal": 637,
+                "scorable": 552,
+                "degraded": 42,
+                "negative": 2,
+                "crossings": 31
+              }
+            },
+            "cost_s": 2632.5777903904445,
+            "lifecycle_s": 2637.0214989814444,
+            "price_sensitivity": {
+              "0": 2632.5777903904445,
+              "0.25": 2632.5777903904445,
+              "1": 2632.5777903904445,
+              "4": 2632.5777903904445
+            }
+          },
+          "release_difference": {
+            "mean": -0.018340003757829976,
+            "dates": {
+              "20121210": 0.004743928663710317,
+              "20121212": -0.006721982498484214,
+              "20121213": -0.015856341917371952,
+              "20121214": -0.023944360035118795,
+              "20121218": -0.002601235748090236,
+              "20121219": -0.06566003101162499
+            },
+            "ci": [
+              -0.03867281105394257,
+              -0.0030488230974360007
+            ],
+            "adjacent": [
+              -0.03168224524259076,
+              -0.005083617242126137
+            ],
+            "leave_one_out": [
+              -0.022956790242138037,
+              -0.008875998307070976
+            ]
+          },
+          "max_file_difference": 0.06566003101162499
+        },
+        "7331": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 682,
+            "unknown": 98,
+            "harmful": 23,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 344467,
+            "service_bins": 344467,
+            "permitted": 125124,
+            "windows": 692,
+            "scored_windows": 593,
+            "cpu_s": 5.018887168,
+            "setup_cpu_s": 0.004117380999559828,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 6,
+              "recovered": 6,
+              "censored": 0,
+              "median_recovered_s": 25.0
+            },
+            "dates": 6,
+            "runs": 6,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.02612420999999996,
+            "max_p999_ms": 0.9676888000000002,
+            "max_ms": 1.747335,
+            "cpu_ms": 0.014570008645240329,
+            "compute_ok": true,
+            "training_s": 4.436060935000001,
+            "model_bytes": 424240,
+            "r2": {
+              "mean": 0.5615322394071994,
+              "dates": {
+                "20121210": 0.6616445545167347,
+                "20121212": 0.6262362262790456,
+                "20121213": 0.46694150669392875,
+                "20121214": 0.58280777956215,
+                "20121218": 0.617693912473793,
+                "20121219": 0.4138694569175443
+              },
+              "ci": [
+                0.48626564721462623,
+                0.6280405225247162
+              ],
+              "adjacent": [
+                0.5218436569839158,
+                0.6148140274779444
+              ],
+              "leave_one_out": [
+                0.5415097763852923,
+                0.5910647959051304
+              ]
+            },
+            "exposure_r2": 0.5595094749676488,
+            "post_exposure_r2": 0.5597693632885431,
+            "offline_r2": 0.5615322394071994,
+            "service_r2": 0.5615322394071994,
+            "common_r2": 0.5615322394071994,
+            "harm_bounds": [
+              0.03372434017595308,
+              0.1774193548387097
+            ],
+            "statuses": {},
+            "recovered": 6,
+            "censored": 0,
+            "median_recovered_s": 30.0,
+            "followup_s": 180.0,
+            "blind": {
+              "raw": {
+                "normal": 486,
+                "scorable": 414,
+                "degraded": 31,
+                "negative": 3,
+                "crossings": 24
+              },
+              "corrected": {
+                "normal": 637,
+                "scorable": 552,
+                "degraded": 37,
+                "negative": 3,
+                "crossings": 28
+              }
+            },
+            "cost_s": 2497.3187790040224,
+            "lifecycle_s": 2501.758957320022,
+            "price_sensitivity": {
+              "0": 2497.3187790040224,
+              "0.25": 2497.3187790040224,
+              "1": 2497.3187790040224,
+              "4": 2497.3187790040224
+            }
+          },
+          "release_difference": {
+            "mean": -0.005118948276847964,
+            "dates": {
+              "20121210": 0.017703562030703557,
+              "20121212": 0.01999466416695761,
+              "20121213": -0.04424791978736453,
+              "20121214": 0.005943895498389473,
+              "20121218": 0.006935029920075886,
+              "20121219": -0.03704292148984978
+            },
+            "ci": [
+              -0.025115648592941613,
+              0.014330712612922273
+            ],
+            "adjacent": [
+              -0.01681021736639284,
+              0.010576012839098647
+            ],
+            "leave_one_out": [
+              -0.010141670765609078,
+              0.0027068460252553496
+            ]
+          },
+          "max_file_difference": 0.04424791978736453
+        }
+      },
+      "mean": 0.5588315370058216,
+      "minimum": 0.5483111839262175,
+      "maximum": 0.5666511876840474
+    }
+  },
+  "m2": {
+    "run": "50531468868",
+    "spint": {
+      "training": {
+        "fits": [
+          {
+            "seed": 2803,
+            "parameters": "dbad60087c742dd476169218bb4c41d7d4cc581092b3d14bb57ad2ab4d4ad7b7",
+            "steps": 2228,
+            "cpu_s": 117.378422602,
+            "bytes": 1239872,
+            "within": true
+          },
+          {
+            "seed": 2803,
+            "parameters": "dbad60087c742dd476169218bb4c41d7d4cc581092b3d14bb57ad2ab4d4ad7b7",
+            "steps": 2228,
+            "cpu_s": 121.51820891900002,
+            "bytes": 1239872,
+            "within": true
+          },
+          {
+            "seed": 18209,
+            "parameters": "3238da1eebe4053b37d5e9c13e4ca526f29d6e380035b884894cfe1dbe973e9e",
+            "steps": 2228,
+            "cpu_s": 120.843981375,
+            "bytes": 1239872,
+            "within": true
+          },
+          {
+            "seed": 7331,
+            "parameters": "fa00471750d1d4e05b4b9bf71cb15c88d44bc3189b2841085fc36b68a337e6d2",
+            "steps": 2228,
+            "cpu_s": 118.75713348699998,
+            "bytes": 1239872,
+            "within": true
+          }
+        ],
+        "release": "dbad60087c742dd476169218bb4c41d7d4cc581092b3d14bb57ad2ab4d4ad7b7",
+        "within_process_match": true,
+        "release_match": true
+      },
+      "by_seed": {
+        "2803": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 117,
+            "unknown": 9,
+            "harmful": 50,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 60142,
+            "service_bins": 60142,
+            "permitted": 60142,
+            "windows": 126,
+            "scored_windows": 117,
+            "cpu_s": 51.223810176,
+            "setup_cpu_s": 0.001037187000179074,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 9,
+              "recovered": 1,
+              "censored": 8,
+              "median_recovered_s": 20.0
+            },
+            "dates": 6,
+            "runs": 9,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.9774555699999949,
+            "max_p999_ms": 1.434077720000015,
+            "max_ms": 1.676588,
+            "cpu_ms": 0.8517144454125237,
+            "compute_ok": true,
+            "training_s": 117.378422602,
+            "model_bytes": 1239872,
+            "r2": {
+              "mean": -0.04349269166188793,
+              "dates": {
+                "20201027": -0.019943107049167685,
+                "20201028": 0.08014610105079689,
+                "20201030": 0.03426395847599967,
+                "20201118": -0.19765310439765815,
+                "20201119": -0.07023680490928452,
+                "20201124": -0.0875331931420138
+              },
+              "ci": [
+                -0.1184743674829855,
+                0.02425300298652666
+              ],
+              "adjacent": [
+                -0.11559163611086394,
+                0.039136007921675826
+              ],
+              "leave_one_out": [
+                -0.0682204502044249,
+                -0.012660609114733889
+              ]
+            },
+            "exposure_r2": -0.009203200140067683,
+            "post_exposure_r2": -0.0557262174393775,
+            "offline_r2": -0.04349269166188793,
+            "service_r2": -0.04349269166188793,
+            "common_r2": -0.04349269166188793,
+            "harm_bounds": [
+              0.42735042735042733,
+              0.5042735042735043
+            ],
+            "statuses": {},
+            "recovered": 1,
+            "censored": 8,
+            "median_recovered_s": 30.0,
+            "followup_s": 1178.3,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 1255.702397243281,
+            "lifecycle_s": 1373.0818570322813,
+            "price_sensitivity": {
+              "0": 1255.702397243281,
+              "0.25": 1255.702397243281,
+              "1": 1255.702397243281,
+              "4": 1255.702397243281
+            }
+          },
+          "release_difference": {
+            "mean": 0.0,
+            "dates": {
+              "20201027": 0.0,
+              "20201028": 0.0,
+              "20201030": 0.0,
+              "20201118": 0.0,
+              "20201119": 0.0,
+              "20201124": 0.0
+            },
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "adjacent": [
+              0.0,
+              0.0
+            ],
+            "leave_one_out": [
+              0.0,
+              0.0
+            ]
+          },
+          "max_file_difference": 0.0
+        },
+        "18209": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 117,
+            "unknown": 9,
+            "harmful": 46,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 60142,
+            "service_bins": 60142,
+            "permitted": 60142,
+            "windows": 126,
+            "scored_windows": 117,
+            "cpu_s": 50.817408124,
+            "setup_cpu_s": 0.0008517700001675621,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 9,
+              "recovered": 1,
+              "censored": 8,
+              "median_recovered_s": 190.0
+            },
+            "dates": 6,
+            "runs": 9,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 1.0925031199999937,
+            "max_p999_ms": 1.5325285760000005,
+            "max_ms": 1.619999,
+            "cpu_ms": 0.844957070333544,
+            "compute_ok": true,
+            "training_s": 120.843981375,
+            "model_bytes": 1239872,
+            "r2": {
+              "mean": -0.02034870968164612,
+              "dates": {
+                "20201027": 0.027393992513151444,
+                "20201028": 0.07084946308201434,
+                "20201030": 0.04249362442903898,
+                "20201118": -0.11841920594897126,
+                "20201119": -0.08167185996989845,
+                "20201124": -0.06273827219521178
+              },
+              "ci": [
+                -0.07574333321574774,
+                0.034099683679522354
+              ],
+              "adjacent": [
+                -0.08148522170818169,
+                0.05163833311689748
+              ],
+              "leave_one_out": [
+                -0.038588344234378215,
+                -0.0007346104281810928
+              ]
+            },
+            "exposure_r2": -0.03017050247457778,
+            "post_exposure_r2": -0.020267645592603866,
+            "offline_r2": -0.02034870968164612,
+            "service_r2": -0.02034870968164612,
+            "common_r2": -0.02034870968164612,
+            "harm_bounds": [
+              0.39316239316239315,
+              0.4700854700854701
+            ],
+            "statuses": {},
+            "recovered": 1,
+            "censored": 8,
+            "median_recovered_s": 200.0,
+            "followup_s": 1047.2,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 1227.7223488203947,
+            "lifecycle_s": 1348.5671819653949,
+            "price_sensitivity": {
+              "0": 1227.7223488203947,
+              "0.25": 1227.7223488203947,
+              "1": 1227.7223488203947,
+              "4": 1227.7223488203947
+            }
+          },
+          "release_difference": {
+            "mean": 0.023143981980241812,
+            "dates": {
+              "20201027": 0.04733709956231913,
+              "20201028": -0.00929663796878255,
+              "20201030": 0.008229665953039311,
+              "20201118": 0.07923389844868689,
+              "20201119": -0.01143505506061393,
+              "20201124": 0.024794920946802024
+            },
+            "ci": [
+              -0.0010500636778533745,
+              0.05008951298106654
+            ],
+            "adjacent": [
+              0.004275459959438825,
+              0.04045432869858756
+            ],
+            "leave_one_out": [
+              0.011925998686552797,
+              0.03005978938841296
+            ]
+          },
+          "max_file_difference": 0.07923389844868689
+        },
+        "7331": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 117,
+            "unknown": 9,
+            "harmful": 45,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 60142,
+            "service_bins": 60142,
+            "permitted": 60142,
+            "windows": 126,
+            "scored_windows": 117,
+            "cpu_s": 51.285089728,
+            "setup_cpu_s": 0.0009920740000097794,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 9,
+              "recovered": 1,
+              "censored": 8,
+              "median_recovered_s": 230.0
+            },
+            "dates": 6,
+            "runs": 9,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.9453597099999993,
+            "max_p999_ms": 1.3168309360000017,
+            "max_ms": 2.246103,
+            "cpu_ms": 0.852733359848359,
+            "compute_ok": true,
+            "training_s": 118.75713348699998,
+            "model_bytes": 1239872,
+            "r2": {
+              "mean": 0.015624515709330841,
+              "dates": {
+                "20201027": 0.012281220503097434,
+                "20201028": 0.0725696209449399,
+                "20201030": 0.04502546837074772,
+                "20201118": -0.029474424394061893,
+                "20201119": 0.009932114217351407,
+                "20201124": -0.016586905386089534
+              },
+              "ci": [
+                -0.01165155413997567,
+                0.04329210327292835
+              ],
+              "adjacent": [
+                -0.007231717539402179,
+                0.04788279536862705
+              ],
+              "leave_one_out": [
+                0.0042354946622090274,
+                0.024644303730009386
+              ]
+            },
+            "exposure_r2": 0.02255904210378587,
+            "post_exposure_r2": 0.01714388041133985,
+            "offline_r2": 0.015624515709330841,
+            "service_r2": 0.015624515709330841,
+            "common_r2": 0.015624515709330841,
+            "harm_bounds": [
+              0.38461538461538464,
+              0.46153846153846156
+            ],
+            "statuses": {},
+            "recovered": 1,
+            "censored": 8,
+            "median_recovered_s": 240.0,
+            "followup_s": 1197.88,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              }
+            },
+            "cost_s": 1221.3771614142097,
+            "lifecycle_s": 1340.1352869752095,
+            "price_sensitivity": {
+              "0": 1221.3771614142097,
+              "0.25": 1221.3771614142097,
+              "1": 1221.3771614142097,
+              "4": 1221.3771614142097
+            }
+          },
+          "release_difference": {
+            "mean": 0.059117207371218776,
+            "dates": {
+              "20201027": 0.03222432755226512,
+              "20201028": -0.007576480105856986,
+              "20201030": 0.010761509894748056,
+              "20201118": 0.16817868000359626,
+              "20201119": 0.08016891912663593,
+              "20201124": 0.07094628775592426
+            },
+            "ci": [
+              0.017735974538176585,
+              0.10801246113124867
+            ],
+            "adjacent": [
+              0.008746787446951223,
+              0.10796840085717076
+            ],
+            "leave_one_out": [
+              0.03730491284474328,
+              0.07245594486663393
+            ]
+          },
+          "max_file_difference": 0.16817868000359626
+        }
+      },
+      "mean": -0.01607229521140107,
+      "minimum": -0.04349269166188793,
+      "maximum": 0.015624515709330841
+    },
+    "mlp": {
+      "training": {
+        "fits": [
+          {
+            "seed": 2803,
+            "parameters": "ec3f69651d4d78af9e2b48b7782b58945e74312f1b556845dcdefb0fd8c8225f",
+            "steps": 2228,
+            "cpu_s": 4.238279460000001,
+            "bytes": 583760,
+            "within": true
+          },
+          {
+            "seed": 2803,
+            "parameters": "ec3f69651d4d78af9e2b48b7782b58945e74312f1b556845dcdefb0fd8c8225f",
+            "steps": 2228,
+            "cpu_s": 3.6042128679999976,
+            "bytes": 583760,
+            "within": true
+          },
+          {
+            "seed": 18209,
+            "parameters": "384e2d50e9bea0372d4b8b4610f22e0cd44b2b7e21c805e86ee7e7d2d24ed5ff",
+            "steps": 2228,
+            "cpu_s": 3.5049858490000005,
+            "bytes": 583760,
+            "within": true
+          },
+          {
+            "seed": 7331,
+            "parameters": "29fe0933148bf8ef8e5ad537b703fed943c8dfba9dd54b11035e5c14782db5fc",
+            "steps": 2228,
+            "cpu_s": 3.507923968,
+            "bytes": 583760,
+            "within": true
+          }
+        ],
+        "release": "ec3f69651d4d78af9e2b48b7782b58945e74312f1b556845dcdefb0fd8c8225f",
+        "within_process_match": true,
+        "release_match": true
+      },
+      "by_seed": {
+        "2803": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 117,
+            "unknown": 9,
+            "harmful": 1,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 60142,
+            "service_bins": 60142,
+            "permitted": 60142,
+            "windows": 126,
+            "scored_windows": 117,
+            "cpu_s": 2.333540488,
+            "setup_cpu_s": 0.013929311999959282,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 7,
+              "recovered": 6,
+              "censored": 1,
+              "median_recovered_s": 30.0
+            },
+            "dates": 6,
+            "runs": 9,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.054627129999999934,
+            "max_p999_ms": 4.305405922000062,
+            "max_ms": 4.909389,
+            "cpu_ms": 0.038800513584516645,
+            "compute_ok": true,
+            "training_s": 5.554998415,
+            "model_bytes": 583760,
+            "r2": {
+              "mean": 0.29065963264706496,
+              "dates": {
+                "20201027": 0.3443169969971118,
+                "20201028": 0.3915045655049568,
+                "20201030": 0.3595756719227218,
+                "20201118": 0.2713209252562825,
+                "20201119": 0.23246728013915385,
+                "20201124": 0.14477235606216293
+              },
+              "ci": [
+                0.22021265261602763,
+                0.3529663995181253
+              ],
+              "adjacent": [
+                0.20971124629967833,
+                0.37045389373863596
+              ],
+              "leave_one_out": [
+                0.27049064607548656,
+                0.31983708796404536
+              ]
+            },
+            "exposure_r2": 0.26617123948538374,
+            "post_exposure_r2": 0.30651396428054195,
+            "offline_r2": 0.29065963264706496,
+            "service_r2": 0.29065963264706496,
+            "common_r2": 0.29065963264706496,
+            "harm_bounds": [
+              0.008547008547008548,
+              0.08547008547008547
+            ],
+            "statuses": {},
+            "recovered": 8,
+            "censored": 1,
+            "median_recovered_s": 25.0,
+            "followup_s": 307.0,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 19,
+                "scorable": 19,
+                "degraded": 1,
+                "negative": 0,
+                "crossings": 1
+              }
+            },
+            "cost_s": 801.5920322165657,
+            "lifecycle_s": 807.1609599435657,
+            "price_sensitivity": {
+              "0": 801.5920322165657,
+              "0.25": 801.5920322165657,
+              "1": 801.5920322165657,
+              "4": 801.5920322165657
+            }
+          },
+          "release_difference": {
+            "mean": -2.7755575615628914e-17,
+            "dates": {
+              "20201027": 0.0,
+              "20201028": -1.1102230246251565e-16,
+              "20201030": -5.551115123125783e-17,
+              "20201118": 0.0,
+              "20201119": -1.1102230246251565e-16,
+              "20201124": 1.1102230246251565e-16
+            },
+            "ci": [
+              -8.326672684688674e-17,
+              3.700743415417188e-17
+            ],
+            "adjacent": [
+              -7.401486830834377e-17,
+              2.7755575615628914e-17
+            ],
+            "leave_one_out": [
+              -5.551115123125783e-17,
+              -1.1102230246251566e-17
+            ]
+          },
+          "max_file_difference": 1.1102230246251565e-16
+        },
+        "18209": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 117,
+            "unknown": 9,
+            "harmful": 3,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 60142,
+            "service_bins": 60142,
+            "permitted": 60142,
+            "windows": 126,
+            "scored_windows": 117,
+            "cpu_s": 2.3234574460000004,
+            "setup_cpu_s": 0.013804993999769977,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 8,
+              "recovered": 6,
+              "censored": 2,
+              "median_recovered_s": 25.0
+            },
+            "dates": 6,
+            "runs": 9,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.06869239999999989,
+            "max_p999_ms": 4.5246233870000125,
+            "max_ms": 5.183971,
+            "cpu_ms": 0.03863285966545842,
+            "compute_ok": true,
+            "training_s": 4.8217048039999995,
+            "model_bytes": 583760,
+            "r2": {
+              "mean": 0.2590776034775546,
+              "dates": {
+                "20201027": 0.33440934770179304,
+                "20201028": 0.3330141184639386,
+                "20201030": 0.3011454182197636,
+                "20201118": 0.27478581837931226,
+                "20201119": 0.1851153080363721,
+                "20201124": 0.125995610064148
+              },
+              "ci": [
+                0.19500177953074485,
+                0.3179979517424717
+              ],
+              "adjacent": [
+                0.18043779899449686,
+                0.322623756588856
+              ],
+              "leave_one_out": [
+                0.2440112546327069,
+                0.28569400216023594
+              ]
+            },
+            "exposure_r2": 0.23210906473696205,
+            "post_exposure_r2": 0.2757268767412071,
+            "offline_r2": 0.2590776034775546,
+            "service_r2": 0.2590776034775546,
+            "common_r2": 0.2590776034775546,
+            "harm_bounds": [
+              0.02564102564102564,
+              0.10256410256410256
+            ],
+            "statuses": {},
+            "recovered": 7,
+            "censored": 2,
+            "median_recovered_s": 30.0,
+            "followup_s": 321.28,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 19,
+                "scorable": 19,
+                "degraded": 1,
+                "negative": 0,
+                "crossings": 1
+              }
+            },
+            "cost_s": 838.0130867723585,
+            "lifecycle_s": 842.8485965703583,
+            "price_sensitivity": {
+              "0": 838.0130867723585,
+              "0.25": 838.0130867723585,
+              "1": 838.0130867723585,
+              "4": 838.0130867723585
+            }
+          },
+          "release_difference": {
+            "mean": -0.03158202916951038,
+            "dates": {
+              "20201027": -0.009907649295318788,
+              "20201028": -0.058490447041018356,
+              "20201030": -0.058430253702958235,
+              "20201118": 0.0034648931230297775,
+              "20201119": -0.04735197210278186,
+              "20201124": -0.01877674599801482
+            },
+            "ci": [
+              -0.05000505215446833,
+              -0.011690855623779778
+            ],
+            "adjacent": [
+              -0.04999501993145831,
+              -0.018722358527765947
+            ],
+            "leave_one_out": [
+              -0.03859141362801841,
+              -0.026200345595208785
+            ]
+          },
+          "max_file_difference": 0.06492476012242476
+        },
+        "7331": {
+          "totals": {
+            "calibration_s": 0.0,
+            "occupied_s": 0.0,
+            "downtime_s": 0.0,
+            "labels": 0,
+            "requests": 0,
+            "updates": 117,
+            "unknown": 9,
+            "harmful": 3,
+            "committed": 0,
+            "commit_harm": 0,
+            "commit_unknown": 0,
+            "abstentions": 0,
+            "missing": 0,
+            "deadline_misses": 0,
+            "bins": 60142,
+            "service_bins": 60142,
+            "permitted": 60142,
+            "windows": 126,
+            "scored_windows": 117,
+            "cpu_s": 2.316285472,
+            "setup_cpu_s": 0.014135397000018202,
+            "request_late_bins": 0,
+            "after_loss": {
+              "affected": 8,
+              "recovered": 6,
+              "censored": 2,
+              "median_recovered_s": 30.0
+            },
+            "dates": 6,
+            "runs": 9,
+            "unavailable_s": 0.0,
+            "unfilled_s": 0.0,
+            "availability": 1.0,
+            "service": 1.0,
+            "max_p99_ms": 0.06081858999999992,
+            "max_p999_ms": 4.344502433000002,
+            "max_ms": 5.839093,
+            "cpu_ms": 0.03851360899205215,
+            "compute_ok": true,
+            "training_s": 4.824642922999999,
+            "model_bytes": 583760,
+            "r2": {
+              "mean": 0.2670169945974706,
+              "dates": {
+                "20201027": 0.3324801780358118,
+                "20201028": 0.34858915419994896,
+                "20201030": 0.3174568228330279,
+                "20201118": 0.26809911802093633,
+                "20201119": 0.18891736697067918,
+                "20201124": 0.14655932752441958
+              },
+              "ci": [
+                0.20486244093344766,
+                0.3246157675542476
+              ],
+              "adjacent": [
+                0.1916654824250715,
+                0.3355268810502858
+              ],
+              "leave_one_out": [
+                0.25070256267697494,
+                0.2911085280120808
+              ]
+            },
+            "exposure_r2": 0.23216489683610472,
+            "post_exposure_r2": 0.28511240504438645,
+            "offline_r2": 0.2670169945974706,
+            "service_r2": 0.2670169945974706,
+            "common_r2": 0.2670169945974706,
+            "harm_bounds": [
+              0.02564102564102564,
+              0.10256410256410256
+            ],
+            "statuses": {},
+            "recovered": 8,
+            "censored": 1,
+            "median_recovered_s": 25.0,
+            "followup_s": 297.0,
+            "blind": {
+              "raw": {
+                "normal": 0,
+                "scorable": 0,
+                "degraded": 0,
+                "negative": 0,
+                "crossings": 0
+              },
+              "corrected": {
+                "normal": 19,
+                "scorable": 19,
+                "degraded": 1,
+                "negative": 0,
+                "crossings": 1
+              }
+            },
+            "cost_s": 830.5231703295623,
+            "lifecycle_s": 835.3619486495622,
+            "price_sensitivity": {
+              "0": 830.5231703295623,
+              "0.25": 830.5231703295623,
+              "1": 830.5231703295623,
+              "4": 830.5231703295623
+            }
+          },
+          "release_difference": {
+            "mean": -0.02364263804959435,
+            "dates": {
+              "20201027": -0.01183681896130001,
+              "20201028": -0.04291541130500798,
+              "20201030": -0.04211884908969393,
+              "20201118": -0.0032218072353461524,
+              "20201119": -0.043549913168474785,
+              "20201124": 0.001786971462256759
+            },
+            "ci": [
+              -0.037814386166326576,
+              -0.00803980771345796
+            ],
+            "adjacent": [
+              -0.03614004019887079,
+              -0.010906725220521099
+            ],
+            "leave_one_out": [
+              -0.02872855995196457,
+              -0.019661183025818263
+            ]
+          },
+          "max_file_difference": 0.06335030679697873
+        }
+      },
+      "mean": 0.2722514102406967,
+      "minimum": 0.2590776034775546,
+      "maximum": 0.29065963264706496
+    }
+  }
+}

@@ -1,0 +1,85 @@
+name: Typeset the submitted source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_DATE_EPOCH: '1797638400'
+      FORCE_SOURCE_DATE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify the exact submission archive
+        run: |
+          python3 paper/bundle.py --check
+          mkdir "$RUNNER_TEMP/manuscript"
+          tar -xzf paper/source.tar.gz -C "$RUNNER_TEMP/manuscript"
+          echo "::notice title=Source archive::$(sha256sum paper/source.tar.gz)"
+      - name: Install the standard TeX Live packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
+      - name: Compile without shell escape and inspect every font
+        run: |
+          cd "$RUNNER_TEMP/manuscript"
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error main.tex > output || {
+              echo "::error::$(tail -n 12 output | tr '\n' ' ')"
+              exit 1
+            }
+          done
+          if grep -Ei '(Overfull|undefined references|Citation .* undefined|Missing character|multiply defined|rerun to get)' main.log; then
+            echo "::error::$(grep -Ei '(Overfull|undefined references|Citation .* undefined|Missing character|multiply defined|rerun to get)' main.log | head -n 8 | tr '\n' ' ')"
+            exit 1
+          fi
+          pdffonts main.pdf | tee fonts
+          if grep -q 'Type 3' fonts; then exit 1; fi
+          awk 'NR>2 && $(NF-4)!="yes" { exit 1 }' fonts
+          pdfinfo main.pdf | tee info
+          pdftotext -layout main.pdf proof.txt
+          if grep -qF '??' proof.txt; then exit 1; fi
+          echo "::notice title=Pages::$(grep ^Pages info)"
+          echo "::notice title=PDF::$(sha256sum main.pdf)"
+          echo "::notice title=Compiler::$(pdflatex --version | head -1)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compiled-source
+          path: ${{ runner.temp }}/manuscript/main.pdf
+          retention-days: 5
+          if-no-files-found: error
+  evidence:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: compile
+    permissions:
+      contents: write
+    concurrency: publish-replay-evidence
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: compiled-source
+          path: proof
+      - name: Keep the verified typeset output for page inspection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f proof/main.pdf && test ! -L proof/main.pdf
+          git init -b evidence ledger
+          cd ledger
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth 1 origin refs/heads/evidence
+          git merge --ff-only FETCH_HEAD
+          mkdir "$GITHUB_RUN_ID"
+          cp ../proof/main.pdf "$GITHUB_RUN_ID/main.pdf"
+          git add -- "$GITHUB_RUN_ID/main.pdf"
+          git commit -m "Typeset bundled paper $GITHUB_RUN_ID at $GITHUB_SHA"
+          git push origin HEAD:refs/heads/evidence
