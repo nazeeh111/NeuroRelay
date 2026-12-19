@@ -22,6 +22,7 @@ if __name__ == "__main__":
         "smoke",
         "recheck",
         "probe",
+        "inventory",
     ):
         payload = Path(f"runs/{stage}.json").read_bytes()
         doc = json.loads(payload)

@@ -6,7 +6,7 @@ on:
       stage:
         description: Reproduction stage
         type: choice
-        options: [pilot, native, within, tune, audit, smoke, trial, study, recheck, probe]
+        options: [pilot, native, within, tune, audit, smoke, trial, study, recheck, probe, inventory]
         required: true
       cohort:
         description: Cohort for full study (other stages have fixed inputs)
@@ -49,7 +49,7 @@ jobs:
               module=suite
               ;;
             recheck) sh study/spint.sh; module=recheck ;;
-            native|within|tune|pilot|smoke|audit|probe) module="$STAGE" ;;
+            native|within|tune|pilot|smoke|audit|probe|inventory) module="$STAGE" ;;
             *) exit 2 ;;
           esac
           python -m "study.$module" 2>&1 | tee "$RUNNER_TEMP/replay.log" || {
