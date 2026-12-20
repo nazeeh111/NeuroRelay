@@ -19,6 +19,8 @@ MANUSCRIPT = (
     "faults",
     "external",
     "gaps",
+    "handoff",
+    "feedback",
 )
 FIGURES = ("contrasts", "miss", "startup", "animals")
 EPOCH = 1797638400

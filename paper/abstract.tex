@@ -1,20 +1,24 @@
 Can a streaming decoder decide when new labels justify an interruption?
-We reproduced two continuous FALCON tasks with the native scorer, then
-replayed 20 later recordings from three macaques and tested a separate
-archive of 97 later cursor recordings from four macaques. Each request
-reserved 20 seconds, including failures and truncated sessions. On FALCON,
-a drift-triggered ridge controller reserved 200 seconds versus 400 for
-fixed calibration. It missed the prespecified quality margin on one task,
-saved no reservations on another and had negative mean $R^2$ on the third.
-In 48 transitions on the second EMG series, decoding fell below the pilot floor while all monitored
-drift ratios were normal. Mean squared error also rose in 28. An exploratory
-network that normalized from startup and requested no labels achieved
-equal-date $R^2$ of 0.512, 0.567 and 0.291. Its paired lower bounds against
-scheduled calibration exceeded $-0.02$ on all three tasks.
-Across cursor tasks its equal-animal deficit versus fixed calibration
-was 0.0034, but two series failed the quality bound and one lacked
-enough dates. Every one of 91 cursor requests began at the earliest
-allowed time. Capping delivered labels and scheduling that same delay
-reproduced the triggered scores on those files before deadline losses.
-The archived feedback has no verified delivery clock, and recorded replay
-cannot establish closed-loop benefit.
+We checked two continuous FALCON tasks with the native scorer on public
+held-in minival examples that overlap calibration prefixes. Separately,
+we replayed 20 later recordings from three macaques and tested 97 cursor
+recordings from four other macaques. Each request cost 20 seconds,
+including failures and truncations. On FALCON a drift-triggered ridge
+controller reserved 200 seconds versus 400 for fixed calibration.
+Of three series, one missed the quality margin, one saved no reservations
+and one had negative mean $R^2$. In 48 transitions on the second EMG
+series, decoding fell below the pilot floor while drift indicators stayed
+within limits in the low-scoring window. Mean squared error rose in 28.
+An exploratory network with startup normalization and no new labels scored
+0.512, 0.567 and 0.291 in equal-date $R^2$. Its paired lower bounds against
+fixed calibration exceeded $-0.02$ in each series. The last score includes
+20 ms of acquisition after the target timestamp. Using the preceding bin
+gave 0.287 with nine first-tick abstentions. Across cursor tasks the
+equal-animal deficit versus fixed was 0.0034. Two series failed the
+quality bound and one lacked sufficient dates. Continuing feature clipping
+with the startup prior improved all three FALCON point estimates but
+reduced accuracy on both tasks for one cursor animal. All 91 original cursor requests
+began at the earliest allowed time. With capped labels, a schedule using
+that delay matched every triggered score before deadline losses on those
+files. Feedback delivery times remain unverified. Recorded replay cannot
+establish closed-loop benefit.

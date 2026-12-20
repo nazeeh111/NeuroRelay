@@ -202,10 +202,10 @@ def external(first, second):
         rows.append(
             [
                 k,
-                val(gap["fixed"]["r2"]["mean"]),
-                bound(gap["fixed"]["r2"]),
-                val(gap["running"]["r2"]["mean"]),
-                bound(gap["running"]["r2"]),
+                val(gap["fixed"]["r2"]["mean"], 4),
+                bound(gap["fixed"]["r2"], 4),
+                val(gap["running"]["r2"]["mean"], 4),
+                bound(gap["running"]["r2"], 4),
                 "Yes" if v["no_request_criteria"]["meets_all"] else "No",
             ]
         )
@@ -233,10 +233,73 @@ def guard(tests):
     table("guard", rows)
 
 
+def handoff(report):
+    """Show date-paired estimates and a task-nested, equal-animal contrast."""
+    from .external_analysis import animal_summary
+
+    rows = []
+    series = report["groups"]
+    for key, label in [*zip(KEYS, LABELS), ("cursor", "Cursor")]:
+
+        def score(name):
+            if key != "cursor":
+                return series[key]["natural"][name]["totals"]["r2"]["mean"]
+            return animal_summary(
+                {
+                    k: s["natural"][name]["totals"]["r2"]["mean"]
+                    for k, s in series.items()
+                    if k not in KEYS
+                }
+            )["mean"]
+
+        row = [label, val(score("switch"), 4)]
+        for arm in ("hold", "continue"):
+            if key == "cursor":
+                values = report["cursor_paired"][arm]["r2"]
+                delta = {"mean": values["mean"], "ci": values["interval"]}
+            else:
+                delta = series[key]["natural"][arm]["minus_switch"]["r2"]
+            assert abs(delta["mean"] - (score(arm) - score("switch"))) < 1e-9
+            row.extend((val(delta["mean"], 5), bound(delta, 5)))
+        rows.append(row)
+    table("handoff", rows)
+
+
+def feedback(report):
+    rows = []
+    by = report["groups"]
+    arms = (
+        ("no_request", "No requests"),
+        ("fixed", "Entry"),
+        ("delayed", "30 seconds"),
+        ("relay", "Trigger"),
+        ("cap_fixed", "Entry, capped"),
+        ("cap_delayed", "30 seconds, capped"),
+        ("cap_relay", "Trigger, capped"),
+    )
+    for key, label in arms:
+        if key in ("fixed", "cap_fixed"):
+            rows.append(None)
+        totals = [g["totals"][key] for g in by.values()]
+        assert sum(t["runs"] for t in totals) == 117
+        rows.append(
+            [
+                label,
+                *(val(by[k]["totals"][key]["r2"]["mean"], 4) for k in KEYS),
+                val(report["animal_quality"][key]["mean"], 4),
+                format(int(sum(t["calibration_s"] for t in totals)), ","),
+                format(sum(t["labels"] for t in totals), ","),
+            ]
+        )
+    table("feedback", rows)
+
+
 def main():
     s = read("summary")
     p = read("paired/summary")
     guard(read("guard/summary"))
+    handoff(read("handoff/summary"))
+    feedback(read("feedback/summary"))
     core(s)
     costs(s, p)
     startup(p)

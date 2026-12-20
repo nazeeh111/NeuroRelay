@@ -1,0 +1,20 @@
+{
+  "fields": {
+    "coverage.json": 326,
+    "summary.json": 30169,
+    "reaching/sensitivity.json": 1690,
+    "accounting.json": 52953,
+    "replication.json": 13,
+    "reaching/summary.json": 45018,
+    "paired/summary.json": 11605,
+    "stress/summary.json": 9909,
+    "guard/summary.json": 8079,
+    "transfer/summary.json": 53856,
+    "dose/summary.json": 25784,
+    "refit/summary.json": 1845,
+    "handoff/summary.json": 15365,
+    "feedback/summary.json": 47233
+  },
+  "session_rows": 7734,
+  "tolerance": 1e-09
+}
