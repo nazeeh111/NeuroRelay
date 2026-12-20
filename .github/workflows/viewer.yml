@@ -74,7 +74,7 @@ jobs:
           git fetch --depth 1 origin refs/heads/evidence
           git merge --ff-only FETCH_HEAD
           mkdir "$GITHUB_RUN_ID"
-          for f in view-1440.png view-768.png view-390.png compare.png ledger.png startup-1440.png startup-390.png reaching-1440.png reaching-390.png transfer-1440.png transfer-390.png packets-1440.png packets-390.png timing-1440.png timing-390.png; do
+          for f in view-1440.png view-768.png view-390.png compare.png ledger.png startup-1440.png startup-390.png reaching-1440.png reaching-390.png transfer-1440.png transfer-390.png packets-1440.png packets-390.png timing-1440.png timing-390.png feedback-1440.png feedback-390.png handoff-1440.png handoff-390.png; do
             if test -f "../screens/$f" && test ! -L "../screens/$f"; then
               cp "../screens/$f" "$GITHUB_RUN_ID/$f"
             fi
