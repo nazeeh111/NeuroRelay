@@ -37,3 +37,23 @@ omits these fields so a submitting author can add verified byline and
 disclosure details. The package has not been uploaded to arXiv. Check
 [arXiv's source requirements](https://info.arxiv.org/help/submit_tex.html)
 when preparing a submission.
+
+## Build and visual inspection
+
+[Build 50557228436](https://github.com/nazeeh111/NeuroRelay/actions/runs/50557228436)
+checked the source archive, extracted it to an empty directory and ran
+three passes of pdfTeX 1.40.25 from TeX Live 2023 on Linux. Its log passed
+the checks for missing characters, overfull boxes, broken references and
+citation warnings. All fonts were embedded and no Type 3 fonts were used.
+A second offline build with Tectonic also produced 24 pages.
+
+All 24 pages of the distributed PDF were rendered and inspected. Pages
+1–6 cover the abstract, data, native scoring and equations. Pages 7–13
+cover comparisons, drift and fault figures, service and recovery. Pages
+14–21 cover the separate archive, uncertainty, repeated training and
+feedback experiments. Pages 22–24 cover the invoice, limitations and
+references. No clipping, missing symbols or overlapping table entries
+were found.
+
+- Source SHA-256 `0909be1979ea97cd48f61d4d5e57438a9dcb7df352a2dc59ce57d2a3a9aaf46d`
+- PDF SHA-256 `e9a3aa651e5b5213bd1ddb641ddfe5663dc412bda4a048236f98c10cd0d26107`

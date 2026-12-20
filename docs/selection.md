@@ -72,6 +72,40 @@ This policy combines a new prior weight, persistent clipping and removal
 of covariance alignment. The study cannot attribute its effect to one
 component.
 
+### When feedback is available
+
+The [matched feedback experiment](../results/feedback/summary.json)
+compared seven policies on the clipped decoder without differences in
+neural normalization. The no-request path saved every reservation. It
+had no missed outputs, no downtime and a worst file p99 of 0.0509 ms in
+this execution. Against entry, its equal-date R² differences were
++0.0382 on M1-A, −0.0059 on M1-B and −0.0022 on M2. Restricting to
+shared service gave +0.0108, −0.0003 and −0.0041.
+
+| Policy | M1-A | M1-B | M2 | Cursor, equal animals | Billed | Downtime | Known harmful commits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No requests | 0.5334 | 0.5737 | 0.2981 | 0.2379 | 0 s | 0 s | 0 of 0 |
+| Entry | 0.4952 | 0.5796 | 0.3003 | 0.2435 | 2,340 s | 2,340.04 s | 7 of 36 |
+| 30 seconds | 0.5293 | 0.5724 | 0.3006 | 0.2484 | 2,340 s | 2,331.36 s | 12 of 51, 2 unknown |
+| Trigger | 0.5334 | 0.5737 | 0.3006 | 0.2484 | 2,000 s | 1,991.28 s | 9 of 45 |
+
+This table uses ordinary release rules. With capped entry, the M1-B
+point estimate was 0.5804. A paid arm can be competitive, but these
+results give no evidence of an ability to choose a better time. The
+trigger matched a 30-second start in every file where it asked. All 91
+capped cursor pairs with the same complete dose at that time scored
+identically. The 73 complete-dose comparisons against entry exclude
+one task. The mean cursor difference in that subset was −0.0028
+(95% animal interval −0.0071 to +0.0003).
+
+The measured total cost in seconds under the study's unit weights was
+133,746 without requests, 136,605 for entry, 136,118 for delayed and
+135,234 for the trigger. These are descriptive sums over all 117
+recordings at each policy. Quality estimates use equal dates and
+animals. The additional label-free savings came with a 0.0056
+equal-animal loss versus entry and a 0.0105 loss versus the trigger.
+A time price or error preference could change the choice.
+
 ## What would change the recommendation
 
 The request-disabled model passed the relative criteria on the three
