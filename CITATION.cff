@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "NeuroRelay"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+license: MIT
+repository-code: "https://github.com/nazeeh111/NeuroRelay"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25627791"
+    description: "Zenodo version DOI: When does a movement decoder need new labels? Recalibration, service loss and silent failures across recording dates"
+  - type: doi
+    value: "10.5281/zenodo.25627790"
+    description: "Zenodo concept DOI: When does a movement decoder need new labels? Recalibration, service loss and silent failures across recording dates"
